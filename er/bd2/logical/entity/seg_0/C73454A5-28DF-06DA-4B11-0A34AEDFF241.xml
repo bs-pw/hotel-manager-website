@@ -39,7 +39,7 @@
 <logicalDatatype>LOGDT008</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="dormitory_id" id="B06B88DD-22B3-A049-7D41-A827588C1F50">
+<Attribute name="hotel_id" id="B06B88DD-22B3-A049-7D41-A827588C1F50">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-01 18:47:28 UTC</createdTime>
 <generatorID>8A9A35EA-8AE8-8555-2547-C128DF3F577A</generatorID>
@@ -48,20 +48,6 @@
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
 <referedAttribute>95887DE4-E84E-1E3B-370B-11DF7AAB88EC</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-</Attribute>
-<Attribute name="room_type_id" id="522731A5-92F3-8B2F-68C5-B1A585774B1F">
-<createdBy>Maci9</createdBy>
-<createdTime>2025-04-01 18:48:10 UTC</createdTime>
-<generatorID>8A9A35EA-8AE8-8555-2547-C128DF3F577A</generatorID>
-<ownerDesignName>bd2</ownerDesignName>
-<engineerTo>
-<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
-</engineerTo>
-<referedAttribute>74F39F6E-FC34-516C-C434-3334A5682C34</referedAttribute>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -80,7 +66,6 @@
 <usedAttributes>
 <attributeRef>1AC10B76-6A8A-B35E-B6EB-58DECFAB437D</attributeRef>
 <attributeRef>B06B88DD-22B3-A049-7D41-A827588C1F50</attributeRef>
-<attributeRef>522731A5-92F3-8B2F-68C5-B1A585774B1F</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

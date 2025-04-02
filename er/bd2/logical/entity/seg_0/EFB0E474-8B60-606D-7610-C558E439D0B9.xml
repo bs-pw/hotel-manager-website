@@ -1,0 +1,46 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="EFB0E474-8B60-606D-7610-C558E439D0B9" name="Guest_in_room">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 20:24:01 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="room_id" id="591BC45D-16A6-58ED-611D-87217D709EDF">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 20:37:33 UTC</createdTime>
+<generatorID>37306CA0-1149-1AB2-DBEC-1CC6087CE137</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>755FF948-2C56-EBB5-6C2B-CB9F6E0CB378</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>16 CHAR</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="client_id" id="82C054C0-6DE7-70ED-5E51-B42FBE1D5191">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 20:38:55 UTC</createdTime>
+<generatorID>2C631DE8-AA67-0BB3-06D7-AFEAF597F62A</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>3B47EB4F-B709-4080-9E8E-AC84F894BA4A</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+</Entity>

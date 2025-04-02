@@ -1,0 +1,57 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="3FFA9EBD-ED95-D1B1-9910-DB24B89155FC" name="Room_facility">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 18:03:07 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="room_id" id="EFA22BC9-ECEA-50D2-D25F-BB8D76AFE8D4">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 18:04:04 UTC</createdTime>
+<generatorID>F8DF3A8B-66DD-C4DD-35D9-A5920863595E</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>755FF948-2C56-EBB5-6C2B-CB9F6E0CB378</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>16 CHAR</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="facility_id" id="57787182-8DEF-42DD-A4E4-C9B76CACDB83">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 18:09:28 UTC</createdTime>
+<generatorID>67238752-A728-2D93-BFC3-8C0DAE87D51B</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>82382FCE-2597-E485-2B2A-94AC5100A0E1</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="1E80DE6C-8570-124F-6E23-776BD82FFD85" name="Room_facility PK">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 18:03:49 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+</identifier>
+</identifiers>
+</Entity>

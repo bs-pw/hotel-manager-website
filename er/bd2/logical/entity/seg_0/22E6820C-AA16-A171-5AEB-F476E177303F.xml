@@ -1,0 +1,55 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="22E6820C-AA16-A171-5AEB-F476E177303F" name="Contact_information">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 18:53:03 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="info_id" id="E68460CF-0B4F-855D-6653-584707402BD0">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 18:53:11 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="type_id" id="8EB2EFE1-0F4B-C9FD-FF20-A6A1D3090DC4">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 21:47:03 UTC</createdTime>
+<generatorID>908523AD-FE94-DCA8-2928-5776AC87E61F</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>07D05A8D-DFC9-598C-C1D0-A28A3C6AA3FD</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="CC262D2B-0B9F-BB7E-8ED0-CBCD01153231" name="Information PK">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 18:54:50 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>E68460CF-0B4F-855D-6653-584707402BD0</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

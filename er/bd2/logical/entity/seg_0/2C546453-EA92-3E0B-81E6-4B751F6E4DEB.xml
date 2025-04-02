@@ -1,0 +1,74 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="2C546453-EA92-3E0B-81E6-4B751F6E4DEB" name="Application_state_history">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 19:27:00 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="application_id" id="3C754793-857B-98EA-C4DC-B44F44D158DE">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 19:27:44 UTC</createdTime>
+<generatorID>B6947A07-B363-2163-A38E-A428995690D4</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>858CC956-61C2-3BE1-2786-A1AB24A02F92</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="state_id" id="DC16091A-E81B-7F65-5EB4-FC304938A836">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 19:27:50 UTC</createdTime>
+<generatorID>50422336-EA86-3AE9-009F-BCDFB5E64149</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>48C629D0-7C8D-05C9-3A7B-5697109FFCBC</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="date" id="12FFA7EE-18FD-1EC8-1C9F-80AD555F2E3D">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 19:28:02 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="CA9690C8-0D5B-8281-8109-1D4AD08192EF" name="Application_state_history PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 19:27:44 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>3C754793-857B-98EA-C4DC-B44F44D158DE</attributeRef>
+<attributeRef>DC16091A-E81B-7F65-5EB4-FC304938A836</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

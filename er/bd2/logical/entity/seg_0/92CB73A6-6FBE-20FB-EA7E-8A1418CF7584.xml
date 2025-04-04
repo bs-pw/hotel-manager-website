@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="92CB73A6-6FBE-20FB-EA7E-8A1418CF7584" name="Facility">
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="92CB73A6-6FBE-20FB-EA7E-8A1418CF7584" name="Facility_type">
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-02 18:08:22 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
@@ -28,6 +28,17 @@
 <Attribute name="facility_name" id="42707589-BD4E-B707-7B65-ECAA614FAD2F">
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-02 21:14:09 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="description" id="F4505263-B80D-5351-7743-18B9E4C869C1">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:46:16 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>

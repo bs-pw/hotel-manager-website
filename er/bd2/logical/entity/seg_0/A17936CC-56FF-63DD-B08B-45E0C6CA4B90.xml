@@ -16,32 +16,28 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="date" id="DE8F9FA7-4076-12C8-0628-55CDED74DBC5">
+<Attribute name="room_type_id" id="9AB1B7B1-78E4-CC42-B2BE-D7FF5D1126F1">
 <createdBy>bytar</createdBy>
-<createdTime>2025-04-02 20:43:36 UTC</createdTime>
+<createdTime>2025-04-03 10:12:37 UTC</createdTime>
 <generatorID>DB92B852-6B68-7CC8-CDCD-C932C8FE44A2</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<referedAttribute>1AC10B76-6A8A-B35E-B6EB-58DECFAB437D</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT008</logicalDatatype>
+<referedAttribute>AA5560AE-68CE-5886-8502-A8063FF67C30</referedAttribute>
+<use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="hotel_id" id="AC7D3CDF-80CA-9861-A4EB-F42E0BF0C76B">
+<Attribute name="price_id" id="196B9530-E001-1064-97EF-5AC072A8A893">
 <createdBy>bytar</createdBy>
-<createdTime>2025-04-02 20:43:36 UTC</createdTime>
+<createdTime>2025-04-03 13:26:14 UTC</createdTime>
 <generatorID>DB92B852-6B68-7CC8-CDCD-C932C8FE44A2</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<referedAttribute>B06B88DD-22B3-A049-7D41-A827588C1F50</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<referedAttribute>32874404-6E69-3848-2F60-2439A7692A0F</referedAttribute>
+<use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>

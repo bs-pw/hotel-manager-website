@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="2F2A1BE2-8C33-A4F5-F006-76B3DE4CAB04" name="Customer">
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="2F2A1BE2-8C33-A4F5-F006-76B3DE4CAB04" name="Client">
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-02 17:26:32 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
@@ -22,6 +22,17 @@
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="preffered_language" id="21703636-D496-1F9A-A32F-486D6B458110">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-03 14:14:33 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
 <use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>

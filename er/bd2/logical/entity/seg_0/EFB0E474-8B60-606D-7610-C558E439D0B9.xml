@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="EFB0E474-8B60-606D-7610-C558E439D0B9" name="Guest_in_room">
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="EFB0E474-8B60-606D-7610-C558E439D0B9" name="Guest_history">
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-02 20:24:01 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
@@ -15,6 +15,16 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="entry_id" id="23FDDA40-1D06-C8A9-535D-8A27588283E0">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:50:49 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 <Attribute name="room_id" id="591BC45D-16A6-58ED-611D-87217D709EDF">
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-02 20:37:33 UTC</createdTime>
@@ -42,5 +52,53 @@
 <use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
+<Attribute name="room_type_id" id="5A6B8ACC-A561-76C9-57F6-AEEC692F1BB1">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 13:55:07 UTC</createdTime>
+<generatorID>37306CA0-1149-1AB2-DBEC-1CC6087CE137</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>2864CBE8-6F62-81A9-144E-33287BAD0A99</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="check_in_date" id="31EC1FD0-F0ED-E1F7-6ED5-757B31F4C48B">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:53:51 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="check_out_date" id="3A6C0BDD-CEE5-F6DE-5470-53DA02EBC983">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:54:03 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 </attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="9F90245B-4575-FA3C-2870-E31DE0BB42B7" name="Guest_history PK">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:51:09 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>23FDDA40-1D06-C8A9-535D-8A27588283E0</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
 </Entity>

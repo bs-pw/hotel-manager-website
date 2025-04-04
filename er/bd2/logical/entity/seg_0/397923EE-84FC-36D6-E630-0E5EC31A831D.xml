@@ -15,9 +15,9 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="method" id="819C7BF9-0ABF-3F20-198E-4707862E6C54">
+<Attribute name="method_id" id="17DD7D1F-AF0C-837E-4D92-EA208525EBE4">
 <createdBy>bytar</createdBy>
-<createdTime>2025-04-02 21:17:50 UTC</createdTime>
+<createdTime>2025-04-02 21:46:22 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
@@ -25,9 +25,9 @@
 <use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="method_id" id="17DD7D1F-AF0C-837E-4D92-EA208525EBE4">
+<Attribute name="method_name" id="819C7BF9-0ABF-3F20-198E-4707862E6C54">
 <createdBy>bytar</createdBy>
-<createdTime>2025-04-02 21:46:22 UTC</createdTime>
+<createdTime>2025-04-02 21:17:50 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>

@@ -8,8 +8,10 @@
 </engineerTo>
 <sourcePk>59EADE22-CB28-BB27-F1DA-8B80F8D7EEC5</sourcePk>
 <identifying>false</identifying>
+<nameOnSource>includes</nameOnSource>
+<nameOnTarget>included in</nameOnTarget>
 <optionalSource>true</optionalSource>
-<optionalTarget>false</optionalTarget>
+<optionalTarget>true</optionalTarget>
 <sourceCardinality>1</sourceCardinality>
 <sourceEntity>6D553C3A-7512-9AFB-BE48-52E9BC7B1B3A</sourceEntity>
 <targetCardinalityString>*</targetCardinalityString>

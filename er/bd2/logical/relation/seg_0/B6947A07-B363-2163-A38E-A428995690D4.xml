@@ -8,6 +8,8 @@
 </engineerTo>
 <sourcePk>59EADE22-CB28-BB27-F1DA-8B80F8D7EEC5</sourcePk>
 <identifying>true</identifying>
+<nameOnSource>has</nameOnSource>
+<nameOnTarget>is assigned to</nameOnTarget>
 <optionalSource>false</optionalSource>
 <optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>

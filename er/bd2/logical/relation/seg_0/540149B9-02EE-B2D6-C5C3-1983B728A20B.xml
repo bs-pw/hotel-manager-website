@@ -8,6 +8,8 @@
 </engineerTo>
 <sourcePk>716470AC-0A9A-D9C0-602D-7D09111D0A47</sourcePk>
 <identifying>false</identifying>
+<nameOnSource>is used in</nameOnSource>
+<nameOnTarget>uses</nameOnTarget>
 <optionalSource>true</optionalSource>
 <optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>

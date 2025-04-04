@@ -15,19 +15,14 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="room_id" id="EFA22BC9-ECEA-50D2-D25F-BB8D76AFE8D4">
+<Attribute name="room_facility_id" id="E11325CE-6098-54E7-EFB3-F4EFD927915C">
 <createdBy>bytar</createdBy>
-<createdTime>2025-04-02 18:04:04 UTC</createdTime>
-<generatorID>F8DF3A8B-66DD-C4DD-35D9-A5920863595E</generatorID>
+<createdTime>2025-04-04 15:52:47 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<referedAttribute>755FF948-2C56-EBB5-6C2B-CB9F6E0CB378</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT024</logicalDatatype>
-<dataTypeSize>16 CHAR</dataTypeSize>
+<use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="facility_id" id="57787182-8DEF-42DD-A4E4-C9B76CACDB83">
@@ -42,6 +37,29 @@
 <use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
+<Attribute name="room_type_id" id="753C85ED-BCA8-9E8C-81C2-123CCB31BE43">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:21:28 UTC</createdTime>
+<generatorID>F8DF3A8B-66DD-C4DD-35D9-A5920863595E</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>B46CBA0D-5030-3C80-F46F-2DF1AA672F39</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="quantity" id="F6DC42B5-0D19-50E4-1E85-4927809FB48B">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:27:34 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
 <identifier id="1E80DE6C-8570-124F-6E23-776BD82FFD85" name="Room_facility PK">
@@ -52,6 +70,9 @@
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
 <pk>true</pk>
+<usedAttributes>
+<attributeRef>E11325CE-6098-54E7-EFB3-F4EFD927915C</attributeRef>
+</usedAttributes>
 </identifier>
 </identifiers>
 </Entity>

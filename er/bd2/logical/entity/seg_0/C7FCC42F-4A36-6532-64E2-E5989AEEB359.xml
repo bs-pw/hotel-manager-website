@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="C7FCC42F-4A36-6532-64E2-E5989AEEB359" name="Room_state">
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="C7FCC42F-4A36-6532-64E2-E5989AEEB359" name="Room_status">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-01 19:29:30 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
@@ -15,7 +15,7 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="state_id" id="53F5A8D2-D9AB-87E1-E2D8-2A49B27CF3C4">
+<Attribute name="status_id" id="53F5A8D2-D9AB-87E1-E2D8-2A49B27CF3C4">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-01 19:29:38 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
@@ -27,7 +27,7 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="name" id="837044BE-D243-0579-51B0-14D2BA47BB62">
+<Attribute name="status_name" id="837044BE-D243-0579-51B0-14D2BA47BB62">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-01 19:29:49 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
@@ -37,6 +37,17 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="description" id="072A53B4-B88F-4F18-AC16-F968F6F7B25B">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:09:03 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>

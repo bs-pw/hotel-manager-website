@@ -1,13 +1,15 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_27" directorySegmentName="seg_0" id="D6A97DFF-A0E7-FDFA-A71A-6FFCC0AEED6E">
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_34" directorySegmentName="seg_0" id="548CE838-11EF-BBB8-DA06-FC63D9BF72CE">
 <createdBy>bytar</createdBy>
-<createdTime>2025-04-02 18:53:26 UTC</createdTime>
+<createdTime>2025-04-03 13:50:30 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
 <sourcePk>CC262D2B-0B9F-BB7E-8ED0-CBCD01153231</sourcePk>
-<identifying>true</identifying>
+<identifying>false</identifying>
+<nameOnSource>is of</nameOnSource>
+<nameOnTarget>has</nameOnTarget>
 <optionalSource>false</optionalSource>
 <optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>

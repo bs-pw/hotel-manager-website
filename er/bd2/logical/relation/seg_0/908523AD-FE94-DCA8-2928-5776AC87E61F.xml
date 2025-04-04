@@ -8,6 +8,8 @@
 </engineerTo>
 <sourcePk>3B1A35E6-F71A-EB2D-688C-4BC6E5E8E84C</sourcePk>
 <identifying>false</identifying>
+<nameOnSource>categorizes</nameOnSource>
+<nameOnTarget>is of type</nameOnTarget>
 <optionalSource>true</optionalSource>
 <optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>

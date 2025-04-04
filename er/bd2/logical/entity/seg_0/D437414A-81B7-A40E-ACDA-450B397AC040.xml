@@ -28,21 +28,7 @@
 <dataTypeSize>16 CHAR</dataTypeSize>
 <ownDataTypeParameters>16 CHAR,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="hotel_id" id="90BFF5E3-34F2-7135-C62B-ACFB66CD21F2">
-<createdBy>Maci9</createdBy>
-<createdTime>2025-04-01 18:47:28 UTC</createdTime>
-<generatorID>9CA391AB-9CC5-52C2-1DCC-D4FEEBE33F46</generatorID>
-<ownerDesignName>bd2</ownerDesignName>
-<engineerTo>
-<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
-</engineerTo>
-<referedAttribute>95887DE4-E84E-1E3B-370B-11DF7AAB88EC</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-</Attribute>
-<Attribute name="state_id" id="A82E6849-523D-34C2-0F73-15FF95DA96AA">
+<Attribute name="status_id" id="A82E6849-523D-34C2-0F73-15FF95DA96AA">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-01 19:30:08 UTC</createdTime>
 <generatorID>280B97CE-577E-D465-AC5C-D2503B5AA3B8</generatorID>
@@ -67,6 +53,40 @@
 <use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
+<Attribute name="room_type_id" id="2864CBE8-6F62-81A9-144E-33287BAD0A99">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-03 10:12:37 UTC</createdTime>
+<generatorID>9CA391AB-9CC5-52C2-1DCC-D4FEEBE33F46</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>B46CBA0D-5030-3C80-F46F-2DF1AA672F39</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="floor_number" id="C2B2B6F4-8225-253A-117A-B08346683A7C">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 13:51:20 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="last_cleaned_date" id="DE78AAFD-CF80-59E2-C743-E12E90D47732">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 13:57:10 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
 <identifier id="DDA8D941-6C34-4594-5B2A-7302574674EF" name="Rooms PK">
@@ -79,6 +99,7 @@
 <pk>true</pk>
 <usedAttributes>
 <attributeRef>755FF948-2C56-EBB5-6C2B-CB9F6E0CB378</attributeRef>
+<attributeRef>2864CBE8-6F62-81A9-144E-33287BAD0A99</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

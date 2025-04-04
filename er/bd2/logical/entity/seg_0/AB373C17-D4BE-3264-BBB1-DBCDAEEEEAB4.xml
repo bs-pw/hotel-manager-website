@@ -76,6 +76,17 @@
 <use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
+<Attribute name="payment_date" id="76C31A09-FD78-5BD8-D520-CBF7F05A1045">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 14:11:45 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
 <identifier id="C8406EF0-FB87-D0B5-C784-C63532796941" name="Payment PK">
@@ -88,6 +99,8 @@
 <pk>true</pk>
 <usedAttributes>
 <attributeRef>B23440FA-8795-B29E-8E5D-8F5AB73A07AC</attributeRef>
+<attributeRef>704D5814-7252-5FB8-53AB-D5D08D9EB17D</attributeRef>
+<attributeRef>184EA7F3-D35F-8153-7B3E-067C990EDB72</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

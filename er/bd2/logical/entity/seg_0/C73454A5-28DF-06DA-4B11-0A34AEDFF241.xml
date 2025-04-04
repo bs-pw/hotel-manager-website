@@ -15,6 +15,16 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="price_id" id="32874404-6E69-3848-2F60-2439A7692A0F">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-03 13:26:09 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 <Attribute name="price" id="F285E386-BF67-4E75-2330-89688503853E">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-01 18:25:28 UTC</createdTime>
@@ -39,18 +49,16 @@
 <logicalDatatype>LOGDT008</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="hotel_id" id="B06B88DD-22B3-A049-7D41-A827588C1F50">
-<createdBy>Maci9</createdBy>
-<createdTime>2025-04-01 18:47:28 UTC</createdTime>
+<Attribute name="room_type_id" id="AA5560AE-68CE-5886-8502-A8063FF67C30">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-03 10:12:37 UTC</createdTime>
 <generatorID>8A9A35EA-8AE8-8555-2547-C128DF3F577A</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<referedAttribute>95887DE4-E84E-1E3B-370B-11DF7AAB88EC</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<referedAttribute>B46CBA0D-5030-3C80-F46F-2DF1AA672F39</referedAttribute>
+<use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
@@ -64,8 +72,8 @@
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>
-<attributeRef>1AC10B76-6A8A-B35E-B6EB-58DECFAB437D</attributeRef>
-<attributeRef>B06B88DD-22B3-A049-7D41-A827588C1F50</attributeRef>
+<attributeRef>AA5560AE-68CE-5886-8502-A8063FF67C30</attributeRef>
+<attributeRef>32874404-6E69-3848-2F60-2439A7692A0F</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

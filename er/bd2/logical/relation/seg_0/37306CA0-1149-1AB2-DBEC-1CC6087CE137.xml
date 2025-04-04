@@ -8,6 +8,8 @@
 </engineerTo>
 <sourcePk>DDA8D941-6C34-4594-5B2A-7302574674EF</sourcePk>
 <identifying>false</identifying>
+<nameOnSource>referenced by</nameOnSource>
+<nameOnTarget>references</nameOnTarget>
 <optionalSource>true</optionalSource>
 <optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>

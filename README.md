@@ -1,5 +1,5 @@
 # BD2_2025L_Z08
-
+## Repository by: Maciej Borkowski, Hubert Potera, Jakub Kwaśniak, Krzysztof Wnorowski, Patryk Skręta
 
 
 ## Getting started

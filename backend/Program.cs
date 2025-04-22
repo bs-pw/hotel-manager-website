@@ -1,23 +1,18 @@
-using backend.Services;
-using database;
-using database.Context;
+using backend.Models;
 using Microsoft.EntityFrameworkCore;
-// using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Add database services
-builder.Services.AddDatabaseServices(builder.Configuration);
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Register hotel service. It lives only when making request
-builder.Services.AddScoped<IHotelService, HotelService>();
+// builder.Services.AddDatabaseServices(builder.Configuration);
 
-// Configure CORS
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
@@ -30,10 +25,10 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Automatically apply migrations at startup
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    // dbContext.Database.EnsureCreated();
     dbContext.Database.Migrate();
 }
 
@@ -47,7 +42,7 @@ app.UseSwaggerUI(c =>
 app.UseDeveloperExceptionPage();
 
 
-// Use CORS middleware - this must be called before UseRouting
+app.UseHttpsRedirection();
 app.UseCors("AllowReactApp");
 
 app.MapControllers();

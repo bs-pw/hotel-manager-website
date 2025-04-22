@@ -1,6 +1,6 @@
 using backend.Models;
-using backend.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace backend.Controllers;
 
@@ -8,12 +8,12 @@ namespace backend.Controllers;
 [Route("api/[controller]")]
 public class HotelController : ControllerBase
 {
-    private readonly IHotelService _hotelService;
+    private readonly AppDbContext _context;
     private readonly ILogger<HotelController> _logger;
 
-    public HotelController(IHotelService hotelService, ILogger<HotelController> logger)
+    public HotelController(AppDbContext context, ILogger<HotelController> logger)
     {
-        _hotelService = hotelService;
+        _context = context;
         _logger = logger;
     }
 
@@ -21,23 +21,22 @@ public class HotelController : ControllerBase
     public async Task<ActionResult<IEnumerable<Hotel>>> GetHotels()
     {
         _logger.LogInformation("Getting all Hotels");
-        var Hotels = await _hotelService.GetAllHotels();
-        return Ok(Hotels);
+        return await _context.hotel.ToListAsync(); 
     }
 
-    [HttpGet("{id}")]
-    public async Task<ActionResult<Hotel>> GetHotel(int id)
-    {
-        _logger.LogInformation($"Getting Hotel with ID: {id}");
-        var Hotel = await _hotelService.GetHotelById(id);
+    // [HttpGet("{id}")]
+    // public async Task<ActionResult<Hotel>> GetHotel(int id)
+    // {
+    //     _logger.LogInformation($"Getting Hotel with ID: {id}");
+    //     var hotel = await _context.Hotels.FindAsync(id);
 
-        if (Hotel == null)
-        {
-            return NotFound();
-        }
+    //     if (hotel == null)
+    //     {
+    //         return NotFound();
+    //     }
 
-        return Ok(Hotel);
-    }
+    //     return hotel;
+    // }
     // [HttpPost]
     // public async Task<ActionResult<Hotel>> CreateHotel([FromBody] HotelRequest request)
     // {

@@ -8,6 +8,6 @@ export interface Hotel {
 }
 
 export const getHotels = async (): Promise<Hotel[]> => {
-  const response = await axios.get<Hotel[]>(`${API_URL}/message`);
+  const response = await axios.get<Hotel[]>(`${API_URL}/hotel`);
   return response.data;
 };

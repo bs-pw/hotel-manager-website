@@ -47,6 +47,12 @@ public class HotelControllerTests
     [TearDown]
     public void TearDown()
     {
-        _context?.Dispose();
+        if (_context != null)
+        {
+            _context.hotel.RemoveRange(_context.hotel);
+            _context.SaveChanges();
+            _context.Dispose();
+            _context = null;
+        }
     }
 }

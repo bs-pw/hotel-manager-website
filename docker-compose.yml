@@ -50,6 +50,16 @@ services:
     networks:
       - app-network
 
+  backend-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.tests
+    container_name: hotel-backend-tests
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Testing
+    networks:
+      - app-network
+
 networks:
   app-network:
     driver: bridge

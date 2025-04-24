@@ -1,0 +1,13 @@
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+COPY ["backend/backend.csproj", "backend/"]
+COPY ["backend.Tests/backend.Tests.csproj", "backend.Tests/"]
+
+RUN dotnet restore "backend/backend.csproj"
+RUN dotnet restore "backend.Tests/backend.Tests.csproj"
+
+COPY . .
+
+WORKDIR "/src/backend.Tests"
+
+ENTRYPOINT ["dotnet", "test", "--logger:console;verbosity=detailed"]

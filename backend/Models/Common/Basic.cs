@@ -1,6 +1,8 @@
+using System.ComponentModel.DataAnnotations.Schema;
 namespace backend.Models.Common;
 
-class Basic
+public class Basic
 {
-    public int id { get; set; }
+    [Column("id")]
+    public int Id { get; set; }
 }

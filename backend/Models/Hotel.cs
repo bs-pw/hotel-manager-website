@@ -1,9 +1,15 @@
-using System;
+using System.ComponentModel.DataAnnotations.Schema;
+using backend.Models.Common;
 namespace backend.Models;
 
 public class Hotel : Basic
 {
-    public string name { get; set; }
-    public TimeOnly check_in_time { get; set; }
-    public TimeOnly check_out_time { get; set; }
+		[Column("name")]
+    public string Name { get; set; }
+		
+		[Column("check_in_time")]
+    public TimeOnly CheckInTime { get; set; }
+
+		[Column("check_out_time")]
+		public TimeOnly CheckOutTime { get; set; }
 }

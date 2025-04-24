@@ -1,6 +1,7 @@
-namespace backend.Models;
+namespace backend.Models.Common;
 
 public class Client : Basic
 {
-    public string preferred_language { get; set; }
+    // ["Column"("preferred_language")]
+    public string PreferredLanguage { get; set; }
 }

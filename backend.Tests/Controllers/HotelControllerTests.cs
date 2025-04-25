@@ -5,9 +5,6 @@ using backend.Controllers;
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Linq;
 
 [TestFixture]
 public class HotelControllerTests
@@ -15,6 +12,7 @@ public class HotelControllerTests
     private HotelController _controller;
     private AppDbContext _context;
 
+    // gets executed before every test
     [SetUp]
     public void Setup()
     {
@@ -38,12 +36,13 @@ public class HotelControllerTests
     public async Task GetHotels_ReturnsAllHotels()
     {
         var result = await _controller.GetHotels();
-        var okResult = result.Result as OkObjectResult;
         var hotels = (result.Value as List<Hotel>)!;
 
         // Assert.That(IsNotNull(result));
         Assert.That(hotels.Count, Is.EqualTo(2));
     }
+
+    // gets executed after every test
     [TearDown]
     public void TearDown()
     {

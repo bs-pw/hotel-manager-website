@@ -1,10 +1,7 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-<<<<<<< Updated upstream
-=======
 using Microsoft.AspNetCore.Authorization;
->>>>>>> Stashed changes
 
 namespace backend.Controllers;
 
@@ -21,10 +18,7 @@ public class HotelController : ControllerBase
         _logger = logger;
     }
 
-<<<<<<< Updated upstream
-=======
     // [Authorize(Roles = "Administrator")]
->>>>>>> Stashed changes
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Hotel>>> GetHotels()
     {

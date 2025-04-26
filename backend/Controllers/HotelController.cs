@@ -1,12 +1,13 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authorization;
+// using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
-
+// [Authorize] use after login gets implemented
 [ApiController]
 [Route("api/[controller]")]
+
 public class HotelController : ControllerBase
 {
     private readonly AppDbContext _context;
@@ -18,7 +19,7 @@ public class HotelController : ControllerBase
         _logger = logger;
     }
 
-    // [Authorize(Roles = "Administrator")]
+    // [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Hotel>>> GetHotels()
     {

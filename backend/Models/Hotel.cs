@@ -8,7 +8,7 @@ public class Hotel : Basic
 {
 	[Required]
 	[Column("name")]
-	[MaxLength(100)] // Assuming a maximum length of 100 characters for the name
+	[MaxLength(100)]
 	public string Name { get; set; }
 		
 	[Required]

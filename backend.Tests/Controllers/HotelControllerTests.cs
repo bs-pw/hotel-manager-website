@@ -12,8 +12,8 @@ public class HotelControllerTests
     private HotelController _controller;
     private AppDbContext _context;
 
-    // gets executed before every test
-    [SetUp]
+    // gets executed once
+    [OneTimeSetUp]
     public void Setup()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
@@ -21,6 +21,36 @@ public class HotelControllerTests
             .Options;
 
         _context = new AppDbContext(options);
+        var logger = new Mock<ILogger<HotelController>>();
+        _controller = new HotelController(_context, logger.Object);
+    }
+        
+    [OneTimeTearDown]
+    public void OneTimeTearDown()
+    {
+        _context.Dispose();
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _context.hotel.RemoveRange(_context.hotel);
+        _context.SaveChanges();
+
+    }
+    [Test]
+    public async Task GetHotels_Returns0Hotels()
+    {
+
+        var result = await _controller.GetHotels();
+        var hotels = (result.Value as List<Hotel>)!;
+
+        Assert.That(hotels.Count, Is.EqualTo(0));
+    }
+
+    [Test]
+    public async Task GetHotels_Returns2Hotels()
+    {
         _context.hotel.AddRange(new List<Hotel>
         {
             new Hotel { Id = 1, Name = "Test Hotel 1" },
@@ -28,30 +58,25 @@ public class HotelControllerTests
         });
         _context.SaveChanges();
 
-        var logger = new Mock<ILogger<HotelController>>();
-        _controller = new HotelController(_context, logger.Object);
-    }
-
-    [Test]
-    public async Task GetHotels_ReturnsAllHotels()
-    {
         var result = await _controller.GetHotels();
         var hotels = (result.Value as List<Hotel>)!;
 
-        // Assert.That(IsNotNull(result));
         Assert.That(hotels.Count, Is.EqualTo(2));
     }
 
-    // gets executed after every test
-    [TearDown]
-    public void TearDown()
+    [Test]
+    public async Task GetHotels_CorrectNames()
     {
-        if (_context != null)
+        _context.hotel.AddRange(new List<Hotel>
         {
-            _context.hotel.RemoveRange(_context.hotel);
-            _context.SaveChanges();
-            _context.Dispose();
-            _context = null;
-        }
+            new Hotel { Id = 1, Name = "Test Hotel 1" }
+        });
+        _context.SaveChanges();
+
+        var result = await _controller.GetHotels();
+        var hotels = (result.Value as List<Hotel>)!;
+
+        Assert.That(hotels[0].Name, Is.EqualTo("Test Hotel 1"));
     }
+
 }

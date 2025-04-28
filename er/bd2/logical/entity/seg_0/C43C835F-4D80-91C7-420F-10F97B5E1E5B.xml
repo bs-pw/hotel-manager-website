@@ -22,7 +22,9 @@
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<use>0</use>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="first_name" id="9852C039-8E6D-4666-437B-25E43C8E215C">
@@ -32,8 +34,9 @@
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<nullsAllowed>true</nullsAllowed>
-<use>0</use>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="last_name" id="7FCBF491-7CF8-F499-9C3C-5C310D718EF7">
@@ -43,8 +46,9 @@
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<nullsAllowed>true</nullsAllowed>
-<use>0</use>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
@@ -53,8 +57,9 @@
 <createdBy>stud</createdBy>
 <createdTime>2025-04-24 23:21:00 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>

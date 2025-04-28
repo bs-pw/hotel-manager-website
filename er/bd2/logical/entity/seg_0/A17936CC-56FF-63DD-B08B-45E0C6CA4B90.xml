@@ -25,7 +25,8 @@
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
 <referedAttribute>AA5560AE-68CE-5886-8502-A8063FF67C30</referedAttribute>
-<use>0</use>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="price_id" id="196B9530-E001-1064-97EF-5AC072A8A893">
@@ -37,7 +38,8 @@
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
 <referedAttribute>32874404-6E69-3848-2F60-2439A7692A0F</referedAttribute>
-<use>0</use>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>

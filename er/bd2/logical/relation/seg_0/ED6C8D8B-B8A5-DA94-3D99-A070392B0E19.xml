@@ -8,7 +8,10 @@
 </engineerTo>
 <sourcePk>641FEF33-D6AD-E9EE-717F-6935622E8D5D</sourcePk>
 <targetPk>D4A1BD98-D672-71DC-24E6-4A8FFCD38507</targetPk>
+<arc>A60D710A-3E8D-DF6B-B1B5-48C08DEE8FE9</arc>
 <identifying>false</identifying>
+<nameOnSource>belongs to</nameOnSource>
+<nameOnTarget>has</nameOnTarget>
 <optionalSource>false</optionalSource>
 <optionalTarget>true</optionalTarget>
 <sourceCardinality>1</sourceCardinality>

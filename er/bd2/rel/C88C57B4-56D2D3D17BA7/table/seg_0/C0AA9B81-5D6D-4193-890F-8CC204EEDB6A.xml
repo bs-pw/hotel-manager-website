@@ -1,0 +1,116 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="C0AA9B81-5D6D-4193-890F-8CC204EEDB6A" name="Room_type">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>1F2DD9A9-59EE-F3A4-D94C-F7C9C4E4AEDA</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="room_type_id" id="05453AD9-5BBD-6B01-8460-3E6F902F413F">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>B46CBA0D-5030-3C80-F46F-2DF1AA672F39</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>8</dataTypePrecision>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Hotel_hotel_id" id="6417E4F7-BB77-B555-BE33-66D6F44AD046">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>95887DE4-E84E-1E3B-370B-11DF7AAB88EC</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="92188000-CC3F-CDA4-23AA-5D0F1CCE4074" referredColumn="7F99286F-A8B2-3D7C-3DF3-8E9A0275C101"/>
+</associations>
+</Column>
+<Column name="capacity" id="9BE4AF5D-69AC-E1A5-4E07-74C1724A1D4D">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>AF78B105-2557-6D78-5E9F-FD2380EAE07F</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="name" id="7588B20B-B3AB-C9B3-5BA0-D3C7B06256A6">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>AB04E972-33AD-B7F9-1ADE-5C4C4355808A</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>64 CHAR</dataTypeSize>
+<ownDataTypeParameters>64 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Room_standard_standard_id" id="FA6AA265-7C5C-228D-0D0E-004EF77C1483">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>44C00F1C-384D-7DF7-1197-8C83C57017C4</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>8</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="C91953B9-FCD9-1017-EF0A-C3AA28347BD1" referredColumn="350813B3-789F-993F-1F48-6563A03558BB"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="04DF214C-1D88-ACD3-7AA7-94FEB518161E" name="Room_type_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>75464B43-0681-2F71-0D93-F2B2040AE86B</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="05453AD9-5BBD-6B01-8460-3E6F902F413F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1BFE6E25-5082-D62D-934C-91D0AB9F7F41" name="Room_type_Hotel_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>0C00695C-1B9D-9238-74B6-6361949556E8</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6417E4F7-BB77-B555-BE33-66D6F44AD046"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1421DDA4-E099-1821-1EE2-A3FD82062E36" name="Room_type_Room_standard_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>6D8D07C5-E1F2-CE69-6D79-559B66B95705</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FA6AA265-7C5C-228D-0D0E-004EF77C1483"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

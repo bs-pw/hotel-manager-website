@@ -15,6 +15,30 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="year" id="DCA155C1-CF4A-602F-42BE-5833FB237514">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 19:27:42 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="month" id="37C0CAC1-11DF-77F2-2A3E-B74C689AAA2F">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 19:27:55 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 <Attribute name="preffered_room" id="F89FFBDD-C588-FC36-1135-A55D846C74C2">
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-03 14:24:31 UTC</createdTime>
@@ -22,8 +46,9 @@
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<nullsAllowed>true</nullsAllowed>
-<use>0</use>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="total_bookings_count" id="4BF5A106-D0C4-6431-957D-154709C6C925">
@@ -33,9 +58,25 @@
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<nullsAllowed>true</nullsAllowed>
-<use>0</use>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="6B1B3026-EB90-D28B-65A1-05DA3257B125" name="Client_analytics PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 19:28:05 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>37C0CAC1-11DF-77F2-2A3E-B74C689AAA2F</attributeRef>
+<attributeRef>DCA155C1-CF4A-602F-42BE-5833FB237514</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
 </Entity>

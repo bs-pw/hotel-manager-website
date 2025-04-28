@@ -11,7 +11,7 @@
 <nameOnSource>includes</nameOnSource>
 <nameOnTarget>included in</nameOnTarget>
 <optionalSource>true</optionalSource>
-<optionalTarget>true</optionalTarget>
+<optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>
 <sourceEntity>74583AC8-DD1A-320B-1AAA-C091AE657B4A</sourceEntity>
 <targetCardinalityString>*</targetCardinalityString>

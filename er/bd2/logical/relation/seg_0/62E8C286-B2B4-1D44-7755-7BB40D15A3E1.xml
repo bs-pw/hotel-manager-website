@@ -8,7 +8,7 @@
 </engineerTo>
 <identifying>false</identifying>
 <optionalSource>true</optionalSource>
-<optionalTarget>true</optionalTarget>
+<optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>
 <sourceEntity>E7A9953B-0565-2AB7-054A-03E36B47573A</sourceEntity>
 <targetCardinalityString>*</targetCardinalityString>

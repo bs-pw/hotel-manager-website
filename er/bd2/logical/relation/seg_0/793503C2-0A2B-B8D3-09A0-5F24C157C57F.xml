@@ -1,15 +1,17 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_54" directorySegmentName="seg_0" id="271C23D0-1263-906F-A2EF-46BE43A46CE1">
-<createdBy>stud</createdBy>
-<createdTime>2025-04-24 23:23:25 UTC</createdTime>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_57" directorySegmentName="seg_0" id="793503C2-0A2B-B8D3-09A0-5F24C157C57F">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 18:35:43 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
 <sourcePk>C0123706-4EEB-78D1-1E50-53B04E119FFC</sourcePk>
 <identifying>false</identifying>
-<optionalSource>false</optionalSource>
-<optionalTarget>true</optionalTarget>
+<nameOnSource>assigned to</nameOnSource>
+<nameOnTarget>has</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>
 <sourceEntity>C798F6B6-CCF0-5ECA-D789-1649E4202B51</sourceEntity>
 <targetCardinalityString>*</targetCardinalityString>

@@ -8,6 +8,8 @@
 </engineerTo>
 <targetPk>75464B43-0681-2F71-0D93-F2B2040AE86B</targetPk>
 <identifying>false</identifying>
+<nameOnSource>analyzes</nameOnSource>
+<nameOnTarget>is analyzed by</nameOnTarget>
 <optionalSource>false</optionalSource>
 <optionalTarget>true</optionalTarget>
 <sourceCardinality>*</sourceCardinality>

@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E3030F36-FAAE-F23D-C977-386FAC58F6DE" name="Company">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>D5D504C6-571F-8DEE-1F65-5B3202ADF81C</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="client_id" id="8951D214-D232-0D42-6A74-239490B7AFC6">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>3B47EB4F-B709-4080-9E8E-AC84F894BA4A</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<ownDataTypeParameters>,5,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="20A455DC-E696-04DD-5A42-3C24AECF0515" referredColumn="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C"/>
+</associations>
+</Column>
+<Column name="company_name" id="36134E2A-52A6-AD4B-DC4D-500A8537F3D9">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>E2D21D5D-0674-4F0A-271B-734D1DA7E673</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>64 CHAR</dataTypeSize>
+<ownDataTypeParameters>64 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tax_id" id="DE4D30DD-2650-BFAC-0A7B-876C28EBCDB7">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>01396CA2-9087-5236-8748-879F7DEEB7F4</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>19</dataTypePrecision>
+<ownDataTypeParameters>,19,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="14DD3373-3C2F-9F6C-192F-4E0B1C10BDD1" name="Company_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>C39962CD-E939-6FBD-4BDE-5D7EB8A16C6B</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8951D214-D232-0D42-6A74-239490B7AFC6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C7B79B90-DED1-EE1E-4357-5723F2C89F2C" name="Company_Client_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>48667D5F-C96C-9361-B7E4-9CF76A2E4696</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8951D214-D232-0D42-6A74-239490B7AFC6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

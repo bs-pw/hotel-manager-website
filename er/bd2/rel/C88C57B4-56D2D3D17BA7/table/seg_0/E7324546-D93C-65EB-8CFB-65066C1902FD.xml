@@ -1,0 +1,47 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E7324546-D93C-65EB-8CFB-65066C1902FD" name="Reservation_state">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:30:11 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<ordsAlias>table_35</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="state_id" id="11175101-237A-3F68-23C1-010FF061A462">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:30:52 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="name" id="9496E2EA-7B86-F76D-8F25-0F3563EE6D83">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:30:52 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>64 CHAR</dataTypeSize>
+<ownDataTypeParameters>64 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="EA8633E2-209E-A88F-2B24-069513CC17E9" name="Reservation_state_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:30:52 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="11175101-237A-3F68-23C1-010FF061A462"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

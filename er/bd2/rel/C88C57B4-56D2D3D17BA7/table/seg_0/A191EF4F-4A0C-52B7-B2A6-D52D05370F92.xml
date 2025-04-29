@@ -1,0 +1,97 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="A191EF4F-4A0C-52B7-B2A6-D52D05370F92" name="Room_reservation">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>B83971FC-FA3D-8E81-C917-93F6774966AF</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Reservation_reservation_id" id="BF50E27D-5019-8E77-7552-AFA8D462CB34">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>11FD517D-595B-8553-C7AC-89BF8938A2B7</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="CA2B14CC-9769-B107-F8C6-D6691F169ACD" referredColumn="70C551C4-8158-28CB-3C88-FFCCF5946905"/>
+</associations>
+</Column>
+<Column name="Room_room_id" id="5804D6E2-EC60-1E27-ED5D-0D7B268DB122">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>A3E5EE3A-B2EB-840A-233F-31C86D991CB7</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>16 CHAR</dataTypeSize>
+<ownDataTypeParameters>16 CHAR,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="446E666E-B5C5-CB25-7AE2-9C1F8CCA3B4F" referredColumn="4A1CB116-6A78-A592-DA7B-C0D1ED3E0FFC"/>
+</associations>
+</Column>
+<Column name="Room_Room_type_room_type_id" id="6632698A-C849-892B-9CE6-E7A0570D4679">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>5CB50DA8-5B3F-CD0C-B816-9DFED9F02920</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="446E666E-B5C5-CB25-7AE2-9C1F8CCA3B4F" referredColumn="7A9ED804-DD44-2A51-E3F1-C9915BEBAE9F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="3DC3E81D-DB47-9844-7E10-F82CF70A8DE0" name="Room_reservation_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>44106806-C3A3-EB9C-38CD-4CA99C6C23F5</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BF50E27D-5019-8E77-7552-AFA8D462CB34"/>
+<colUsage columnID="5804D6E2-EC60-1E27-ED5D-0D7B268DB122"/>
+<colUsage columnID="6632698A-C849-892B-9CE6-E7A0570D4679"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="47336673-577C-F7A4-D26C-B98AB9A0D988" name="Room_reservation_Reservation_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>1646EEF8-6504-8795-716B-D041C359D5FC</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BF50E27D-5019-8E77-7552-AFA8D462CB34"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9907D27A-0607-B578-98BA-E526EFF1351A" name="Room_reservation_Room_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>4AB1AEF5-639B-1633-1E14-94F87784A965</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5804D6E2-EC60-1E27-ED5D-0D7B268DB122"/>
+<colUsage columnID="6632698A-C849-892B-9CE6-E7A0570D4679"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

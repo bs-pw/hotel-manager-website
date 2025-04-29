@@ -1,0 +1,85 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="FD60870B-ECF0-C830-C0DF-15542732A768" name="Reservations_extra">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 22:10:02 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="extra_reservation_id" id="D1616108-190A-FC3E-1312-82BFBA400421">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:54:59 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="reservation_id" id="0F3CE2DE-5F3D-BF01-317F-873AFE6FE8D8">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 22:13:29 UTC</createdTime>
+<generatorID>88FBA2C5-A642-E3BB-0CDA-375CBC50D7FA</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>858CC956-61C2-3BE1-2786-A1AB24A02F92</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="extras_type_id" id="0FDA576E-1705-2638-9509-A1ACA793DD6F">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 22:13:42 UTC</createdTime>
+<generatorID>256C1643-BAC1-2947-4D52-311504A47E35</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>C6F466EF-F9F3-4459-CDC5-2854FDA3AEE8</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="amount" id="4DA18F72-A0B8-051D-D45F-DAC884791CCE">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 22:14:49 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="E85A986D-F51B-FCBE-66AC-634E1F95435E" name="Reservations_extra PK">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 15:43:15 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>D1616108-190A-FC3E-1312-82BFBA400421</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

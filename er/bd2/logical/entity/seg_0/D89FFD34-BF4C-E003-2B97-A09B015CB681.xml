@@ -22,7 +22,9 @@
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<use>0</use>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="type_name" id="3568BF29-3C72-239B-0647-7E95D40D66F5">
@@ -32,8 +34,9 @@
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
-<nullsAllowed>true</nullsAllowed>
-<use>0</use>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="description" id="5522F41C-BA54-852D-937E-9E50419924A9">
@@ -44,7 +47,9 @@
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
 <nullsAllowed>true</nullsAllowed>
-<use>0</use>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>

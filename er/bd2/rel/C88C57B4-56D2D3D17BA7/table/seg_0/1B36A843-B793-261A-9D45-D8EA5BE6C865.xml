@@ -1,0 +1,129 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="1B36A843-B793-261A-9D45-D8EA5BE6C865" name="Payment">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>AB373C17-D4BE-3264-BBB1-DBCDAEEEEAB4</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="payment_id" id="75A58122-C080-66A5-73EA-1F166D3B0BD6">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>B23440FA-8795-B29E-8E5D-8F5AB73A07AC</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<ownDataTypeParameters>,12,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Payment_method_method_id" id="0A5B1759-CB8F-2F0D-5105-765B96D65FDE">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>CC9A44C0-C365-7765-5C3B-01B60FC73A98</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="915FF7A4-F2CF-45FF-D2F7-3E08F9D5C8B3" referredColumn="E04FE92D-5982-7268-973E-A8D347E2A80A"/>
+</associations>
+</Column>
+<Column name="amount" id="CA953C67-BB1B-ADC1-078B-94190E309412">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>4B3AD8FB-BEA5-CD9C-2127-150088AECC9A</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,10,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="payment_date" id="7D45B62D-3A43-4EF9-2759-D1BEEBB4A185">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>76C31A09-FD78-5BD8-D520-CBF7F05A1045</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Reservation_state_chonology_chronology_id" id="68E1CC53-F8A5-6280-BD65-82796FE879A5">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:31:59 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4D00912F-DD1A-8FA9-4919-C84D3244B7AF" referredColumn="2F61A58D-604C-38A0-6F0E-F0A132B8680A"/>
+</associations>
+</Column>
+<Column name="Reservation_state_chonology_Reservation_reservation_id" id="25E73103-368A-B9F9-882B-F4D9E17B5E43">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:33:41 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4D00912F-DD1A-8FA9-4919-C84D3244B7AF" referredColumn="017C25F6-65B0-91BE-0314-69C0061B5413"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="FE721635-8530-AD2B-21F6-44F7A6BCFAFE" name="Payment_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>C8406EF0-FB87-D0B5-C784-C63532796941</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="75A58122-C080-66A5-73EA-1F166D3B0BD6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B4EDE922-F987-B546-2C84-7EB030A89D0B" name="Payment_Payment_method_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>540149B9-02EE-B2D6-C5C3-1983B728A20B</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0A5B1759-CB8F-2F0D-5105-765B96D65FDE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C8C1B328-3F3D-DB30-6D65-797D2BFA7D17" name="Payment_Reservation_state_chonology_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:31:59 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="68E1CC53-F8A5-6280-BD65-82796FE879A5"/>
+<colUsage columnID="25E73103-368A-B9F9-882B-F4D9E17B5E43"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

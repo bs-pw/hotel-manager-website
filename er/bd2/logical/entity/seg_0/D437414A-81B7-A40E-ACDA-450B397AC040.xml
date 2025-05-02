@@ -1,0 +1,99 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="D437414A-81B7-A40E-ACDA-450B397AC040" name="Room">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 18:11:11 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="room_id" id="755FF948-2C56-EBB5-6C2B-CB9F6E0CB378">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 18:11:17 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>16 CHAR</dataTypeSize>
+<ownDataTypeParameters>16 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="status_id" id="A82E6849-523D-34C2-0F73-15FF95DA96AA">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 19:30:08 UTC</createdTime>
+<generatorID>280B97CE-577E-D465-AC5C-D2503B5AA3B8</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>53F5A8D2-D9AB-87E1-E2D8-2A49B27CF3C4</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="room_type_id" id="2864CBE8-6F62-81A9-144E-33287BAD0A99">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-03 10:12:37 UTC</createdTime>
+<generatorID>9CA391AB-9CC5-52C2-1DCC-D4FEEBE33F46</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>B46CBA0D-5030-3C80-F46F-2DF1AA672F39</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="floor_number" id="C2B2B6F4-8225-253A-117A-B08346683A7C">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 13:51:20 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="last_cleaned_date" id="DE78AAFD-CF80-59E2-C743-E12E90D47732">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-04 13:57:10 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="DDA8D941-6C34-4594-5B2A-7302574674EF" name="Rooms PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 18:11:31 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>755FF948-2C56-EBB5-6C2B-CB9F6E0CB378</attributeRef>
+<attributeRef>2864CBE8-6F62-81A9-144E-33287BAD0A99</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

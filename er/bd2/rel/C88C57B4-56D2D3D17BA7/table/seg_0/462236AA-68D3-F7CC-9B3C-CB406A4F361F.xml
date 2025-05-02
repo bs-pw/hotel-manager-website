@@ -1,0 +1,104 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="462236AA-68D3-F7CC-9B3C-CB406A4F361F" name="Reservations_extra">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>FD60870B-ECF0-C830-C0DF-15542732A768</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="extra_reservation_id" id="64ADBD86-39D6-8E95-38D2-98A3CE866DE8">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>D1616108-190A-FC3E-1312-82BFBA400421</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>14</dataTypePrecision>
+<ownDataTypeParameters>,14,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Reservation_reservation_id" id="09C0E77F-0859-8014-EA7B-07CA35689940">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>0F3CE2DE-5F3D-BF01-317F-873AFE6FE8D8</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="FBA602A4-1490-8CEA-CCB4-87C72549C9C1" referredColumn="70C551C4-8158-28CB-3C88-FFCCF5946905"/>
+</associations>
+</Column>
+<Column name="Extras_type_extras_type_id" id="9E28A4DC-8EDA-E19B-1040-93182C3DADA0">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>0FDA576E-1705-2638-9509-A1ACA793DD6F</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="7F484C9E-5FD3-A239-53BB-490E7D64D900" referredColumn="1DA7F32A-BBD3-C95B-87EF-9503DC20D429"/>
+</associations>
+</Column>
+<Column name="amount" id="D590F802-4826-8CB8-F94D-95146979976B">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>4DA18F72-A0B8-051D-D45F-DAC884791CCE</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,4,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="079CC8A0-887B-75DE-0D2A-1EBF0F43AD08" name="Reservations_extra_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>E85A986D-F51B-FCBE-66AC-634E1F95435E</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="64ADBD86-39D6-8E95-38D2-98A3CE866DE8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E4BE4D17-205F-25C3-62F3-399BE5947643" name="Reservations_extra_Reservation_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>88FBA2C5-A642-E3BB-0CDA-375CBC50D7FA</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="09C0E77F-0859-8014-EA7B-07CA35689940"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="5FD03501-56A7-BCBA-B639-3EA4B471E55F" name="Reservations_extra_Extras_type_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>256C1643-BAC1-2947-4D52-311504A47E35</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="9E28A4DC-8EDA-E19B-1040-93182C3DADA0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_9" directorySegmentName="seg_0" id="9816705E-D267-20F9-D7CC-F2A760BAA10A">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-01 18:27:31 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<sourcePk>C39962CD-E939-6FBD-4BDE-5D7EB8A16C6B</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>makes</nameOnSource>
+<nameOnTarget>is made by</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>2F2A1BE2-8C33-A4F5-F006-76B3DE4CAB04</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>6D553C3A-7512-9AFB-BE48-52E9BC7B1B3A</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

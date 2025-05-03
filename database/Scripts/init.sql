@@ -262,7 +262,7 @@ CREATE TABLE room_type (
 
 ALTER TABLE room_type ADD CONSTRAINT room_type_pk PRIMARY KEY (room_type_id);
 
-CREATE TABLE system_user (
+CREATE TABLE app_user (
     user_id              BIGSERIAL NOT NULL,
     username_mail        VARCHAR(64) NOT NULL,
     password_hash        VARCHAR(64) NOT NULL,
@@ -271,7 +271,7 @@ CREATE TABLE system_user (
     user_type_type_id    INTEGER NOT NULL
 );
 
-ALTER TABLE system_user ADD CONSTRAINT system_user_pk PRIMARY KEY (user_id);
+ALTER TABLE app_user ADD CONSTRAINT app_user_pk PRIMARY KEY (user_id);
 
 CREATE TABLE user_type (
     type_id SERIAL NOT NULL,
@@ -394,14 +394,31 @@ ALTER TABLE room_type
     ADD CONSTRAINT room_type_room_standard_fk FOREIGN KEY ( room_standard_standard_id )
         REFERENCES room_standard ( standard_id );
 
-ALTER TABLE system_user
-    ADD CONSTRAINT system_user_client_fk FOREIGN KEY ( client_client_id )
+ALTER TABLE app_user
+    ADD CONSTRAINT app_user_client_fk FOREIGN KEY ( client_client_id )
         REFERENCES client ( client_id );
 
-ALTER TABLE system_user
-    ADD CONSTRAINT system_user_employee_fk FOREIGN KEY ( employee_employee_id )
+ALTER TABLE app_user
+    ADD CONSTRAINT app_user_employee_fk FOREIGN KEY ( employee_employee_id )
         REFERENCES employee ( employee_id );
 
-ALTER TABLE system_user
-    ADD CONSTRAINT system_user_user_type_fk FOREIGN KEY ( user_type_type_id )
+ALTER TABLE app_user
+    ADD CONSTRAINT app_user_user_type_fk FOREIGN KEY ( user_type_type_id )
         REFERENCES user_type ( type_id );
+
+
+-- example data
+
+INSERT INTO hotel (
+    name, category, country, address, postal_code,
+    check_in_time, check_out_time, phone_number, email
+) VALUES
+(
+    'Hotel California', 'Luxury', 'USA', '42 Sunset Blvd', '90001',
+    '15:00:00', '12:00:00', '123-456-7890', 'info@hotelcalifornia.com'
+);
+
+INSERT INTO amenity_type (type_name, description) VALUES 
+('Free Wi-Fi', 'Complimentary high-speed internet access throughout the hotel.'),
+('Swimming Pool', 'Outdoor pool with sun loungers and umbrellas.');
+

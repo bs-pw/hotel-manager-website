@@ -418,7 +418,16 @@ INSERT INTO hotel (
     '15:00:00', '12:00:00', '123-456-7890', 'info@hotelcalifornia.com'
 );
 
+commit;
+
 INSERT INTO amenity_type (type_name, description) VALUES 
 ('Free Wi-Fi', 'Complimentary high-speed internet access throughout the hotel.'),
 ('Swimming Pool', 'Outdoor pool with sun loungers and umbrellas.');
 
+commit;
+
+INSERT INTO amenity_in_hotel (hotel_hotel_id, amenity_type_amenity_id, location) VALUES 
+(1, 1, 'Lobby'),
+(1, 2, 'Rooftop');
+
+commit;

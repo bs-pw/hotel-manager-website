@@ -411,11 +411,11 @@ ALTER TABLE app_user
 
 INSERT INTO hotel (
     name, category, country, address, postal_code,
-    check_in_time, check_out_time, phone_number, email
+    check_in_time, check_out_time, phone_number, email, description
 ) VALUES
 (
     'Hotel California', 'Luxury', 'USA', '42 Sunset Blvd', '90001',
-    '15:00:00', '12:00:00', '123-456-7890', 'info@hotelcalifornia.com'
+    '15:00:00', '12:00:00', '123-456-7890', 'info@hotelcalifornia.com', 'Iconic hotel with a rich history.'
 );
 
 commit;
@@ -545,5 +545,40 @@ commit;
 INSERT INTO app_user (username_mail, password_hash, client_client_id, user_type_type_id) VALUES 
 ('john.doe@example.com', 'hashedpassword123', 1, 1),
 ('maria.gonzalez@example.com', 'hashedpassword456', 2, 1);
+
+commit;
+
+INSERT INTO facility_type (facility_name, description) VALUES 
+('Gym', 'Fully equipped fitness center.'),
+('Spa', 'Relaxing spa services available.');
+
+INSERT INTO room_facility (facility_type_facility_id, room_type_room_type_id, quantity) VALUES 
+(1, 1, 1),
+(2, 2, 1);
+
+commit;
+
+INSERT INTO guest_history (room_room_id, person_client_id, room_room_type_room_type_id, check_in_date, check_out_date) VALUES 
+('101', 1, 1, TO_DATE('2023-10-10', 'YYYY-MM-DD'), TO_DATE('2023-10-15', 'YYYY-MM-DD')),
+('102', 2, 2, TO_DATE('2023-10-20', 'YYYY-MM-DD'), TO_DATE('2023-10-25', 'YYYY-MM-DD'));
+
+commit;
+
+INSERT INTO contact_information_field (contact_information_info_id, client_client_id) VALUES 
+(1, 1),
+(2, 1),
+(3, 1);
+
+commit;
+
+INSERT INTO employee (first_name, last_name) VALUES 
+('Alice', 'Smith'),
+('Bob', 'Johnson');
+
+commit;
+
+INSERT INTO app_user (username_mail, password_hash, employee_employee_id, user_type_type_id) VALUES 
+('alice.smith@example.com', 'hashedpassword789', 1, 2),
+('bob.johnson@example.com', 'hashedpassword012', 2, 2);
 
 commit;

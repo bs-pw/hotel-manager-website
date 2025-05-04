@@ -582,3 +582,10 @@ INSERT INTO app_user (username_mail, password_hash, employee_employee_id, user_t
 ('bob.johnson@example.com', 'hashedpassword012', 2, 2);
 
 commit;
+
+INSERT INTO price (room_type_room_type_id, price, valid_from, valid_to) VALUES 
+(1, 200.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), TO_DATE('2023-10-31', 'YYYY-MM-DD')),
+(2, 300.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), NULL),
+(3, 150.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), NULL);
+
+commit;

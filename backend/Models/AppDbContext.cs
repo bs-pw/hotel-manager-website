@@ -21,8 +21,12 @@ public class AppDbContext : DbContext
     public DbSet<Price> price {get; set;} = null!;
     public DbSet<Client> client {get; set;} = null!;
     public DbSet<Person> person {get; set;} = null!;
-
     public DbSet<Company> company {get; set;} = null!;
+    public DbSet<ContactInformationField> contact_information_field {get; set;} = null!;
+    public DbSet<ContactInformation> contact_information {get; set;} = null!;
+    public DbSet<ContactInformationType> contact_information_type {get; set;} = null!;
+
+
 
 
 

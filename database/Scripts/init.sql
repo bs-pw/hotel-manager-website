@@ -17,7 +17,7 @@ ALTER TABLE amenity_type ADD CONSTRAINT amenity_type_pk PRIMARY KEY (amenity_id)
 
 CREATE TABLE client (
     client_id          SERIAL NOT NULL,
-    preffered_language VARCHAR(16) NOT NULL
+    preferred_language VARCHAR(16) NOT NULL
 );
 
 ALTER TABLE client ADD CONSTRAINT client_pk PRIMARY KEY (client_id);
@@ -25,7 +25,7 @@ ALTER TABLE client ADD CONSTRAINT client_pk PRIMARY KEY (client_id);
 CREATE TABLE client_analytics (
     year                 INTEGER NOT NULL,
     month                INTEGER NOT NULL,
-    preffered_room       VARCHAR(32) NOT NULL,
+    preferred_room       VARCHAR(32) NOT NULL,
     total_bookings_count INTEGER NOT NULL
 );
 
@@ -432,7 +432,7 @@ INSERT INTO amenity_in_hotel (hotel_hotel_id, amenity_type_amenity_id, location)
 
 commit;
 
-INSERT INTO client (preffered_language) VALUES 
+INSERT INTO client (preferred_language) VALUES 
 ('English'),
 ('Spanish'),
 ('French');

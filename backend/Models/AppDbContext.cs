@@ -19,6 +19,11 @@ public class AppDbContext : DbContext
     public DbSet<ReservationsExtra> reservations_extra {get; set;} = null!;
     public DbSet<Room> room {get; set;} = null!;
     public DbSet<Price> price {get; set;} = null!;
+    public DbSet<Client> client {get; set;} = null!;
+    public DbSet<Person> person {get; set;} = null!;
+
+    public DbSet<Company> company {get; set;} = null!;
+
 
 
     // protected override void OnModelCreating(ModelBuilder modelBuilder)

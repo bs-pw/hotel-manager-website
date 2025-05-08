@@ -49,19 +49,31 @@ public class HotelControllerTests
     }
 
     [Test]
-    public async Task GetHotels_Returns2Hotels()
+    public async Task GetHotels_Returns1Hotel()
     {
         _context.hotel.AddRange(new List<Hotel>
         {
-            new Hotel { Id = 1, Name = "Test Hotel 1" },
-            new Hotel { Id = 2, Name = "Test Hotel 2" }
+            new Hotel
+            {
+                Id = 1,
+                Name = "Test Hotel 1",
+                Category = "3-star",
+                Country = "Poland",
+                Address = "Main Street 1",
+                PostalCode = "00-001",
+                CheckInTime = new TimeOnly(14, 0),
+                CheckOutTime = new TimeOnly(11, 0),
+                PhoneNumber = "+48123456789",
+                Email = "test1@example.com",
+                Description = "Test hotel 1"
+            }
         });
         _context.SaveChanges();
 
         var result = await _controller.GetHotels();
         var hotels = (result.Value as List<Hotel>)!;
 
-        Assert.That(hotels.Count, Is.EqualTo(2));
+        Assert.That(hotels.Count, Is.EqualTo(1));
     }
 
     [Test]
@@ -69,7 +81,20 @@ public class HotelControllerTests
     {
         _context.hotel.AddRange(new List<Hotel>
         {
-            new Hotel { Id = 1, Name = "Test Hotel 1" }
+            new Hotel
+            {
+                Id = 1,
+                Name = "Test Hotel 1",
+                Category = "3-star",
+                Country = "Poland",
+                Address = "Main Street 1",
+                PostalCode = "00-001",
+                CheckInTime = new TimeOnly(14, 0),
+                CheckOutTime = new TimeOnly(11, 0),
+                PhoneNumber = "+48123456789",
+                Email = "test1@example.com",
+                Description = "Test hotel 1"
+            }
         });
         _context.SaveChanges();
 

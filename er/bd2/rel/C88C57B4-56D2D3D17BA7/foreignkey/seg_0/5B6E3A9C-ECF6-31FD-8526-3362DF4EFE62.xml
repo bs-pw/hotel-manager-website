@@ -1,8 +1,8 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="ADFA7029-6BAD-AC57-0E45-23D98578FF80" containerWithKeyObject="0BBBBF41-8A62-8C73-C35F-51164F10B31B" localFKIndex="47885AB0-F47A-8E18-463E-F90319D9EF32" name="Current_price_Room_type_FK">
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="5B6E3A9C-ECF6-31FD-8526-3362DF4EFE62" containerWithKeyObject="E09E98EF-B78D-6963-3E53-0CF8511DE5C9" localFKIndex="5C8F4E0C-5F7B-326C-15F6-5809C6A35701" name="Pricev1_Room_type_FK">
 <createdBy>Maci9</createdBy>
-<createdTime>2025-04-27 21:16:11 UTC</createdTime>
-<generatorID>75464B43-0681-2F71-0D93-F2B2040AE86B</generatorID>
+<createdTime>2025-05-14 18:42:09 UTC</createdTime>
+<generatorID>8A9A35EA-8AE8-8555-2547-C128DF3F577A</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
 <referredTableLongName>Room_type</referredTableLongName>
 <deleteRule>NO ACTION</deleteRule>

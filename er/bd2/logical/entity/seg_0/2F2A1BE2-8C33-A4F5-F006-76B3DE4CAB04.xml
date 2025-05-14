@@ -27,16 +27,18 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="preffered_language" id="21703636-D496-1F9A-A32F-486D6B458110">
-<createdBy>bytar</createdBy>
-<createdTime>2025-04-03 14:14:33 UTC</createdTime>
+<Attribute name="language_id" id="5D371F71-E052-90AF-2243-CF4F0F8D4801">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-14 18:36:40 UTC</createdTime>
+<generatorID>7E48A94A-1E34-98E3-D4BB-4E6423A56FFA</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
+<referedAttribute>CFEB7C28-BBFC-734D-C96D-56DEC1716407</referedAttribute>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT024</logicalDatatype>
+<logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
@@ -45,8 +47,9 @@
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-02 17:27:53 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>

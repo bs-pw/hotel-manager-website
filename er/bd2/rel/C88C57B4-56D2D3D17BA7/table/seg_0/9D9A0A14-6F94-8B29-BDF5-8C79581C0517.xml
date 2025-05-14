@@ -16,8 +16,7 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>12</dataTypePrecision>
-<ownDataTypeParameters>,12,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="username/mail" id="4C4427D3-4445-0BBB-FD57-B861D2D504EA">
@@ -27,9 +26,8 @@
 <ownerDesignName>bd2</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT024</logicalDatatype>
-<dataTypeSize>64 CHAR</dataTypeSize>
-<ownDataTypeParameters>64 CHAR,,</ownDataTypeParameters>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="password_hash" id="85718528-A944-8126-5F10-D0E2265ABD60">
@@ -40,8 +38,7 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
-<dataTypeSize>64 CHAR</dataTypeSize>
-<ownDataTypeParameters>64 CHAR,,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="Employee_employee_id" id="BDAFF3C0-4ADA-496B-4FDA-5E85DB48750C">
@@ -53,7 +50,6 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>4</dataTypePrecision>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
@@ -70,12 +66,11 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>9</dataTypePrecision>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="7BE7F526-7DAB-8C7E-3424-B3B653442B94" referredColumn="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C"/>
+<colAssociation fkAssociation="EAB0912E-9A44-2A17-FC58-730059B0ABF6" referredColumn="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C"/>
 </associations>
 </Column>
 <Column name="User_type_type_id" id="39FBA28C-9245-CA71-E0E1-2888CEB0CEC2">
@@ -86,7 +81,6 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>3</dataTypePrecision>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
@@ -152,9 +146,9 @@
 <colUsage columnID="39FBA28C-9245-CA71-E0E1-2888CEB0CEC2"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="07B8D6BF-206C-00C6-BB17-2FB9053255B5" name="System_user_Client_FK">
+<ind_PK_UK id="8D0D199D-0E47-0B72-8CAB-C4D5E9E671DE" name="System_user_Client_FK">
 <createdBy>Maci9</createdBy>
-<createdTime>2025-04-27 21:01:29 UTC</createdTime>
+<createdTime>2025-05-14 18:47:51 UTC</createdTime>
 <generatorID>3C145294-5CE0-6B4C-C228-77CA2B78D7AB</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
 <indexState>Foreign Key</indexState>

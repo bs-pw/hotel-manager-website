@@ -17,7 +17,7 @@ ALTER TABLE amenity_type ADD CONSTRAINT amenity_type_pk PRIMARY KEY (amenity_id)
 
 CREATE TABLE client (
     client_id          SERIAL NOT NULL,
-    preffered_language VARCHAR(16) NOT NULL
+    preferred_language INTEGER NOT NULL
 );
 
 ALTER TABLE client ADD CONSTRAINT client_pk PRIMARY KEY (client_id);
@@ -25,7 +25,7 @@ ALTER TABLE client ADD CONSTRAINT client_pk PRIMARY KEY (client_id);
 CREATE TABLE client_analytics (
     year                 INTEGER NOT NULL,
     month                INTEGER NOT NULL,
-    preffered_room       VARCHAR(32) NOT NULL,
+    preferred_room       VARCHAR(32) NOT NULL,
     total_bookings_count INTEGER NOT NULL
 );
 
@@ -114,6 +114,15 @@ CREATE TABLE hotel (
 );
 
 ALTER TABLE hotel ADD CONSTRAINT hotel_pk PRIMARY KEY (hotel_id);
+
+CREATE TABLE language (
+    language_id   SERIAL NOT NULL,
+    language_name VARCHAR(32) NOT NULL
+);
+
+ALTER TABLE language ADD CONSTRAINT language_pk PRIMARY KEY ( language_id );
+
+
 
 CREATE TABLE payment (
     payment_id                                             BIGSERIAL NOT NULL,
@@ -262,7 +271,7 @@ CREATE TABLE room_type (
 
 ALTER TABLE room_type ADD CONSTRAINT room_type_pk PRIMARY KEY (room_type_id);
 
-CREATE TABLE system_user (
+CREATE TABLE app_user (
     user_id              BIGSERIAL NOT NULL,
     username_mail        VARCHAR(64) NOT NULL,
     password_hash        VARCHAR(64) NOT NULL,
@@ -271,7 +280,7 @@ CREATE TABLE system_user (
     user_type_type_id    INTEGER NOT NULL
 );
 
-ALTER TABLE system_user ADD CONSTRAINT system_user_pk PRIMARY KEY (user_id);
+ALTER TABLE app_user ADD CONSTRAINT app_user_pk PRIMARY KEY (user_id);
 
 CREATE TABLE user_type (
     type_id SERIAL NOT NULL,
@@ -287,6 +296,10 @@ ALTER TABLE amenity_in_hotel
 ALTER TABLE amenity_in_hotel
     ADD CONSTRAINT amenity_in_hotel_hotel_fk FOREIGN KEY ( hotel_hotel_id )
         REFERENCES hotel ( hotel_id );
+
+ALTER TABLE client
+    ADD CONSTRAINT client_language_fk FOREIGN KEY ( preferred_language )
+        REFERENCES language ( language_id );
 
 ALTER TABLE company
     ADD CONSTRAINT company_client_fk FOREIGN KEY ( client_id )
@@ -394,14 +407,14 @@ ALTER TABLE room_type
     ADD CONSTRAINT room_type_room_standard_fk FOREIGN KEY ( room_standard_standard_id )
         REFERENCES room_standard ( standard_id );
 
-ALTER TABLE system_user
-    ADD CONSTRAINT system_user_client_fk FOREIGN KEY ( client_client_id )
+ALTER TABLE app_user
+    ADD CONSTRAINT app_user_client_fk FOREIGN KEY ( client_client_id )
         REFERENCES client ( client_id );
 
-ALTER TABLE system_user
-    ADD CONSTRAINT system_user_employee_fk FOREIGN KEY ( employee_employee_id )
+ALTER TABLE app_user
+    ADD CONSTRAINT app_user_employee_fk FOREIGN KEY ( employee_employee_id )
         REFERENCES employee ( employee_id );
 
-ALTER TABLE system_user
-    ADD CONSTRAINT system_user_user_type_fk FOREIGN KEY ( user_type_type_id )
+ALTER TABLE app_user
+    ADD CONSTRAINT app_user_user_type_fk FOREIGN KEY ( user_type_type_id )
         REFERENCES user_type ( type_id );

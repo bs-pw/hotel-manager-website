@@ -1,9 +1,10 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="9D9A0A14-6F94-8B29-BDF5-8C79581C0517" name="System_user">
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="9D9A0A14-6F94-8B29-BDF5-8C79581C0517" name="App_user">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-26 20:16:57 UTC</createdTime>
 <generatorID>71C743A0-ACF9-73D7-88C3-8D964516404C</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
+<ordsAlias>system_user</ordsAlias>
 <allowColumnReorder>false</allowColumnReorder>
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>

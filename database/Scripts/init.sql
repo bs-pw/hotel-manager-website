@@ -126,12 +126,12 @@ CREATE TABLE hotel (
 
 ALTER TABLE hotel ADD CONSTRAINT hotel_pk PRIMARY KEY (hotel_id);
 
-CREATE TABLE language (
+CREATE TABLE preferred_language (
     language_id   SERIAL NOT NULL,
     language_name VARCHAR(32) NOT NULL
 );
 
-ALTER TABLE language ADD CONSTRAINT language_pk PRIMARY KEY ( language_id );
+ALTER TABLE preferred_language ADD CONSTRAINT language_pk PRIMARY KEY ( language_id );
 
 
 
@@ -314,7 +314,7 @@ ALTER TABLE app_user
 
 ALTER TABLE client
     ADD CONSTRAINT client_language_fk FOREIGN KEY ( preferred_language )
-        REFERENCES language ( language_id );
+        REFERENCES preferred_language ( language_id );
 
 ALTER TABLE company
     ADD CONSTRAINT company_client_fk FOREIGN KEY ( client_id )
@@ -421,3 +421,51 @@ ALTER TABLE room_type
 ALTER TABLE room_type
     ADD CONSTRAINT room_type_room_standard_fk FOREIGN KEY ( room_standard_standard_id )
         REFERENCES room_standard ( standard_id );
+
+
+CREATE OR REPLACE PROCEDURE insert_company (
+    p_language INTEGER,
+    p_name VARCHAR(64),
+    p_tax_id BIGINT
+)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_client_id INTEGER;
+BEGIN
+    INSERT INTO client (preferred_language)
+    VALUES (p_language)
+    RETURNING client_id INTO v_client_id;
+    INSERT INTO company (client_id, company_name, tax_id)
+    VALUES (v_client_id, p_name, p_tax_id);
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE NOTICE 'Error occurred, rolling back: %', SQLERRM;
+        RAISE;
+END;
+$$;
+
+
+
+CREATE OR REPLACE PROCEDURE insert_person (
+    p_language INTEGER,
+    p_f_name    VARCHAR(32),
+    p_l_name     VARCHAR(32),
+    p_date_of_birth DATE,
+    p_gender        VARCHAR(16))
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_client_id INTEGER;
+BEGIN
+        INSERT INTO client (preferred_language)
+        VALUES (p_language)
+        RETURNING client_id INTO v_client_id;
+        INSERT INTO person (client_id, first_name, last_name, date_of_birth, gender)
+        VALUES (v_client_id, p_f_name, p_l_name, p_date_of_birth, p_gender);
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error occurred, rolling back: %', SQLERRM;
+            RAISE;
+END;
+$$;

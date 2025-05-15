@@ -24,30 +24,31 @@ INSERT INTO amenity_in_hotel (hotel_hotel_id, amenity_type_amenity_id, location)
 
 commit;
 
-INSERT INTO language (language_name) VALUES 
+INSERT INTO preferred_language (language_name) VALUES 
 ('English'),
 ('Spanish'),
 ('French');
 
 commit;
 
-INSERT INTO client (preferred_language) VALUES 
-(1),
-(2),
-(3);
+
+CALL insert_person(1, 'John', 'Doe', TO_DATE('1985-06-15', 'YYYY-MM-DD'), 'Male');
 
 commit;
 
-INSERT INTO person (client_id, first_name, last_name, date_of_birth, gender) VALUES 
-(1, 'John', 'Doe', TO_DATE('1985-06-15', 'YYYY-MM-DD'), 'Male'),
-(2, 'Maria', 'Gonzalez', TO_DATE('1990-03-22', 'YYYY-MM-DD'), 'Female'),
-(3, 'Pierre', 'Dupont', TO_DATE('1978-11-05', 'YYYY-MM-DD'), 'Male');
+CALL insert_person(2, 'Maria', 'Gonzalez', TO_DATE('1990-03-22', 'YYYY-MM-DD'), 'Female');
 
 commit;
 
-INSERT INTO company (client_id, company_name, tax_id) VALUES 
-(1, 'TechCorp', 123456789),
-(2, 'Global Solutions', 987654321);
+CALL insert_person(3, 'Pierre', 'Dupont', TO_DATE('1978-11-05', 'YYYY-MM-DD'), 'Male');
+
+commit;
+
+CALL insert_company(1, 'TechCorp', 123456789);
+
+commit;
+
+CALL insert_company(2, 'Global Solutions', 987654321);
 
 commit;
 

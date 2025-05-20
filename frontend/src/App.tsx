@@ -1,23 +1,44 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, BrowserRouter, useNavigate } from 'react-router-dom'
 import MainPage from './pages/MainPage'
+import Reservations from './pages/Reservations'
+import RoomAvailability from './pages/RoomAvailability'
 
-function App() {
+import { Container, Button } from 'react-bootstrap'
+// import "./styles.css"
+
+
+function NaviagtionButtons() {
+  const navigate = useNavigate();
+
   return (
-    <div className="App">
-      <div style={{ 
-        padding: '1rem',
-        maxWidth: '800px',
-        margin: '0 auto'
-      }}>
-        {/* this will always show */}
-        
-        {/* these show based on current endpoint*/}
-        <Routes>
-          <Route path="/" element={<MainPage />} />
-        </Routes>
-      </div>
-    </div>
+    // <Container>
+    <>
+      <Button variant='primary' className="my-3 me-2" onClick={() => navigate("/")}>
+        Home
+      </Button>
+      <Button variant='primary' className="my-3 me-2" onClick={() => navigate("/reservations")}>
+        Reservations
+      </Button>
+      <Button variant="primary" className="my-3 me-2" onClick={() => navigate("/rooms_availability")}>
+        Room Availability
+      </Button>
+    </>
+    // </Container>
   )
 }
 
-export default App
+
+export default function App() {
+  return (
+    <Container>
+      <BrowserRouter>
+        <NaviagtionButtons />
+        <Routes>
+          <Route path="/" element={<MainPage />} />
+          <Route path="/reservations" element={<Reservations />} />
+          <Route path="/rooms_availability" element={<RoomAvailability />} />
+        </Routes>
+      </BrowserRouter>
+    </Container>
+  )
+}

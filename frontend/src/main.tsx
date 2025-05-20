@@ -1,10 +1,18 @@
+import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import { BrowserRouter } from 'react-router-dom';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+import 'bootstrap/dist/css/bootstrap.min.css';
+
+
+const div = document.getElementById('root');
+if (!div) {
+  throw new Error("Root not found");
+}
+
+const root = ReactDOM.createRoot(div);
 root.render(
-  <BrowserRouter>
+  <React.StrictMode>
     <App />
-  </BrowserRouter>
+  </React.StrictMode>
 );

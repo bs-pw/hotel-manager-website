@@ -4,7 +4,7 @@ import Reservations from './pages/Reservations'
 import RoomAvailability from './pages/RoomAvailability'
 
 import { Container, Button } from 'react-bootstrap'
-// import "./styles.css"
+import "./styles.css"
 
 
 function NaviagtionButtons() {
@@ -12,17 +12,35 @@ function NaviagtionButtons() {
 
   return (
     // <Container>
-    <>
-      <Button variant='primary' className="my-3 me-2" onClick={() => navigate("/")}>
+    <div className='navButtons'>
+      <Button
+        // style={{ backgroundColor: "#a084ee73", color: "white" }}
+        variant="secondary"
+        className="my-3 me-2"
+        onClick={() => navigate("/")}
+      // active
+      >
         Home
       </Button>
-      <Button variant='primary' className="my-3 me-2" onClick={() => navigate("/reservations")}>
+      <Button
+        // style={{ backgroundColor: "#a084ee73", color: "white" }}
+        variant="secondary"
+        className="my-3 me-2"
+        onClick={() => navigate("/reservations")}
+      // active
+      >
         Reservations
       </Button>
-      <Button variant="primary" className="my-3 me-2" onClick={() => navigate("/rooms_availability")}>
+      <Button
+        // style={{ backgroundColor: "#a084ee73", color: "white" }}
+        variant="secondary"
+        className="my-3 me-2"
+        onClick={() => navigate("/rooms_availability")}
+      // active
+      >
         Room Availability
       </Button>
-    </>
+    </div>
     // </Container>
   )
 }
@@ -30,7 +48,7 @@ function NaviagtionButtons() {
 
 export default function App() {
   return (
-    <Container>
+    <Container className='app-main'>
       <BrowserRouter>
         <NaviagtionButtons />
         <Routes>

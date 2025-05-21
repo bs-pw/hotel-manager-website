@@ -1,6 +1,36 @@
+body {
+    background: linear-gradient(135deg, #534f52 0%, #ffffff 100%);
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.navButtons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 32px;
+    gap: 12px;
+}
+
+.fog-gradient {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 400px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 50% 50%, rgba(160, 132, 238, 0.45) 0%, rgba(255, 255, 255, 0) 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+}
+
 .hej {
-    background-color: #007bff;
-    color: white;
+    color: black;
     margin-right: 8px;
     margin-top: 20px;
     padding-top: 20px;

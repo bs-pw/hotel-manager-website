@@ -1,0 +1,112 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="71C743A0-ACF9-73D7-88C3-8D964516404C" name="System_user">
+<createdBy>stud</createdBy>
+<createdTime>2025-04-24 23:16:07 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="user_id" id="6AE1EEB1-DC6E-9704-9201-9BF23E75B6B4">
+<createdBy>stud</createdBy>
+<createdTime>2025-04-24 23:16:18 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="username/mail" id="AD359549-882F-53BE-8BB1-25AAC7CD8394">
+<createdBy>stud</createdBy>
+<createdTime>2025-04-24 23:16:23 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="password_hash" id="BD329C4D-C81E-C95C-91A8-C53D82082A00">
+<createdBy>stud</createdBy>
+<createdTime>2025-04-24 23:17:00 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="employee_id" id="386464D4-C5D5-F9F4-7DB9-2770C46B6773">
+<createdBy>stud</createdBy>
+<createdTime>2025-04-24 23:21:19 UTC</createdTime>
+<generatorID>ED6C8D8B-B8A5-DA94-3D99-A070392B0E19</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>01197CC8-DFD6-C8D6-07C2-27A45C3CE824</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="client_id" id="837A4C0F-099A-8DFA-CE55-9C3207113A61">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 18:02:56 UTC</createdTime>
+<generatorID>3C145294-5CE0-6B4C-C228-77CA2B78D7AB</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>3B47EB4F-B709-4080-9E8E-AC84F894BA4A</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="type_id" id="F4922030-61E6-5ED0-60AD-F52452321C1D">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 18:35:43 UTC</createdTime>
+<generatorID>793503C2-0A2B-B8D3-09A0-5F24C157C57F</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>991AC2D8-F735-035D-172A-69ACDBD9D834</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="641FEF33-D6AD-E9EE-717F-6935622E8D5D" name="System_user PK">
+<createdBy>stud</createdBy>
+<createdTime>2025-04-24 23:21:04 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>6AE1EEB1-DC6E-9704-9201-9BF23E75B6B4</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

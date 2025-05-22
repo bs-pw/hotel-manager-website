@@ -1,9 +1,27 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using backend.Models.Common;
 namespace backend.Models;
 
-class Person : Client
+public class Person
 {
-    [Column("name")]
-    public string Name
+    [Key]
+    [Column("client_id")]
+    public int Id {get; set;}
+
+    [Column("first_name")]
+    public string FirstName {get; set;} = null!;
     
+    [Column("last_name")]
+    public string LastName {get; set;} = null!;
+
+    [Column("date_of_birth")]
+    public DateOnly DateOfBirth {get; set;}
+
+    [Column("gender")]
+    public string Gender {get; set;} = null!;
+    
+    [ForeignKey("Id")]
+    public virtual Client Client { get; set; } = null!;
+
 }

@@ -18,7 +18,7 @@ public class RoomFacilityController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<RoomFacility>>> GetAmenityTypes()
+    public async Task<ActionResult<IEnumerable<RoomFacility>>> GetRoomFacilities()
     {
         _logger.LogInformation("Getting all Amenity Types");
         return await _context.room_facility

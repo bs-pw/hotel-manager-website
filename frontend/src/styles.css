@@ -1,3 +1,4 @@
+/* main.tsx */
 body {
     background: linear-gradient(135deg, #534f52 0%, #ffffff 100%);
     min-height: 100vh;
@@ -5,15 +6,6 @@ body {
     font-family: "Inter", sans-serif;
     position: relative;
     overflow-x: hidden;
-}
-
-.navButtons {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    margin-top: 32px;
-    gap: 12px;
 }
 
 .fog-gradient {
@@ -29,6 +21,51 @@ body {
     z-index: 0;
 }
 
+/* App.tsx */
+.navButtons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 32px;
+    margin-bottom: 32px;
+    gap: 12px;
+}
+
+/* MainPage.tsx */
+.main-page {
+    align-content: center;
+    
+}
+
+/* RoomAvailability.tsx */
+.room-view {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    height: 70vh;
+}
+
+.rooms-view {
+    flex: 0 0 300px;
+    background: #131517;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+.rooms-results {
+    flex: 1 1 0;
+    background: #131517;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px #0001;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+
+/* Reservations.tsx */
 .hej {
     color: black;
     margin-right: 8px;

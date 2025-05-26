@@ -1,4 +1,3 @@
-
 -- example data
 
 INSERT INTO hotel (
@@ -60,9 +59,10 @@ INSERT INTO contact_information_type (type_name) VALUES
 commit;
 
 INSERT INTO contact_information (contact_information_type_info_type_id, info, date) VALUES 
-(1, 'john.doe@example.com', TO_DATE('2023-01-01', 'YYYY-MM-DD')),
-(2, '555-123-4567', TO_DATE('2023-01-01', 'YYYY-MM-DD')),
-(3, '123 Main St, Anytown, USA', TO_DATE('2023-01-01', 'YYYY-MM-DD'));
+(1, 'john.doe@example.com', TO_DATE('2023-10-01', 'YYYY-MM-DD')),
+(2, '555-123-4567', TO_DATE('2023-10-01', 'YYYY-MM-DD'));
+INSERT INTO contact_information (contact_information_type_info_type_id, info) VALUES 
+(3, '123 Main St, Anytown, USA');
 
 commit;
 
@@ -87,14 +87,16 @@ commit;
 
 INSERT INTO room (room_id, room_status_status_id, room_type_room_type_id, floor_number, last_cleaned_date) VALUES 
 ('101', 1, 1, 1, TO_DATE('2023-10-01', 'YYYY-MM-DD')),
-('102', 1, 2, 1, TO_DATE('2023-10-01', 'YYYY-MM-DD')),
-('103', 2, 3, 1, TO_DATE('2023-10-01', 'YYYY-MM-DD'));
+('102', 1, 2, 1, TO_DATE('2023-10-01', 'YYYY-MM-DD'));
+INSERT INTO room (room_id, room_status_status_id, room_type_room_type_id, floor_number) VALUES 
+('103', 2, 3, 1);
 
 commit;
 
 INSERT INTO reservation (client_client_id, start_date, end_date, number_of_guests) VALUES 
-(1, TO_DATE('2023-10-10', 'YYYY-MM-DD'), TO_DATE('2023-10-15', 'YYYY-MM-DD'), 2),
-(2, TO_DATE('2023-10-20', 'YYYY-MM-DD'), TO_DATE('2023-10-25', 'YYYY-MM-DD'), 4);
+(1, TO_DATE('2023-10-10', 'YYYY-MM-DD'), TO_DATE('2023-10-15', 'YYYY-MM-DD'), 2);
+INSERT INTO reservation (client_client_id, end_date, number_of_guests) VALUES 
+(2, CURRENT_DATE, 4);
 
 commit;
 
@@ -106,8 +108,9 @@ INSERT INTO reservation_state (name) VALUES
 commit;
 
 INSERT INTO reservation_state_chonology (reservation_reservation_id, date, reservation_state_state_id) VALUES 
-(1, TO_DATE('2023-10-01', 'YYYY-MM-DD'), 1),
-(2, TO_DATE('2023-10-05', 'YYYY-MM-DD'), 1);
+(1, TO_DATE('2023-10-01', 'YYYY-MM-DD'), 1);
+INSERT INTO reservation_state_chonology (reservation_reservation_id, reservation_state_state_id) VALUES 
+(2, 1);
 
 commit;
 
@@ -119,8 +122,9 @@ INSERT INTO payment_method (method_name) VALUES
 commit;
 
 INSERT INTO payment (payment_method_method_id, amount, payment_date, reservation_state_chonology_chronology_id, reservation_state_chonology_reservation_reservation_id) VALUES 
-(1, 500.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), 1, 1),
-(2, 1000.00, TO_DATE('2023-10-05', 'YYYY-MM-DD'), 2, 2);
+(1, 500.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), 1, 1);
+INSERT INTO payment (payment_method_method_id, amount, reservation_state_chonology_chronology_id, reservation_state_chonology_reservation_reservation_id) VALUES 
+(2, 1000.00, 2, 2);
 
 commit;
 
@@ -159,8 +163,9 @@ INSERT INTO room_facility (facility_type_facility_id, room_type_room_type_id, qu
 commit;
 
 INSERT INTO guest_history (room_room_id, person_client_id, room_room_type_room_type_id, check_in_date, check_out_date) VALUES 
-('101', 1, 1, TO_DATE('2023-10-10', 'YYYY-MM-DD'), TO_DATE('2023-10-15', 'YYYY-MM-DD')),
-('102', 2, 2, TO_DATE('2023-10-20', 'YYYY-MM-DD'), TO_DATE('2023-10-25', 'YYYY-MM-DD'));
+('101', 1, 1, TO_DATE('2023-10-10', 'YYYY-MM-DD'), TO_DATE('2023-10-15', 'YYYY-MM-DD'));
+INSERT INTO guest_history (room_room_id, person_client_id, room_room_type_room_type_id, check_out_date) VALUES 
+('102', 2, 2, CURRENT_DATE);
 
 commit;
 
@@ -185,7 +190,8 @@ commit;
 
 INSERT INTO price (room_type_room_type_id, price, valid_from, valid_to) VALUES 
 (1, 200.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), TO_DATE('2023-10-31', 'YYYY-MM-DD')),
-(2, 300.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), NULL),
-(3, 150.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), NULL);
+(2, 300.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), NULL);
+INSERT INTO price (room_type_room_type_id, price, valid_to) VALUES 
+(3, 150.00, NULL);
 
 commit;

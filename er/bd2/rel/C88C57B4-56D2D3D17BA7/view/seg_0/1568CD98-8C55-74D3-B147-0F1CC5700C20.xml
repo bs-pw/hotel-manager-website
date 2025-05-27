@@ -1,0 +1,131 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableView class="oracle.dbtools.crest.model.design.relational.TableView" directorySegmentName="seg_0" id="1568CD98-8C55-74D3-B147-0F1CC5700C20" name="Person">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:06:23 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<ordsAlias>view_3</ordsAlias>
+<userDefined>true</userDefined>
+<userDefinedSQL><![CDATA[SELECT
+    client_t.client_id,
+    client_t.preferred_language_language_id,
+    person_t.first_name,
+    person_t.last_name,
+    person_t.date_of_birth,
+    person_t.gender
+FROM
+         person_t
+    INNER JOIN client_t ON client_t.client_id = person_t.client_id]]></userDefinedSQL>
+<parsed>true</parsed>
+<viewElements>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="client_id" id="E27063F4-CCBB-A6BF-4922-5972BA1AACE0">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:07:52 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>NUMBER</dataType>
+<headerAlias>client_id</headerAlias>
+<reference>false</reference>
+<referencedColumn>A7B88C5B-CB31-4A29-5BA7-CFF863E0561C</referencedColumn>
+<table>AC4F08FB-5235-446E-11F7-20C469CAC768</table>
+</viewElement>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="preferred_language_language_id" id="15B8A34A-0D86-F449-C38F-F466B79502E5">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:07:52 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>NUMBER</dataType>
+<headerAlias>preferred_language_language_id</headerAlias>
+<reference>false</reference>
+<referencedColumn>7A2B60F8-BCE6-F465-5BE9-2F81DEF15AC8</referencedColumn>
+<table>AC4F08FB-5235-446E-11F7-20C469CAC768</table>
+</viewElement>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="first_name" id="3F9B0B20-4833-B9C3-28E0-5F8CCE956323">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:07:52 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>VARCHAR2</dataType>
+<headerAlias>first_name</headerAlias>
+<reference>false</reference>
+<referencedColumn>7D8FB30F-11A8-0071-7C26-1EA07D1501B0</referencedColumn>
+<table>99C44529-18E6-01C5-C8F3-2D8A85E34E7E</table>
+</viewElement>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="last_name" id="610BB110-E432-0351-B03B-673800E67D77">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:07:52 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>VARCHAR2</dataType>
+<headerAlias>last_name</headerAlias>
+<reference>false</reference>
+<referencedColumn>DA24E463-868E-86BE-016E-D3F70DE3DB7A</referencedColumn>
+<table>99C44529-18E6-01C5-C8F3-2D8A85E34E7E</table>
+</viewElement>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="date_of_birth" id="4B486977-33AC-5B12-EC93-33D53E4DCF13">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:07:52 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>DATE</dataType>
+<headerAlias>date_of_birth</headerAlias>
+<reference>false</reference>
+<referencedColumn>384A9A3D-6F41-98B3-C098-086C0B0C3E20</referencedColumn>
+<table>99C44529-18E6-01C5-C8F3-2D8A85E34E7E</table>
+</viewElement>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="gender" id="172439CA-D664-AEB5-08E3-B9715B240F8F">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:07:52 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>VARCHAR2</dataType>
+<headerAlias>gender</headerAlias>
+<reference>false</reference>
+<referencedColumn>93A40441-1FAC-B8E8-9322-57E35A6BAFB2</referencedColumn>
+<table>99C44529-18E6-01C5-C8F3-2D8A85E34E7E</table>
+</viewElement>
+</viewElements>
+<usedObjects>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="99C44529-18E6-01C5-C8F3-2D8A85E34E7E">
+<container>true</container>
+<tableName>Person_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="AC4F08FB-5235-446E-11F7-20C469CAC768">
+<container>true</container>
+<tableName>Client_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C">
+<columnName>client_id</columnName>
+<tableName>Client_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="7A2B60F8-BCE6-F465-5BE9-2F81DEF15AC8">
+<columnName>Preferred_language_language_id</columnName>
+<tableName>Client_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="7D8FB30F-11A8-0071-7C26-1EA07D1501B0">
+<columnName>first_name</columnName>
+<tableName>Person_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="DA24E463-868E-86BE-016E-D3F70DE3DB7A">
+<columnName>last_name</columnName>
+<tableName>Person_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="384A9A3D-6F41-98B3-C098-086C0B0C3E20">
+<columnName>date_of_birth</columnName>
+<tableName>Person_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="93A40441-1FAC-B8E8-9322-57E35A6BAFB2">
+<columnName>gender</columnName>
+<tableName>Person_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="C01636C7-EBD8-CE73-52A9-270569199F4E">
+<columnName>client_id</columnName>
+<tableName>Person_T</tableName>
+</UsedObject>
+</usedObjects>
+</TableView>

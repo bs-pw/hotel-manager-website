@@ -27,7 +27,7 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="language_id" id="5D371F71-E052-90AF-2243-CF4F0F8D4801">
+<Attribute name="Preferred_language_language_id" id="5D371F71-E052-90AF-2243-CF4F0F8D4801">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-05-14 18:36:40 UTC</createdTime>
 <generatorID>7E48A94A-1E34-98E3-D4BB-4E6423A56FFA</generatorID>

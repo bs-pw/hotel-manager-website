@@ -1,9 +1,10 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="24ABA909-A2F3-968B-4DF5-7FDA13BF47F5" name="Language">
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="24ABA909-A2F3-968B-4DF5-7FDA13BF47F5" name="Preferred_language">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-05-14 18:42:09 UTC</createdTime>
 <generatorID>31AD2BDB-523F-1DA6-A138-78FD8D260060</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
+<ordsAlias>language</ordsAlias>
 <allowColumnReorder>false</allowColumnReorder>
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>

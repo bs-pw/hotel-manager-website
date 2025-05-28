@@ -9,12 +9,12 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-    const [token, setToken] = useState<string | null>(() => localStorage.getItem("jwt") || null);
+    const [token, setToken] = useState<string | null>(() => localStorage.getItem("token") || null);
 
     const handleSetToken = (newToken: string | null) => {
         setToken(newToken);
-        if (newToken) localStorage.setItem("jwt", newToken);
-        else localStorage.removeItem("jwt");
+        if (newToken) localStorage.setItem("token", newToken);
+        else localStorage.removeItem("token");
     };
 
     const logout = () => handleSetToken(null);

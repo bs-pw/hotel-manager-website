@@ -1,4 +1,5 @@
-import { Routes, Route, BrowserRouter, useNavigate } from 'react-router-dom'
+import { Routes, Route, BrowserRouter, useNavigate, useLocation } from 'react-router-dom'
+import { useEffect } from "react";
 import MainPage from './pages/MainPage'
 import Reservations from './pages/Reservations'
 import RoomAvailability from './pages/RoomAvailability'
@@ -7,7 +8,7 @@ import AdminDashboard from './pages/AdminDashboard'
 import ProtectedRoute from './components/ProtectedRoute'
 import ProtectedAdminRoute from './components/ProtectedAdminRoute'
 import { AuthProvider, useAuth } from './services/AuthContext'
-import { isAdmin } from './services/jwtUtils'
+import { isAdmin, isTokenExpired } from './services/jwtUtils'
 
 import { Container, Button } from 'react-bootstrap'
 import "./styles.css"
@@ -88,9 +89,7 @@ export default function App() {
               </ProtectedAdminRoute>
             } />
             <Route path="/" element={
-              <ProtectedRoute>
-                <MainPage />
-              </ProtectedRoute>
+              <MainPage />
             } />
             <Route path="/reservations" element={
               <ProtectedRoute>
@@ -98,9 +97,7 @@ export default function App() {
               </ProtectedRoute>
             } />
             <Route path="/rooms_availability" element={
-              <ProtectedRoute>
-                <RoomAvailability />
-              </ProtectedRoute>
+              <RoomAvailability />
             } />
           </Routes>
         </BrowserRouter>

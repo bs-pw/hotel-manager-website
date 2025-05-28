@@ -1,0 +1,10 @@
+services:
+  docs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/docs
+    working_dir: /docs
+    entrypoint: ""
+    command: sh -c "pdflatex -interaction=nonstopmode -output-directory=/docs main.tex && pdflatex -interaction=nonstopmode -output-directory=/docs main.tex && mv /docs/main.pdf /docs/BD2_documentation.pdf && rm -f /docs/*.aux /docs/*.log /docs/*.out /docs/*.toc"

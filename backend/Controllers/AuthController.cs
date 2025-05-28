@@ -35,6 +35,23 @@ public class AuthController : ControllerBase
     //     return Unauthorized();
     // }
 
+    [HttpPost("login")]
+    public IActionResult Login([FromBody] LoginRequest request)
+    {
+        if (request.Username == "admin" && request.Password == "password")
+        {
+            var token = GenerateJwtToken("admin");
+            return Ok(new { token });
+        }
+        if (request.Username == "employee" && request.Password == "password")
+        {
+            var token = GenerateJwtToken("employee");
+            return Ok(new { token });
+        }
+
+        return Unauthorized();
+    }
+
     private string GenerateJwtToken(string role)
     {
         var claims = new[]

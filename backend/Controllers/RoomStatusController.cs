@@ -1,0 +1,26 @@
+using backend.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace backend.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class RoomStatusController : ControllerBase
+{
+    private readonly AppDbContext _context;
+    private readonly ILogger<RoomStatusController> _logger;
+
+    public RoomStatusController(AppDbContext context, ILogger<RoomStatusController> logger)
+    {
+        _context = context;
+        _logger = logger;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<RoomStatus>>> GetRoomStatuses()
+    {
+        _logger.LogInformation("Getting all Room Statuses");
+        return await _context.room_status.ToListAsync();
+    }
+}

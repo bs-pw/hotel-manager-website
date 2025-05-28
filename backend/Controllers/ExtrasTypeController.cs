@@ -18,7 +18,7 @@ public class ExtrasTypeController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ExtrasType>>> GetAmenityTypes()
+    public async Task<ActionResult<IEnumerable<ExtrasType>>> GetExtrasTypes()
     {
         _logger.LogInformation("Getting all Amenity Types");
         return await _context.extras_type

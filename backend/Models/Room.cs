@@ -10,9 +10,8 @@ public class Room
     [Column("room_status_status_id")]
     public int RoomStatusId { get; set; }
 
-    //TODO implement when we have RoomStatus class
-    // [ForeignKey("RoomStatusId")]
-    // public RoomStatus RoomStatus { get; set; } = null!;
+    [ForeignKey("RoomStatusId")]
+    public RoomStatus RoomStatus { get; set; } = null!;
 
     [Column("room_type_room_type_id")]
     public int RoomTypeId { get; set; }

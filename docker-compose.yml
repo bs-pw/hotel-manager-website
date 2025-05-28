@@ -17,8 +17,8 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 1s
-      timeout: 2s
-      retries: 1
+      timeout: 3s
+      retries: 2
 
   backend:
     build:

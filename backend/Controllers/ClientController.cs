@@ -10,9 +10,9 @@ namespace backend.Controllers;
 public class ClientController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<AmenityTypeController> _logger;
+    private readonly ILogger<ClientController> _logger;
 
-    public ClientController(AppDbContext context, ILogger<AmenityTypeController> logger)
+    public ClientController(AppDbContext context, ILogger<ClientController> logger)
     {
         _context = context;
         _logger = logger;

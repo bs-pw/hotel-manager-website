@@ -8,7 +8,7 @@ public class ReservationsExtra
     public int Id { get; set; }
 
     [Column("reservation_reservation_id")]
-    public int ReservationId { get; set; }
+    public long ReservationId { get; set; }
 
     [ForeignKey("ReservationId")]
     public Reservation Reservation { get; set; } = null!;

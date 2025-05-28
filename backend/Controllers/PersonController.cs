@@ -10,9 +10,9 @@ namespace backend.Controllers;
 public class PersonController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<AmenityTypeController> _logger;
+    private readonly ILogger<PersonController> _logger;
 
-    public PersonController(AppDbContext context, ILogger<AmenityTypeController> logger)
+    public PersonController(AppDbContext context, ILogger<PersonController> logger)
     {
         _context = context;
         _logger = logger;

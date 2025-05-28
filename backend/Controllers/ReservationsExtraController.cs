@@ -18,7 +18,7 @@ public class ReservationsExtraController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ReservationsExtra>>> GetAmenityTypes()
+    public async Task<ActionResult<IEnumerable<ReservationsExtra>>> GetReservationExtras()
     {
         _logger.LogInformation("Getting all Amenity Types");
         return await _context.reservations_extra

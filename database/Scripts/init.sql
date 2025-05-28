@@ -120,8 +120,8 @@ CREATE TABLE payment (
     payment_method_method_id                               INTEGER NOT NULL,
     amount                                                 NUMERIC(10, 2) NOT NULL,
     payment_date                                           DATE NOT NULL,
-    reservation_state_chonology_chronology_id              BIGINT NOT NULL,
-    reservation_state_chonology_reservation_reservation_id BIGINT NOT NULL
+    reservation_state_chronology_chronology_id              BIGINT NOT NULL,
+    reservation_state_chronology_reservation_reservation_id BIGINT NOT NULL
 );
 
 ALTER TABLE payment ADD CONSTRAINT payment_pk PRIMARY KEY (payment_id);
@@ -191,14 +191,14 @@ CREATE TABLE reservation_state (
 
 ALTER TABLE reservation_state ADD CONSTRAINT reservation_state_pk PRIMARY KEY (state_id);
 
-CREATE TABLE reservation_state_chonology (
+CREATE TABLE reservation_state_chronology (
     chronology_id              BIGSERIAL NOT NULL,
     reservation_reservation_id BIGINT NOT NULL,
     date                       DATE NOT NULL,
     reservation_state_state_id INTEGER NOT NULL
 );
 
-ALTER TABLE reservation_state_chonology ADD CONSTRAINT reservation_state_chonology_pk PRIMARY KEY (chronology_id, reservation_reservation_id);
+ALTER TABLE reservation_state_chronology ADD CONSTRAINT reservation_state_chronology_pk PRIMARY KEY (chronology_id, reservation_reservation_id);
 
 CREATE TABLE reservations_extra (
     extra_reservation_id       BIGSERIAL NOT NULL,
@@ -327,9 +327,9 @@ ALTER TABLE payment
         REFERENCES payment_method ( method_id );
 
 ALTER TABLE payment
-    ADD CONSTRAINT payment_reservation_state_chonology_fk FOREIGN KEY ( reservation_state_chonology_chronology_id,
-                                                                        reservation_state_chonology_reservation_reservation_id )
-        REFERENCES reservation_state_chonology ( chronology_id,
+    ADD CONSTRAINT payment_reservation_state_chronology_fk FOREIGN KEY ( reservation_state_chronology_chronology_id,
+                                                                        reservation_state_chronology_reservation_reservation_id )
+        REFERENCES reservation_state_chronology ( chronology_id,
                                                  reservation_reservation_id );
 
 ALTER TABLE person
@@ -344,12 +344,12 @@ ALTER TABLE reservation
     ADD CONSTRAINT reservation_client_fk FOREIGN KEY ( client_client_id )
         REFERENCES client ( client_id );
 
-ALTER TABLE reservation_state_chonology
-    ADD CONSTRAINT reservation_state_chonology_reservation_fk FOREIGN KEY ( reservation_reservation_id )
+ALTER TABLE reservation_state_chronology
+    ADD CONSTRAINT reservation_state_chronology_reservation_fk FOREIGN KEY ( reservation_reservation_id )
         REFERENCES reservation ( reservation_id );
 
-ALTER TABLE reservation_state_chonology
-    ADD CONSTRAINT reservation_state_chonology_reservation_state_fk FOREIGN KEY ( reservation_state_state_id )
+ALTER TABLE reservation_state_chronology
+    ADD CONSTRAINT reservation_state_chronology_reservation_state_fk FOREIGN KEY ( reservation_state_state_id )
         REFERENCES reservation_state ( state_id );
 
 ALTER TABLE reservations_extra
@@ -505,7 +505,7 @@ INSERT INTO reservation_state (name) VALUES
 
 commit;
 
-INSERT INTO reservation_state_chonology (reservation_reservation_id, date, reservation_state_state_id) VALUES 
+INSERT INTO reservation_state_chronology (reservation_reservation_id, date, reservation_state_state_id) VALUES 
 (1, TO_DATE('2023-10-01', 'YYYY-MM-DD'), 1),
 (2, TO_DATE('2023-10-05', 'YYYY-MM-DD'), 1);
 
@@ -518,7 +518,7 @@ INSERT INTO payment_method (method_name) VALUES
 
 commit;
 
-INSERT INTO payment (payment_method_method_id, amount, payment_date, reservation_state_chonology_chronology_id, reservation_state_chonology_reservation_reservation_id) VALUES 
+INSERT INTO payment (payment_method_method_id, amount, payment_date, reservation_state_chronology_chronology_id, reservation_state_chronology_reservation_reservation_id) VALUES 
 (1, 500.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), 1, 1),
 (2, 1000.00, TO_DATE('2023-10-05', 'YYYY-MM-DD'), 2, 2);
 

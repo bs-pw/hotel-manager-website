@@ -5,14 +5,13 @@ namespace backend.Models;
 public class Reservation
 {
     [Column("reservation_id")]
-    public int Id { get; set; }
+    public long Id { get; set; }
 
     [Column("client_client_id")]
     public int ClientId { get; set; }
 
-    //TODO implement when client is implemented
-    // [ForeignKey("ClientId")]
-    // public Client Client { get; set; } = null!;
+    [ForeignKey("ClientId")]
+    public Client Client { get; set; } = null!;
 
     [Column("start_date")]
     public DateTime StartDate { get; set; }

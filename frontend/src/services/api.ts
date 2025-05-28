@@ -7,6 +7,15 @@ export interface Hotel {
   checkInTime: string;
 }
 
+axios.interceptors.request.use((config) => {
+  const token = localStorage.getItem("jwt");
+  if (token) {
+    config.headers = config.headers || {};
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 export const getHotels = async (): Promise<Hotel[]> => {
   const response = await axios.get<Hotel[]>(`${API_URL}/hotel`);
   return response.data;

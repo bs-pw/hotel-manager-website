@@ -1,6 +1,6 @@
 import { /*getRoomTypes,*/ Room } from "../services/api"
 import axios from "axios"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 import { Container, ListGroup } from "react-bootstrap"
 
@@ -8,19 +8,18 @@ export default function RoomAvailability() {
 
     const [rooms, setRooms] = useState<Room[]>([])
 
-
-    async function fetchRoomTypes() {
-        try {
-            // const data = await getRoomTypes()
-            const response = await axios.get((`/api/room`))
-            setRooms(response.data)
-        } catch (err) {
-            console.error(err)
+    useEffect(() => {
+        async function fetchRoomTypes() {
+            try {
+                // const data = await getRoomTypes()
+                const response = await axios.get((`/api/room`))
+                setRooms(response.data)
+            } catch (err) {
+                console.error(err)
+            }
         }
-    }
-
-
-    fetchRoomTypes()
+        fetchRoomTypes()
+    }, [])
 
     return (
         <Container

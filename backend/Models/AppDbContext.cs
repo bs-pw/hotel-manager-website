@@ -6,9 +6,9 @@ public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
     public DbSet<Hotel> hotel {get; set;} = null!;
-    public DBSet<Client> client {get; set;} = null!;
-    public DBSet<AppUser> system_user {get; set;} = null!;
-    public DBSet<GuestHistory> guest_history {get; set;} = null!;
+    public DbSet<Client> client {get; set;} = null!;
+    public DbSet<AppUser> system_user { get; set; } = null!;
+    public DbSet<GuestHistory> guest_history {get; set;} = null!;
     public DbSet<AmenityType> amenity_type {get; set;} = null!;
     public DbSet<AmenityInHotel> amenity_in_hotel {get; set;} = null!;
     public DbSet<FacilityType> facility_type {get; set;} = null!;
@@ -27,6 +27,8 @@ public class AppDbContext : DbContext
     public DbSet<ContactInformationField> contact_information_field {get; set;} = null!;
     public DbSet<ContactInformation> contact_information {get; set;} = null!;
     public DbSet<ContactInformationType> contact_information_type {get; set;} = null!;
+    public DbSet<RoomStatus> room_status { get; set; } = null!;
+    public DbSet<Employee> employee { get; set; } = null!;
 
 
 

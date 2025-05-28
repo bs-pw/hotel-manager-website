@@ -18,7 +18,7 @@ public class PriceController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Price>>> GetAmenityTypes()
+    public async Task<ActionResult<IEnumerable<Price>>> GetPrices()
     {
         _logger.LogInformation("Getting all Amenity Types");
         return await _context.price

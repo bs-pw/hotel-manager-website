@@ -17,7 +17,7 @@ ALTER TABLE amenity_type ADD CONSTRAINT amenity_type_pk PRIMARY KEY (amenity_id)
 
 CREATE TABLE app_user (
     user_id              BIGSERIAL NOT NULL,
-    username_mail        VARCHAR(64) NOT NULL,
+    username_mail        VARCHAR(64) NOT NULL UNIQUE,
     password_hash        VARCHAR(64) NOT NULL,
     employee_employee_id INTEGER,
     client_client_id     INTEGER,
@@ -30,6 +30,8 @@ ALTER TABLE app_user
 CREATE UNIQUE INDEX app_user_client_id ON app_user (client_client_id ASC);
 
 CREATE UNIQUE INDEX app_user_employee_id ON app_user (employee_employee_id ASC);
+
+CREATE UNIQUE INDEX app_user_mail ON app_user (username_mail ASC);
 
 
 ALTER TABLE app_user ADD CONSTRAINT app_user_pk PRIMARY KEY (user_id);

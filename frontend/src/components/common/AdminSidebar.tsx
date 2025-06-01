@@ -1,0 +1,24 @@
+import SidebarItem from './SidebarItem'
+
+const AdminSidebar = () => {
+    const usersItems = [
+        { link: '/user', label: 'Users' },
+        { link: '/settings', label: 'Ustawienia' },
+    ];
+
+
+    return (
+        <div className="bg-dark text-white p-3" style={{ width: 250 }}>
+            <h2 className="mb-4">Menu</h2>
+            <ul className="nav flex-column">
+                {
+                    usersItems.map((item, index) => (
+                        <SidebarItem key={index} link={item.link} label={item.label} />
+                    ))
+                }
+            </ul>
+        </div>
+    )
+}
+
+export default AdminSidebar;

@@ -1,38 +1,39 @@
 import { useEffect, useState } from 'react';
-import type { Employee } from '../../../services/api';
-import { getEmployees } from '../../../services/api';
+import type { AmenityType } from '../../services/api';
+import { getAmenities } from '../../services/api';
 import { Link, useNavigate } from 'react-router-dom';
-import List from '../../../components/common/List';
+import List from '../../components/common/List';
 
-const EmployeeList = () => {
-    const [extras, setExtras] = useState<Employee[]>([]);
+const AmenityTypePage = () => {
+    const [amenities, setAmenity] = useState<AmenityType[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
+
     useEffect(() => {
-        const fetchExtras = async () => {
+        const fetchAmenity = async () => {
             try {
-                const data = await getEmployees();
-                setExtras(data);
+                const data = await getAmenities();
+                setAmenity(data);
                 setLoading(false);
             } catch (err) {
-                setError('Failed to fetch employees');
+                setError('Failed to fetch amenities');
                 setLoading(false);
                 console.error(err);
             }
         };
-        fetchExtras();
+        fetchAmenity();
     }, []);
 
     if (loading) {
-        return <div>Loading employees...</div>;
+        return <div>Loading amenities...</div>;
     }
 
     if (error) {
         return <div>{error}</div>;
     }
 
-    const columnNames = ['Id', 'Frist Name', 'Last Name'];
+    const columnNames = ['Id', 'Name', 'Description'];
 
     // TODO: Implement delete and edit functionality
     const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -42,7 +43,7 @@ const EmployeeList = () => {
             //     getUsers();
             // }
         } catch (error) {
-            setError('Error deleting employee');
+            setError('Error deleting extra');
         }
     }
 
@@ -55,9 +56,9 @@ const EmployeeList = () => {
     return (
         <>
             <Link to="add" className='nav-link text-primary' style={{ fontSize: "1.2em" }}><i className="bi bi-plus-lg"></i> Add</Link >
-            <List listName='Employee List' adminButtons={true} columnNames={columnNames} data={extras} error={error} id="id" handleDelete={handleDelete} handleEdit={handleEdit} userButtons={true} />
+            <List listName='Amenity List' adminButtons={true} columnNames={columnNames} data={amenities} error={error} id="id" handleDelete={handleDelete} handleEdit={handleEdit} />
         </>
     )
 }
 
-export default EmployeeList;
+export default AmenityTypePage

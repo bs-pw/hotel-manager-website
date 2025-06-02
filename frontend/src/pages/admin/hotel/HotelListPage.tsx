@@ -4,7 +4,7 @@ import { getHotels } from '../../../services/api';
 import { Link, useNavigate } from 'react-router-dom';
 import List from '../../../components/common/List';
 
-const HotelList = () => {
+const HotelListPage = () => {
     const [displayHotels, setDisplayHotels] = useState<HotelDisplay[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -26,7 +26,7 @@ const HotelList = () => {
                 ));
                 console.log(displayHotels);
             } catch (err) {
-                setError('Failed to fetch employees');
+                setError('Failed to fetch hotel');
                 setLoading(false);
                 console.error(err);
             }
@@ -78,4 +78,4 @@ const HotelList = () => {
     )
 }
 
-export default HotelList;
+export default HotelListPage;

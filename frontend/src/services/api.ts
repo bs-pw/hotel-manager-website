@@ -94,6 +94,11 @@ export const getEmployees = async (): Promise<Employee[]> => {
   return response.data;
 }
 
+export const getAmenities = async (): Promise<AmenityType[]> => {
+  const response = await axios.get<AmenityType[]>(`${API_URL}/amenitytype`);
+  return response.data;
+};
+
 export async function login(username: string, password: string) {
   const response = await axios.post(`${API_URL}/auth/login`, { username, password });
   return response.data;

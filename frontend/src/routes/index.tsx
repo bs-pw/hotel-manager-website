@@ -3,14 +3,15 @@ import MainPage from '../pages/MainPage'
 import Reservations from '../pages/Reservations'
 import RoomAvailability from '../pages/RoomAvailability'
 import Login from '../pages/Login'
-import AdminDashboard from '../pages/admin/AdminDashboard'
+import AdminDashboardPage from '../pages/admin/AdminDashboardPage'
 import ProtectedRoute from './ProtectedRoute'
 import ProtectedAdminRoute from './ProtectedAdminRoute'
 import AdminLayout from '../components/layout/AdminLayout'
-import ExtrasType from '../pages/admin/ExtrasType'
-import FacilityType from '../pages/admin/FacilityType'
-import EmployeeList from '../pages/admin/employees/EmployeeList'
-import HotelList from '../pages/admin/hotel/HotelList'
+import ExtrasTypePage from '../pages/admin/ExtrasTypePage'
+import FacilityTypePage from '../pages/admin/FacilityTypePage'
+import EmployeeListPage from '../pages/admin/employees/EmployeeListPage'
+import HotelListPage from '../pages/admin/hotel/HotelListPage'
+import AmenityTypePage from '../pages/admin/AmenityTypePage'
 
 export default function MainRouter() {
     return (
@@ -21,12 +22,15 @@ export default function MainRouter() {
                     <AdminLayout />
                 </ProtectedAdminRoute>
             }>
-                <Route index element={<AdminDashboard />} />
-                <Route path="dashboard" element={<AdminDashboard />} />
-                <Route path="extras" element={<ExtrasType />} />
-                <Route path="facility" element={<FacilityType />} />
-                <Route path="employee" element={<EmployeeList />} />
-                <Route path="hotel" element={<HotelList />} />
+                {/* <Route index element={<AdminDashboardPage />} /> */}
+                <Route path="dashboard" element={<AdminDashboardPage />} />
+                <Route path="extras" element={<ExtrasTypePage />} />
+                <Route path="facility" element={<FacilityTypePage />} />
+                <Route path="employee" element={<EmployeeListPage />} />
+                <Route path="client" element={<EmployeeListPage />} />
+                <Route path="hotel" element={<HotelListPage />} />
+                <Route path="amenity" element={<AmenityTypePage />} />
+
                 {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}
             </Route>
             <Route path="/reservations" element={

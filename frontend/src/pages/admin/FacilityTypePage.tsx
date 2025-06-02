@@ -1,22 +1,22 @@
 import { useEffect, useState } from 'react';
-import type { ExtrasType } from '../../services/api';
-import { getExtrasType } from '../../services/api';
+import type { FacilityType } from '../../services/api';
+import { getFacilityType } from '../../services/api';
 import { Link, useNavigate } from 'react-router-dom';
 import List from '../../components/common/List';
 
-const ExtrasType = () => {
-    const [extras, setExtras] = useState<ExtrasType[]>([]);
+const FacilityTypePage = () => {
+    const [extras, setExtras] = useState<FacilityType[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
     useEffect(() => {
         const fetchExtras = async () => {
             try {
-                const data = await getExtrasType();
+                const data = await getFacilityType();
                 setExtras(data);
                 setLoading(false);
             } catch (err) {
-                setError('Failed to fetch extras');
+                setError('Failed to fetch facilities');
                 setLoading(false);
                 console.error(err);
             }
@@ -32,7 +32,7 @@ const ExtrasType = () => {
         return <div>{error}</div>;
     }
 
-    const columnNames = ['Id', 'Name', 'Price', 'Description'];
+    const columnNames = ['Id', 'Name', 'Description'];
 
     // TODO: Implement delete and edit functionality
     const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -55,9 +55,9 @@ const ExtrasType = () => {
     return (
         <>
             <Link to="add" className='nav-link text-primary' style={{ fontSize: "1.2em" }}><i className="bi bi-plus-lg"></i> Add</Link >
-            <List listName='Extras List' adminButtons={true} columnNames={columnNames} data={extras} error={error} id="id" handleDelete={handleDelete} handleEdit={handleEdit} />
+            <List listName='Facility List' adminButtons={true} columnNames={columnNames} data={extras} error={error} id="id" handleDelete={handleDelete} handleEdit={handleEdit} />
         </>
     )
 }
 
-export default ExtrasType
+export default FacilityTypePage

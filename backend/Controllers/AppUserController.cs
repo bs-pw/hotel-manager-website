@@ -45,6 +45,42 @@ public class AppUserController : ControllerBase
         return Ok(user);
     }
 
+    [HttpGet("by-employee/{employeeId}")]
+    public async Task<ActionResult<IEnumerable<AppUser>>> GetAppUsersByEmployee(int employeeId)
+    {
+        var users = await _context.app_user
+            .Where(u => u.EmployeeId == employeeId)
+            .Include(u => u.Employee)
+            // .Include(u => u.Client)
+            .Include(u => u.UserType)
+            .ToListAsync();
+
+        if (users == null || !users.Any())
+        {
+            return NotFound();
+        }
+
+        return Ok(users);
+    }
+
+    [HttpGet("by-client/{clientId}")]
+    public async Task<ActionResult<IEnumerable<AppUser>>> GetAppUsersByClient(int clientId)
+    {
+        var users = await _context.app_user
+            .Where(u => u.ClientId == clientId)
+            // .Include(u => u.Employee)
+            .Include(u => u.Client)
+            .Include(u => u.UserType)
+            .ToListAsync();
+
+        if (users == null || !users.Any())
+        {
+            return NotFound();
+        }
+
+        return Ok(users);
+    }
+
     [HttpPost]
     public async Task<ActionResult<AppUser>> CreateAppUser(AppUser user)
     {

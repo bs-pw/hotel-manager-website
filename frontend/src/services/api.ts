@@ -25,6 +25,12 @@ export interface Room {
   };
 }
 
+export interface FacilityType {
+  id: number;
+  name: string;
+  description: string;
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -48,6 +54,11 @@ export const getExtrasType = async (): Promise<ExtrasType[]> => {
   const response = await axios.get<ExtrasType[]>(`${API_URL}/extrastype`);
   return response.data;
 };
+
+export const getFacilityType = async (): Promise<FacilityType[]> => {
+  const response = await axios.get<FacilityType[]>(`${API_URL}/facilitytype`);
+  return response.data;
+}
 
 export async function login(username: string, password: string) {
   const response = await axios.post(`${API_URL}/auth/login`, { username, password });

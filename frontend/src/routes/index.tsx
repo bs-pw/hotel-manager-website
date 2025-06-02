@@ -9,6 +9,7 @@ import ProtectedAdminRoute from './ProtectedAdminRoute'
 import AdminLayout from '../components/layout/AdminLayout'
 import ExtrasType from '../pages/admin/ExtrasType'
 import FacilityType from '../pages/admin/FacilityType'
+import EmployeeList from '../pages/admin/employees/EmployeeList'
 
 export default function MainRouter() {
     return (
@@ -23,6 +24,7 @@ export default function MainRouter() {
                 <Route path="dashboard" element={<AdminDashboard />} />
                 <Route path="extras" element={<ExtrasType />} />
                 <Route path="facilities" element={<FacilityType />} />
+                <Route path="employees" element={<EmployeeList />} />
                 {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}
             </Route>
             <Route path="/reservations" element={

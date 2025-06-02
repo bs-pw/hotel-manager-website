@@ -2,8 +2,10 @@ import SidebarItem from './SidebarItem'
 
 const AdminSidebar = () => {
     const usersItems = [
+        { link: 'dashboard', label: 'Dashboard' },
         { link: 'extras', label: 'Extras Type' },
         { link: 'facilities', label: 'Facilities Type' },
+        { link: 'employees', label: 'Employees' },
     ];
 
 

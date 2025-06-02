@@ -31,6 +31,15 @@ export interface FacilityType {
   description: string;
 }
 
+export interface Employee {
+  id: number;
+  firstName: string;
+  lastName: string;
+  // email: string;
+  // phoneNumber: string;
+  // position: string;
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -57,6 +66,16 @@ export const getExtrasType = async (): Promise<ExtrasType[]> => {
 
 export const getFacilityType = async (): Promise<FacilityType[]> => {
   const response = await axios.get<FacilityType[]>(`${API_URL}/facilitytype`);
+  return response.data;
+}
+
+export const getRooms = async (): Promise<Room[]> => {
+  const response = await axios.get<Room[]>(`${API_URL}/room`);
+  return response.data;
+};
+
+export const getEmployees = async (): Promise<Employee[]> => {
+  const response = await axios.get<Employee[]>(`${API_URL}/employee`);
   return response.data;
 }
 

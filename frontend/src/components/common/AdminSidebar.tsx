@@ -9,7 +9,11 @@ const AdminSidebar = () => {
 
 
     return (
-        <div className="bg-dark text-white p-3" style={{ width: 250 }}>
+        <div className="bg-dark text-white p-3" style={{
+            width: 250,
+            borderTopLeftRadius: "0.5rem",
+            borderBottomLeftRadius: "0.5rem",
+        }}>
             <h2 className="mb-4">Menu</h2>
             <ul className="nav flex-column">
                 {

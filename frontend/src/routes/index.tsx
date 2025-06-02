@@ -23,7 +23,7 @@ export default function MainRouter() {
                 <Route path="extras" element={<ExtrasType />} />
                 <Route path="a" element={<div>A</div>} />
                 <Route path="b" element={<div>B</div>} />
-                <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
+                {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}
             </Route>
             <Route path="/reservations" element={
                 <ProtectedRoute>
@@ -32,7 +32,7 @@ export default function MainRouter() {
             } />
             <Route path="/rooms_availability" element={<RoomAvailability />} />
             <Route path="/" element={<MainPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            {/* <Route path="*" element={<Navigate to="/" replace />} /> */}
         </Routes>
     )
 }

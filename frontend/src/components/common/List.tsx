@@ -22,13 +22,13 @@ const List: React.FC<ListProps> = ({ listName, adminButtons = null, userButtons 
 
             {error && <p>{error}</p>}
 
-            <table className='table'>
+            <table className='table table-striped'>
                 <thead>
                     <tr>
                         {columnNames.map((columnName) => (
                             <th key={columnName}>{columnName}</th>
                         ))}
-                        {adminButtons && <th>Akcje</th>}
+                        {adminButtons && <th>Actions</th>}
                         {userButtons && <th></th>}
                     </tr>
                 </thead>
@@ -41,11 +41,11 @@ const List: React.FC<ListProps> = ({ listName, adminButtons = null, userButtons 
                                 ))
                             }
                             {adminButtons && <td>
-                                {adminButtons[0] && <><button className='btn btn-sm btn-danger' value={item[id]} onClick={handleDelete}>Usuń</button>{' '}</>}
-                                {adminButtons[1] && <button className='btn btn-sm btn-warning' value={item[id]} onClick={handleEdit}>Edytuj</button>}
+                                {adminButtons[0] && <><button className='btn btn-sm btn-danger' value={item[id]} onClick={handleDelete}>Delete</button>{' '}</>}
+                                {adminButtons[1] && <button className='btn btn-sm btn-warning' value={item[id]} onClick={handleEdit}>Edit</button>}
                             </td>}
                             {userButtons && <td>
-                                <button className='btn btn-sm btn-primary' value={item[id]} onClick={handleView}>Podgląd</button>
+                                <button className='btn btn-sm btn-primary' value={item[id]} onClick={handleView}>Show</button>
                             </td>}
                         </tr>
                     ))}

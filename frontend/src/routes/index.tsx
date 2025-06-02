@@ -10,6 +10,7 @@ import AdminLayout from '../components/layout/AdminLayout'
 import ExtrasType from '../pages/admin/ExtrasType'
 import FacilityType from '../pages/admin/FacilityType'
 import EmployeeList from '../pages/admin/employees/EmployeeList'
+import HotelList from '../pages/admin/hotel/HotelList'
 
 export default function MainRouter() {
     return (
@@ -23,8 +24,9 @@ export default function MainRouter() {
                 <Route index element={<AdminDashboard />} />
                 <Route path="dashboard" element={<AdminDashboard />} />
                 <Route path="extras" element={<ExtrasType />} />
-                <Route path="facilities" element={<FacilityType />} />
-                <Route path="employees" element={<EmployeeList />} />
+                <Route path="facility" element={<FacilityType />} />
+                <Route path="employee" element={<EmployeeList />} />
+                <Route path="hotel" element={<HotelList />} />
                 {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}
             </Route>
             <Route path="/reservations" element={

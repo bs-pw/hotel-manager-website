@@ -4,7 +4,16 @@ const API_URL = 'http://localhost:5001/api';
 export interface Hotel {
   id: number;
   name: string;
+  category: string;
+  country: string;
   checkInTime: string;
+}
+
+export interface HotelDisplay {
+  id: number;
+  name: string;
+  category: string;
+  country: string;
 }
 
 export interface ExtrasType {
@@ -26,6 +35,12 @@ export interface Room {
 }
 
 export interface FacilityType {
+  id: number;
+  name: string;
+  description: string;
+}
+
+export interface AmenityType {
   id: number;
   name: string;
   description: string;

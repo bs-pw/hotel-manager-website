@@ -2,10 +2,11 @@ import SidebarItem from './SidebarItem'
 
 const AdminSidebar = () => {
     const usersItems = [
-        { link: 'dashboard', label: 'Dashboard' },
-        { link: 'extras', label: 'Extras Type' },
-        { link: 'facilities', label: 'Facilities Type' },
-        { link: 'employees', label: 'Employees' },
+        { link: 'dashboard', label: '<i class="bi bi-speedometer2"></i> Dashboard' },
+        { link: 'extras', label: '<i class="bi bi-plugin"></i> Extras Type' },
+        { link: 'facility', label: '<i class="bi bi-rocket"></i> Facilities Type' },
+        { link: 'employee', label: '<i class="bi bi-suitcase-lg"></i> Employees' },
+        { link: 'hotel', label: '<i class="bi bi-building"></i> Hotels' },
     ];
 
 

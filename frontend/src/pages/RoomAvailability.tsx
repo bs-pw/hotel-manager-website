@@ -1,4 +1,5 @@
-import { /*getRoomTypes,*/ Room } from "../services/api"
+import { /*getRoomTypes,*/ } from "../services/api"
+import type { Room } from "../services/api"
 import axios from "axios"
 import { useState, useEffect } from "react"
 

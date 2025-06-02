@@ -7,6 +7,7 @@ import AdminDashboard from '../pages/admin/AdminDashboard'
 import ProtectedRoute from './ProtectedRoute'
 import ProtectedAdminRoute from './ProtectedAdminRoute'
 import AdminLayout from '../components/layout/AdminLayout'
+import ExtrasType from '../pages/admin/ExtrasType'
 
 export default function MainRouter() {
     return (
@@ -19,6 +20,7 @@ export default function MainRouter() {
             }>
                 <Route index element={<AdminDashboard />} />
                 <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="extras" element={<ExtrasType />} />
                 <Route path="a" element={<div>A</div>} />
                 <Route path="b" element={<div>B</div>} />
                 <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

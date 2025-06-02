@@ -7,6 +7,24 @@ export interface Hotel {
   checkInTime: string;
 }
 
+export interface ExtrasType {
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+}
+
+export interface Room {
+  id: number;
+  name: string;
+  capacity: number;
+  roomType: {
+    id: number;
+    name: string;
+    category: string;
+  };
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -18,6 +36,16 @@ axios.interceptors.request.use((config) => {
 
 export const getHotels = async (): Promise<Hotel[]> => {
   const response = await axios.get<Hotel[]>(`${API_URL}/hotel`);
+  return response.data;
+};
+
+export const getHotelById = async (id: number): Promise<Hotel> => {
+  const response = await axios.get<Hotel>(`${API_URL}/hotel/${id}`);
+  return response.data;
+};
+
+export const getExtrasType = async (): Promise<ExtrasType[]> => {
+  const response = await axios.get<ExtrasType[]>(`${API_URL}/extrastype`);
   return response.data;
 };
 

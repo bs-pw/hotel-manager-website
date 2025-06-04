@@ -11,3 +11,8 @@ public class ReservationState
     [Column("name")]
     public string Name { get; set; } = null!;
 }
+
+public class CreateReservationStateDto
+{
+    public string Name { get; set; } = null!;
+}

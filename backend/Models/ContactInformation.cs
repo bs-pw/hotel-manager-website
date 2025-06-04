@@ -16,3 +16,10 @@ public class ContactInformation
     [Column("date")]
     public DateOnly Date { get; set; }
 }
+
+public class CreateContactInformationDto
+{
+    public int ContactInformationTypeId { get; set; }
+    public string Info { get; set; } = null!;
+    public DateOnly Date { get; set; }
+}

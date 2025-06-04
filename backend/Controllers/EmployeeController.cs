@@ -23,4 +23,48 @@ public class EmployeeController : ControllerBase
         _logger.LogInformation("Getting all Employees");
         return await _context.employee.ToListAsync();
     }
+    
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Employee>> GetEmployee(int id)
+    {
+        var employee = await _context.employee
+            .FirstOrDefaultAsync(u => u.Id == id);
+
+        if (employee == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(employee);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Employee>> CreateEmployee(CreateEmployeeDto dto)
+    {
+        Employee employee = new()
+        {
+            FirstName = dto.FirstName,
+            LastName = dto.LastName
+        };
+
+        _context.employee.Add(employee);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetEmployees), new { id = employee.Id }, employee);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteEmployee(int id)
+    {
+        var employee = await _context.employee.FindAsync(id);
+        if (employee == null)
+        {
+            return NotFound();
+        }
+
+        _context.employee.Remove(employee);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

@@ -82,8 +82,17 @@ public class AppUserController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<AppUser>> CreateAppUser(AppUser user)
+    public async Task<ActionResult<AppUser>> CreateAppUser(CreateAppUserDto dto)
     {
+        AppUser user = new AppUser
+        {
+            UsernameMail = dto.UsernameMail,
+            PasswordHash = dto.PasswordHash,
+            EmployeeId = dto.EmployeeId,
+            ClientId = dto.ClientId,
+            UserTypeId = dto.UserTypeId
+        };
+
         _context.app_user.Add(user);
         await _context.SaveChangesAsync();
 
@@ -91,12 +100,19 @@ public class AppUserController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateAppUser(int id, AppUser user)
+    public async Task<IActionResult> UpdateAppUser(int id, CreateAppUserDto dto)
     {
-        if (id != user.Id)
+        var user = await _context.app_user.FindAsync(id);
+        if (user == null)
         {
-            return BadRequest();
+            return NotFound();
         }
+
+        user.UsernameMail = dto.UsernameMail;
+        user.PasswordHash = dto.PasswordHash;
+        user.EmployeeId = dto.EmployeeId;
+        user.ClientId = dto.ClientId;
+        user.UserTypeId = dto.UserTypeId;
 
         _context.Entry(user).State = EntityState.Modified;
 

@@ -13,3 +13,9 @@ public class RoomStandard
     [Column("description")]
     public string Description { get; set; } = null!;
 }
+
+public class CreateRoomStandardDto
+{
+    public string Name { get; set; } = null!;
+    public string Description { get; set; } = null!;
+}

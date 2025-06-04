@@ -20,13 +20,57 @@ public class ReservationsExtraController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ReservationsExtra>>> GetReservationExtras()
     {
-        _logger.LogInformation("Getting all Amenity Types");
+        _logger.LogInformation("Getting all Reservations Extras");
         return await _context.reservations_extra
             .Include(r => r.ExtrasType)
             .Include(r => r.Reservation)
             .ToListAsync();
     }
+    
+    [HttpGet("{id}")]
+    public async Task<ActionResult<ReservationsExtra>> GetReservationsExtra(int id)
+    {
+        var reservationExtra = await _context.reservations_extra
+            .Include(r => r.ExtrasType)
+            .Include(r => r.Reservation)
+            .FirstOrDefaultAsync(u => u.Id == id);
 
-    // [HttpGet("{id}")]
-    // [HttpPost]
+        if (reservationExtra == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(reservationExtra);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<ReservationsExtra>> CreateReservationsExtra(CreateReservationsExtraDto dto)
+    {
+        ReservationsExtra reservationsExtra = new()
+        {
+            ReservationId = dto.ReservationId,
+            ExtrasTypeId = dto.ExtrasTypeId,
+            Amount = dto.Amount,
+        };
+
+        _context.reservations_extra.Add(reservationsExtra);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetReservationExtras), new { id = reservationsExtra.Id }, reservationsExtra);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteReservationsExtra(int id)
+    {
+        var reservationsExtra = await _context.reservations_extra.FindAsync(id);
+        if (reservationsExtra == null)
+        {
+            return NotFound();
+        }
+
+        _context.reservations_extra.Remove(reservationsExtra);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

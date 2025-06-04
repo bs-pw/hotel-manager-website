@@ -33,3 +33,12 @@ public class AppUser
     [ForeignKey("UserTypeId")]
     public virtual UserType UserType { get; set; } = null!;
 }
+
+public class CreateAppUserDto
+{
+    public string UsernameMail { get; set; } = null!;
+    public string PasswordHash { get; set; } = null!;
+    public int? EmployeeId { get; set; }
+    public int? ClientId { get; set; }
+    public int UserTypeId { get; set; }
+}

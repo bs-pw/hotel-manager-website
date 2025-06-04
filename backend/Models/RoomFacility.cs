@@ -22,3 +22,10 @@ public class RoomFacility
     [Column("quantity")]
     public int Quantity { get; set; }
 }
+
+public class CreateRoomFacilityDto
+{
+    public int FacilityTypeId { get; set; }
+    public int RoomTypeId { get; set; }
+    public int Quantity { get; set; }
+}

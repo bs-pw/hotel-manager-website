@@ -11,5 +11,9 @@ public class UserType
 
     [Column("name")]
     public string Name { get; set; } = null!;
+}
 
+public class CreateUserTypeDto
+{
+    public string Name { get; set; } = null!;
 }

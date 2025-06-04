@@ -13,3 +13,9 @@ public class FacilityType
     [Column("description")]
     public string? Description { get; set; } = null!;
 }
+
+public class CreateFacilityTypeDto
+{
+    public string Name { get; set; } = null!;
+    public string? Description { get; set; } = null!;
+}

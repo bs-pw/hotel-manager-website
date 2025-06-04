@@ -22,3 +22,11 @@ public class Reservation
     [Column("number_of_guests")]
     public int NumberOfGuests { get; set; }
 }
+
+public class CreateReservationDto
+{
+    public int ClientId { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
+    public int NumberOfGuests { get; set; }
+}

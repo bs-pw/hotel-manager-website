@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using backend.Models.Common;
 namespace backend.Models;
+
 public class RoomStatus
 {
     [Key]
@@ -12,5 +13,11 @@ public class RoomStatus
     public string StatusName { get; set; } = null!;
 
     [Column("description")]
+    public string? Description { get; set; }
+}
+
+public class CreateRoomStatusDto
+{
+    public string StatusName { get; set; } = null!;
     public string? Description { get; set; }
 }

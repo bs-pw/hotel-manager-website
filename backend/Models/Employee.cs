@@ -2,15 +2,22 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using backend.Models.Common;
 namespace backend.Models;
+
 public class Employee
 {
     [Key]
     [Column("employee_id")]
-    public int Id {get; set;}
+    public int Id { get; set; }
 
     [Column("first_name")]
-    public string FirstName {get; set;} = null!;
+    public string FirstName { get; set; } = null!;
 
     [Column("last_name")]
+    public string LastName { get; set; } = null!;
+}
+
+public class CreateEmployeeDto
+{
+    public string FirstName { get; set; } = null!;
     public string LastName { get; set; } = null!;
 }

@@ -10,3 +10,8 @@ public class ContactInformationType
     [Column("type_name")]
     public string TypeName { get; set; } = null!;
 }
+
+public class CreateContactInformationTypeDto
+{
+    public string TypeName { get; set; } = null!;
+}

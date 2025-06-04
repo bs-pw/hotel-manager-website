@@ -24,7 +24,48 @@ public class CompanyController : ControllerBase
         _logger.LogInformation("Getting all Companys");
         return await _context.company.ToListAsync();
     }
+    
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Company>> GetCompany(int id)
+    {
+        var company = await _context.company
+            .FirstOrDefaultAsync(u => u.Id == id);
 
-    // [HttpGet("{id}")]
-    // [HttpPost]
+        if (company == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(company);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Company>> CreateCompany(CreateCompanyDto dto)
+    {
+        Company company = new()
+        {
+            CompanyName = dto.CompanyName,
+            TaxId = dto.TaxId
+        };
+
+        _context.company.Add(company);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetCompanies), new { id = company.Id }, company);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteCompany(int id)
+    {
+        var company = await _context.company.FindAsync(id);
+        if (company == null)
+        {
+            return NotFound();
+        }
+
+        _context.company.Remove(company);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

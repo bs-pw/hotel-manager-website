@@ -7,7 +7,7 @@ public class GuestHistory
 {
     [Key]
     [Column("entry_id")]
-     public long Id { get; set; }
+    public long Id { get; set; }
 
     [Column("room_room_id")]
     public string RoomId { get; set; } = null!;
@@ -29,5 +29,13 @@ public class GuestHistory
 
     [ForeignKey("RoomTypeId")]
     public virtual RoomType RoomType { get; set; } = null!;
+}
 
+public class CreateGuestHistoryDto
+{
+    public string RoomId { get; set; } = null!;
+    public int PersonClientId { get; set; }
+    public int RoomTypeId { get; set; }
+    public DateTime CheckInDate { get; set; }
+    public DateTime CheckOutDate { get; set; }
 }

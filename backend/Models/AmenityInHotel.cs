@@ -22,3 +22,11 @@ public class AmenityInHotel
     [Column("location")]
     public string Location { get; set; } = null!;
 }
+
+// Data Transfer Object
+public class CreateAmenityInHotelDto
+{
+    public int HotelId { get; set; }
+    public int AmenityTypeId { get; set; }
+    public string Location { get; set; } = null!;
+}

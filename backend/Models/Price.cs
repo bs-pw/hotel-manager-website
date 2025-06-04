@@ -22,3 +22,11 @@ public class Price
     [Column("valid_to")]
     public DateTime? EndDate { get; set; }
 }
+
+public class CreatePriceDto
+{
+    public int RoomTypeId { get; set; }
+    public decimal PriceValue { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime? EndDate { get; set; }
+}

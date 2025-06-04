@@ -10,3 +10,8 @@ public class Client
     [Column("preferred_language_language_id")]
     public int PreferredLanguage { get; set; }
 }
+
+public class CreateClientDto
+{
+    public int PreferredLanguage { get; set; }
+}

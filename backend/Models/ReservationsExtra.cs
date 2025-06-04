@@ -22,3 +22,10 @@ public class ReservationsExtra
     [Column("amount")]
     public int Amount { get; set; }
 }
+
+public class CreateReservationsExtraDto
+{
+    public long ReservationId { get; set; }
+    public int ExtrasTypeId { get; set; }
+    public int Amount { get; set; }
+}

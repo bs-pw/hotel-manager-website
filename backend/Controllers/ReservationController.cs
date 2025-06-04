@@ -20,11 +20,54 @@ public class ReservationController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Reservation>>> GetReservations()
     {
-        _logger.LogInformation("Getting all Amenity Types");
+        _logger.LogInformation("Getting all Reservations Types");
         return await _context.reservation
             .ToListAsync();
     }
+    
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Reservation>> GetReservation(int id)
+    {
+        var reservation = await _context.reservation
+            .FirstOrDefaultAsync(u => u.Id == id);
 
-    // [HttpGet("{id}")]
-    // [HttpPost]
+        if (reservation == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(reservation);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Reservation>> CreateReservation(CreateReservationDto dto)
+    {
+        Reservation reservation = new()
+        {
+            ClientId = dto.ClientId,
+            StartDate = dto.StartDate,
+            EndDate = dto.EndDate,
+            NumberOfGuests = dto.NumberOfGuests,
+        };
+
+        _context.reservation.Add(reservation);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetReservations), new { id = reservation.Id }, reservation);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteReservation(int id)
+    {
+        var reservation = await _context.reservation.FindAsync(id);
+        if (reservation == null)
+        {
+            return NotFound();
+        }
+
+        _context.reservation.Remove(reservation);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

@@ -25,3 +25,11 @@ public class RoomType
     [ForeignKey("RoomStandardId")]
     public RoomStandard RoomStandard { get; set; } = null!;
 }
+
+public class CreateRoomTypeDto
+{
+    public int HotelId { get; set; }
+    public int Capacity { get; set; }
+    public string Name { get; set; } = null!;
+    public int RoomStandardId { get; set; }
+}

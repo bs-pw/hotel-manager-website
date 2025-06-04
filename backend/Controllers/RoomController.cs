@@ -20,14 +20,60 @@ public class RoomController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Room>>> GetRooms()
     {
-        _logger.LogInformation("Getting all Amenity Types");
+        _logger.LogInformation("Getting all Rooms");
         return await _context.room
             .Include(r => r.RoomType)
             .Include(r => r.RoomType.RoomStandard)
             .Include(r => r.RoomType.Hotel)
             .ToListAsync();
     }
+    
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Room>> GetRoom(string id)
+    {
+        var room = await _context.room
+            .Include(r => r.RoomType)
+            .Include(r => r.RoomType.RoomStandard)
+            .Include(r => r.RoomType.Hotel)
+            .FirstOrDefaultAsync(u => u.Id == id);
 
-    // [HttpGet("{id}")]
-    // [HttpPost]
+        if (room == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(room);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Room>> CreateRoom(CreateRoomDto dto)
+    {
+        Room room = new()
+        {
+            Id = dto.Id,
+            RoomStatusId = dto.RoomStatusId,
+            RoomTypeId = dto.RoomTypeId,
+            FloorNumber = dto.FloorNumber,
+        };
+
+        _context.room.Add(room);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetRooms), new { id = room.Id }, room);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteRoom(string id)
+    {
+        var room = await _context.room.FindAsync(id);
+        if (room == null)
+        {
+            return NotFound();
+        }
+
+        _context.room.Remove(room);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

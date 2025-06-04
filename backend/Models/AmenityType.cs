@@ -13,3 +13,9 @@ public class AmenityType
     [Column("description")]
     public string Description { get; set; } = null!;
 }
+
+public class CreateAmenityTypeDto
+{
+    public string Name { get; set; } = null!;
+    public string Description { get; set; } = null!;
+}

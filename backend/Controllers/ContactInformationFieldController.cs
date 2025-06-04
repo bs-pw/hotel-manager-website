@@ -24,7 +24,48 @@ public class ContactInformationFieldController : ControllerBase
         return await _context.contact_information_field
             .ToListAsync();
     }
+    
+    [HttpGet("{id}")]
+    public async Task<ActionResult<ContactInformationField>> GetContactInformationField(int id)
+    {
+        var contact = await _context.contact_information_field
+            .FirstOrDefaultAsync(u => u.Id == id);
 
-    // [HttpGet("{id}")]
-    // [HttpPost]
+        if (contact == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(contact);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<ContactInformationField>> CreateContactInformationField(CreateContactInformationFieldDto dto)
+    {
+        ContactInformationField contact = new()
+        {
+            ContactInformationId = dto.ContactInformationId,
+            ClientId = dto.ClientId,
+        };
+
+        _context.contact_information_field.Add(contact);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetContactInformationFields), new { id = contact.Id }, contact);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteContactInformationField(int id)
+    {
+        var contact = await _context.contact_information_field.FindAsync(id);
+        if (contact == null)
+        {
+            return NotFound();
+        }
+
+        _context.contact_information_field.Remove(contact);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

@@ -13,3 +13,9 @@ public class ContactInformationField
     [Column("client_client_id")]
     public int ClientId { get; set; }
 }
+
+public class CreateContactInformationFieldDto
+{
+    public int ContactInformationId { get; set; }
+    public int ClientId { get; set; }
+}

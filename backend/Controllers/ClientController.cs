@@ -26,7 +26,47 @@ public class ClientController : ControllerBase
             .AsNoTracking()
             .ToListAsync();
     }
+    
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Client>> GetClient(int id)
+    {
+        var client = await _context.client
+            .FirstOrDefaultAsync(u => u.Id == id);
 
-    // [HttpGet("{id}")]
-    // [HttpPost]
+        if (client == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(client);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Client>> CreateClient(CreateClientDto dto)
+    {
+        Client client = new()
+        {
+            PreferredLanguage = dto.PreferredLanguage
+        };
+
+        _context.client.Add(client);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetClients), new { id = client.Id }, client);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteClient(int id)
+    {
+        var client = await _context.client.FindAsync(id);
+        if (client == null)
+        {
+            return NotFound();
+        }
+
+        _context.client.Remove(client);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

@@ -25,3 +25,11 @@ public class Room
     [Column("last_cleaned_date")]
     public DateTime LastCleanedDate { get; set; } = DateTime.Now;
 }
+
+public class CreateRoomDto
+{
+    public string Id { get; set; } = null!;
+    public int RoomStatusId { get; set; }
+    public int RoomTypeId { get; set; }
+    public int FloorNumber { get; set; }
+}

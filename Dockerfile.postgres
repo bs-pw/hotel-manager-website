@@ -1,2 +1,3 @@
 FROM postgres:latest
-COPY database/Scripts/init.sql /docker-entrypoint-initdb.d/
+COPY database/Scripts/init.sql /docker-entrypoint-initdb.d/01-init.sql
+COPY database/Scripts/inserts.sql /docker-entrypoint-initdb.d/02-inserts.sql

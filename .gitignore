@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ## .NET Core
 bin/
 obj/
@@ -22,6 +21,7 @@ bld/
 msbuild.log
 msbuild.err
 msbuild.wrn
+backend/obj/Debug/
 
 # Visual Studio files
 .vs/
@@ -71,7 +71,6 @@ msbuild.wrn
 
 #js
 node_modules
-=======
 **/*.localz
 **/*.local
 **/*.git
@@ -109,4 +108,4 @@ node_modules
 **/*.rvi
 **/.#*
 **/CVS/**
->>>>>>> ER_modeling
+**/node_modules/**

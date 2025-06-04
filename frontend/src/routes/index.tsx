@@ -11,7 +11,8 @@ import ExtrasTypePage from '../pages/admin/ExtrasTypePage'
 import FacilityTypePage from '../pages/admin/FacilityTypePage'
 import EmployeeListPage from '../pages/admin/employees/EmployeeListPage'
 import HotelListPage from '../pages/admin/hotel/HotelListPage'
-import AmenityTypePage from '../pages/admin/AmenityTypePage'
+import AmenityTypePage from '../pages/admin/amenity/AmenityTypePage'
+import AmenityTypeFormPage from '../pages/admin/amenity/AmenityTypeFormPage'
 
 export default function MainRouter() {
     return (
@@ -29,7 +30,11 @@ export default function MainRouter() {
                 <Route path="employee" element={<EmployeeListPage />} />
                 <Route path="client" element={<EmployeeListPage />} />
                 <Route path="hotel" element={<HotelListPage />} />
-                <Route path="amenity" element={<AmenityTypePage />} />
+                <Route path="amenity">
+                    <Route index element={<AmenityTypePage />} />
+                    <Route path="add" element={<AmenityTypeFormPage />} />
+                    <Route path="edit/:id" element={<AmenityTypeFormPage />} />
+                </Route>
 
                 {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}
             </Route>

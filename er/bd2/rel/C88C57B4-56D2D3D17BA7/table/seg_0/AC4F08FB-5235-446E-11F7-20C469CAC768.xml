@@ -1,9 +1,10 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="AC4F08FB-5235-446E-11F7-20C469CAC768" name="Client">
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="AC4F08FB-5235-446E-11F7-20C469CAC768" name="Client_T">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-26 20:16:57 UTC</createdTime>
 <generatorID>2F2A1BE2-8C33-A4F5-F006-76B3DE4CAB04</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
+<ordsAlias>client</ordsAlias>
 <allowColumnReorder>false</allowColumnReorder>
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
@@ -19,7 +20,7 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="Language_language_id" id="7A2B60F8-BCE6-F465-5BE9-2F81DEF15AC8">
+<Column name="Preferred_language_language_id" id="7A2B60F8-BCE6-F465-5BE9-2F81DEF15AC8">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-05-14 18:42:09 UTC</createdTime>
 <generatorID>5D371F71-E052-90AF-2243-CF4F0F8D4801</generatorID>

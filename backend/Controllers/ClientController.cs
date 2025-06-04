@@ -22,7 +22,9 @@ public class ClientController : ControllerBase
     public async Task<ActionResult<IEnumerable<Client>>> GetClients()
     {
         _logger.LogInformation("Getting all Clients");
-        return await _context.client.ToListAsync();
+        return await _context.client
+            .AsNoTracking()
+            .ToListAsync();
     }
 
     // [HttpGet("{id}")]

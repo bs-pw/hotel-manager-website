@@ -7,6 +7,6 @@ public class Client
     [Column("client_id")]
     public int Id { get; set; }
 
-    [Column("preferred_language")]
-    public string? PreferredLanguage { get; set; }
+    [Column("preferred_language_language_id")]
+    public int PreferredLanguage { get; set; }
 }

@@ -45,6 +45,29 @@ public class RoomController : ControllerBase
         return Ok(room);
     }
 
+    [HttpGet("byHotel/{hotelId}")]
+    public async Task<ActionResult<IEnumerable<Room>>> GetRoomsByHotel(string hotelId)
+    {
+        if (!int.TryParse(hotelId, out int hotelIdInt))
+        {
+            return BadRequest("Invalid hotelId");
+        }
+
+        var rooms = await _context.room
+            .Include(r => r.RoomType)
+            .Include(r => r.RoomType.RoomStandard)
+            .Include(r => r.RoomType.Hotel)
+            .Where(r => r.RoomType.HotelId == hotelIdInt)
+            .ToListAsync();
+
+        if (rooms == null || !rooms.Any())
+        {
+            return NotFound();
+        }
+
+        return Ok(rooms);
+    }
+
     [HttpPost]
     public async Task<ActionResult<Room>> CreateRoom(CreateRoomDto dto)
     {

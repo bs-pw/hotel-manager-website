@@ -4,7 +4,55 @@ const API_URL = 'http://localhost:5001/api';
 export interface Hotel {
   id: number;
   name: string;
+  category: string;
+  country: string;
   checkInTime: string;
+}
+
+export interface HotelDisplay {
+  id: number;
+  name: string;
+  category: string;
+  country: string;
+}
+
+export interface ExtrasType {
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+}
+
+export interface Room {
+  id: number;
+  name: string;
+  capacity: number;
+  roomType: {
+    id: number;
+    name: string;
+    category: string;
+  };
+}
+
+export interface FacilityType {
+  id: number;
+  name: string;
+  description: string;
+}
+
+export interface AmenityType {
+  id: number;
+  name: string;
+  description: string;
+}
+
+export interface Employee {
+  id: number;
+  firstName: string;
+  lastName: string;
+  // email: string;
+  // phoneNumber: string;
+  // position: string;
 }
 
 axios.interceptors.request.use((config) => {
@@ -18,6 +66,36 @@ axios.interceptors.request.use((config) => {
 
 export const getHotels = async (): Promise<Hotel[]> => {
   const response = await axios.get<Hotel[]>(`${API_URL}/hotel`);
+  return response.data;
+};
+
+export const getHotelById = async (id: number): Promise<Hotel> => {
+  const response = await axios.get<Hotel>(`${API_URL}/hotel/${id}`);
+  return response.data;
+};
+
+export const getExtrasType = async (): Promise<ExtrasType[]> => {
+  const response = await axios.get<ExtrasType[]>(`${API_URL}/extrastype`);
+  return response.data;
+};
+
+export const getFacilityType = async (): Promise<FacilityType[]> => {
+  const response = await axios.get<FacilityType[]>(`${API_URL}/facilitytype`);
+  return response.data;
+}
+
+export const getRooms = async (): Promise<Room[]> => {
+  const response = await axios.get<Room[]>(`${API_URL}/room`);
+  return response.data;
+};
+
+export const getEmployees = async (): Promise<Employee[]> => {
+  const response = await axios.get<Employee[]>(`${API_URL}/employee`);
+  return response.data;
+}
+
+export const getAmenities = async (): Promise<AmenityType[]> => {
+  const response = await axios.get<AmenityType[]>(`${API_URL}/amenitytype`);
   return response.data;
 };
 

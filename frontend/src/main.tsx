@@ -1,9 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
-
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "./styles.css"
+import MainLayout from './components/layout/MainLayout';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
 
 const div = document.getElementById('root');
@@ -14,6 +14,6 @@ if (!div) {
 const root = ReactDOM.createRoot(div);
 root.render(
   <React.StrictMode>
-    <App />
+    <MainLayout />
   </React.StrictMode>
 );

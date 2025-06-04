@@ -25,12 +25,28 @@ export interface ExtrasType {
 
 export interface Room {
   id: number;
-  name: string;
-  capacity: number;
+  roomStatus: {
+    statusName: string;
+    description: string;
+  }
   roomType: {
     id: number;
     name: string;
-    category: string;
+    capacity: number;
+    roomStandard: {
+      name: string;
+      description: string;
+    }
+    hotel: {
+      id: number;
+      name: string;
+      category: string;
+      country: string;
+      address: string;
+      phoneNumber: string;
+      email: string;
+    }
+
   };
 }
 

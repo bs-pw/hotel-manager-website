@@ -35,13 +35,14 @@ CREATE UNIQUE INDEX app_user_employee_id ON app_user (employee_employee_id ASC);
 ALTER TABLE app_user ADD CONSTRAINT app_user_pk PRIMARY KEY (user_id);
 
 CREATE TABLE client_analytics (
+    client_client_id            INTEGER NOT NULL,
     year                 INTEGER NOT NULL DEFAULT EXTRACT(YEAR FROM CURRENT_DATE),
     month                INTEGER NOT NULL DEFAULT EXTRACT(MONTH FROM CURRENT_DATE),
-    preferred_room       VARCHAR(32) NOT NULL,
+    preferred_room       INTEGER NOT NULL,
     total_bookings_count INTEGER NOT NULL
 );
 
-ALTER TABLE client_analytics ADD CONSTRAINT client_analytics_pk PRIMARY KEY (month, year);
+ALTER TABLE client_analytics ADD CONSTRAINT client_analytics_pk PRIMARY KEY (client_client_id, year, month);
 
 CREATE TABLE client_t (
     client_id          SERIAL NOT NULL,
@@ -202,11 +203,11 @@ CREATE TABLE price_analytics (
     year                   INTEGER NOT NULL DEFAULT EXTRACT(YEAR FROM CURRENT_DATE),
     month                  INTEGER NOT NULL DEFAULT EXTRACT(MONTH FROM CURRENT_DATE),
     room_type_room_type_id INTEGER NOT NULL,
-    date_period            DATE NOT NULL,
-    avg_price              NUMERIC(8, 2) NOT NULL,
     min_price              NUMERIC(8, 2) NOT NULL,
     max_price              NUMERIC(8, 2) NOT NULL
 );
+
+ALTER TABLE price_analytics ADD CONSTRAINT price_analytics_pk PRIMARY KEY (room_type_room_type_id, month, year);
 
 CREATE TABLE reservation (
     reservation_id   BIGSERIAL NOT NULL,
@@ -336,6 +337,15 @@ ALTER TABLE client_t
     ADD CONSTRAINT client_language_fk FOREIGN KEY (  preferred_language_language_id )
         REFERENCES preferred_language ( language_id );
 
+
+ALTER TABLE client_analytics
+    ADD CONSTRAINT client_analytics_client_fk FOREIGN KEY ( client_client_id )
+        REFERENCES client_t ( client_id );
+
+ALTER TABLE client_analytics
+    ADD CONSTRAINT client_analytics_room_type_fk FOREIGN KEY ( preferred_room )
+        REFERENCES room_type ( room_type_id );
+
 ALTER TABLE company_t
     ADD CONSTRAINT company_client_fk FOREIGN KEY ( client_id )
         REFERENCES client_t ( client_id );
@@ -442,89 +452,3 @@ ALTER TABLE room_type
     ADD CONSTRAINT room_type_room_standard_fk FOREIGN KEY ( room_standard_standard_id )
         REFERENCES room_standard ( standard_id );
 
-
-CREATE OR REPLACE PROCEDURE insert_company (
-    p_language INTEGER,
-    p_name VARCHAR(64),
-    p_tax_id BIGINT
-)
-LANGUAGE plpgsql
-AS $$
-DECLARE
-    v_client_id INTEGER;
-BEGIN
-    INSERT INTO client_t (preferred_language_language_id)
-    VALUES (p_language)
-    RETURNING client_id INTO v_client_id;
-    INSERT INTO company_t (client_id, company_name, tax_id)
-    VALUES (v_client_id, p_name, p_tax_id);
-EXCEPTION
-    WHEN OTHERS THEN
-        RAISE NOTICE 'Error occurred, rolling back: %', SQLERRM;
-        RAISE;
-END;
-$$;
-
-
-CREATE OR REPLACE PROCEDURE insert_person (
-    p_language INTEGER,
-    p_f_name    VARCHAR(32),
-    p_l_name     VARCHAR(32),
-    p_date_of_birth DATE,
-    p_gender        VARCHAR(16))
-LANGUAGE plpgsql
-AS $$
-DECLARE
-    v_client_id INTEGER;
-BEGIN
-        INSERT INTO client_t (preferred_language_language_id)
-        VALUES (p_language)
-        RETURNING client_id INTO v_client_id;
-        INSERT INTO person_t (client_id, first_name, last_name, date_of_birth, gender)
-        VALUES (v_client_id, p_f_name, p_l_name, p_date_of_birth, p_gender);
-    EXCEPTION
-        WHEN OTHERS THEN
-            RAISE NOTICE 'Error occurred, rolling back: %', SQLERRM;
-            RAISE;
-END;
-$$;
-
-CREATE OR REPLACE VIEW Client ( client_id, preferred_language_language_id, company_name, tax_id, first_name, last_name, date_of_birth, gender ) AS
-SELECT
-    client_t.client_id,
-    client_t.preferred_language_language_id,
-    company_t.company_name,
-    company_t.tax_id,
-    person_t.first_name,
-    person_t.last_name,
-    person_t.date_of_birth,
-    person_t.gender
-FROM
-         client_t
-    LEFT JOIN company_t ON client_t.client_id = company_t.client_id
-    LEFT JOIN person_t ON client_t.client_id = person_t.client_id 
-;
-
-CREATE OR REPLACE VIEW Company ( client_id, preferred_language_language_id, company_name, tax_id ) AS
-SELECT
-    client_t.client_id,
-    client_t.preferred_language_language_id,
-    company_t.company_name,
-    company_t.tax_id
-FROM
-         company_t
-    INNER JOIN client_t ON client_t.client_id = company_t.client_id 
-;
-
-CREATE OR REPLACE VIEW Person ( client_id, preferred_language_language_id, first_name, last_name, date_of_birth, gender ) AS
-SELECT
-    client_t.client_id,
-    client_t.preferred_language_language_id,
-    person_t.first_name,
-    person_t.last_name,
-    person_t.date_of_birth,
-    person_t.gender
-FROM
-         person_t
-    INNER JOIN client_t ON client_t.client_id = person_t.client_id 
-;

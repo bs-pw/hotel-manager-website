@@ -195,3 +195,31 @@ INSERT INTO price (room_type_room_type_id, price, valid_to) VALUES
 (3, 150.00, NULL);
 
 commit;
+
+
+INSERT INTO room_reservation (
+    reservation_reservation_id,
+    room_room_id               ,
+    room_room_type_room_type_id)
+VALUES
+(1,'101',1);
+
+commit;
+
+INSERT INTO room_reservation (
+    reservation_reservation_id,
+    room_room_id               ,
+    room_room_type_room_type_id)
+VALUES
+(1,'102',2);
+
+commit;
+
+INSERT INTO room_reservation (
+    reservation_reservation_id,
+    room_room_id               ,
+    room_room_type_room_type_id)
+VALUES
+(2,'102',2);
+
+commit;

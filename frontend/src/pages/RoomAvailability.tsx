@@ -8,6 +8,7 @@ import { Container, ListGroup } from "react-bootstrap"
 export default function RoomAvailability() {
 
     const [rooms, setRooms] = useState<Room[]>([])
+    const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
 
     useEffect(() => {
         async function fetchRoomTypes() {
@@ -24,21 +25,19 @@ export default function RoomAvailability() {
 
     return (
         <Container
-            className="room-view"
+            className="availability-view"
         >
             <Container className="rooms-view">
                 <ListGroup>
                     {rooms.map(
                         room => (
                             <ListGroup.Item
-                                style={{ backgroundColor: "white", color: "black" }}
+                                style={{ backgroundColor: "gray", color: "white" }}
                                 key={room.id}
+                                onClick={() => setSelectedRoom(room)}
+                                active={selectedRoom?.id === room.id}
                             >
-                                {room.name}
-                                {room.capacity}
-
-                                {room.roomType.name}
-                                {room.roomType.category}
+                                {room.roomType.name + '\n'}
                             </ListGroup.Item>
                         )
                     )
@@ -46,7 +45,47 @@ export default function RoomAvailability() {
                 </ListGroup>
             </Container>
             <Container className="rooms-results">
-                ...
+                <Container className="room-info">
+                    {selectedRoom ? (
+                        <div
+                            style={{ color: "black" }}
+                            key={selectedRoom.id}
+                        >
+                            <h3>Room Information</h3>
+                            <h5>{selectedRoom.roomType.name + '\n'}</h5>
+                            <p>Status: {selectedRoom.roomStatus?.statusName + '\n'}</p>
+                            <p>Description: {selectedRoom.roomStatus?.description + '\n'}</p>
+                            <p>Capacity: {selectedRoom.roomType.capacity + '\n'}</p>
+                            <p>Room Standard: {selectedRoom.roomType.roomStandard?.name + '\n'}</p>
+                            <p>Room Standard Description: {selectedRoom.roomType.roomStandard?.description + '\n'}</p>
+                        </div>
+                    ) : <div style={{ color: "orange" }}>
+                        "Choose room baddie"
+                    </div>}
+                </Container>
+
+                <Container className="hotel-info">
+                    {
+                        selectedRoom ? (
+                            <div
+                                style={{ color: "black" }}
+                                key={selectedRoom.roomType.hotel.id}
+                            >
+                                <h3>Hotel Information {'\n'}</h3>
+                                <h5>{selectedRoom.roomType.hotel.name + '\n'}</h5>
+                                <p>Status: {selectedRoom.roomType.hotel.category + '\n'}</p>
+                                <p>Description: {selectedRoom.roomType.hotel.country + '\n'}</p>
+                                <p>Capacity: {selectedRoom.roomType.hotel.address + '\n'}</p>
+                                <p>Contact:</p>
+                                <ul>
+                                    <li>{selectedRoom.roomType.hotel.phoneNumber + '\n'}</li>
+                                    <li>{selectedRoom.roomType.hotel.email + '\n'} </li>
+                                </ul>
+
+                            </div>
+                        ) : <div></div>
+                    }
+                </Container>
             </Container>
 
         </Container >

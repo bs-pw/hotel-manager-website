@@ -35,11 +35,11 @@ body {
 /* MainPage.tsx */
 .main-page {
     align-content: center;
-    
+
 }
 
 /* RoomAvailability.tsx */
-.room-view {
+.availability-view {
     display: flex;
     flex-direction: row;
     gap: 32px;
@@ -48,7 +48,8 @@ body {
 
 .rooms-view {
     flex: 0 0 300px;
-    background: #131517;
+    background:
+        linear-gradient(315deg, #534f52 0%, #ffffff 100%);
     padding: 24px;
     border-radius: 16px;
     box-shadow: 0 2px 8px #0001;
@@ -56,14 +57,26 @@ body {
 
 .rooms-results {
     flex: 1 1 0;
-    background: #131517;
-    padding: 24px;
+    /* padding: 24px;
     border-radius: 16px;
-    box-shadow: 0 2px 8px #0001;
+    box-shadow: 0 2px 8px #0001; */
     overflow-y: auto;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
+.room-info,
+.hotel-info {
+    flex: auto;
+    background:
+        linear-gradient(315deg, #534f52 0%, #ffffff 100%);
+    border: 2px solid #827f8a;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px #0002;
+}
 
 /* Reservations.tsx */
 .hej {

@@ -3,7 +3,7 @@ import { useAuth } from "../services/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { login } from "../services/api";
 
-export default function Login() {
+export default function LoginPage() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState<string | null>(null);

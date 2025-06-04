@@ -1,6 +1,6 @@
 // import {} from ...
 
 
-export default function Reservations() {
+export default function ReservationsPage() {
     return <div className="hej">hej!!!</div>
 }

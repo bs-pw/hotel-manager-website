@@ -46,9 +46,9 @@ export default function Navbar() {
                     Admin
                 </Button>
             )}
-            {token && (
+            {token ? (
                 <Button
-                    variant="outline-danger"
+                    variant="danger"
                     className="my-3 me-2"
                     onClick={() => {
                         logout();
@@ -56,6 +56,14 @@ export default function Navbar() {
                     }}
                 >
                     Logout
+                </Button>
+            ) : (
+                <Button
+                    variant="dark"
+                    className="my-3 me-2"
+                    onClick={() => navigate("/login")}
+                >
+                    Sign In
                 </Button>
             )}
         </div>

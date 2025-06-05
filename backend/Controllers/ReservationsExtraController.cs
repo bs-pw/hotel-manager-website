@@ -26,7 +26,7 @@ public class ReservationsExtraController : ControllerBase
             .Include(r => r.Reservation)
             .ToListAsync();
     }
-    
+
     [HttpGet("{id}")]
     public async Task<ActionResult<ReservationsExtra>> GetReservationsExtra(int id)
     {
@@ -69,6 +69,25 @@ public class ReservationsExtraController : ControllerBase
         }
 
         _context.reservations_extra.Remove(reservationsExtra);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+    
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateReservationExtra(int id, CreateReservationsExtraDto dto)
+    {
+        var reservationExtra = await _context.reservations_extra.FindAsync(id);
+        if (reservationExtra == null)
+        {
+            return NotFound();
+        }
+        
+        reservationExtra.ReservationId = dto.ReservationId;
+        reservationExtra.ExtrasTypeId = dto.ExtrasTypeId;
+        reservationExtra.Amount = dto.Amount;
+
+        _context.reservations_extra.Update(reservationExtra);
         await _context.SaveChangesAsync();
 
         return NoContent();

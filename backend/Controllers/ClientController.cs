@@ -82,4 +82,21 @@ public class ClientController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateClient(int id, CreateClientDto dto)
+    {
+        var client = await _context.client_t.FindAsync(id);
+        if (client == null)
+        {
+            return NotFound();
+        }
+        
+        client.PreferredLanguage = dto.PreferredLanguage;
+
+        _context.client_t.Update(client);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

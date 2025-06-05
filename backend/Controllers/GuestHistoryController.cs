@@ -75,4 +75,25 @@ public class GuestHistoryController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateGuestHistory(int id, CreateGuestHistoryDto dto)
+    {
+        var guestHistory = await _context.guest_history.FindAsync(id);
+        if (guestHistory == null)
+        {
+            return NotFound();
+        }
+        
+        guestHistory.RoomId = dto.RoomId;
+        guestHistory.PersonClientId = dto.PersonClientId;
+        guestHistory.RoomTypeId = dto.RoomTypeId;
+        guestHistory.CheckInDate = dto.CheckInDate;
+        guestHistory.CheckOutDate = dto.CheckOutDate;
+
+        _context.guest_history.Update(guestHistory);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

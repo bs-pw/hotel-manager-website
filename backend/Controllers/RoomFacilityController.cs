@@ -73,4 +73,23 @@ public class RoomFacilityController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateRoomFacility(int id, CreateRoomFacilityDto dto)
+    {
+        var roomFacility = await _context.room_facility.FindAsync(id);
+        if (roomFacility == null)
+        {
+            return NotFound();
+        }
+        
+        roomFacility.FacilityTypeId = dto.FacilityTypeId;
+        roomFacility.RoomTypeId = dto.RoomTypeId;
+        roomFacility.Quantity = dto.Quantity;
+
+        _context.room_facility.Update(roomFacility);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

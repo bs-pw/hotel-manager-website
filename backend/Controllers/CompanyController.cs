@@ -68,4 +68,22 @@ public class CompanyController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateCompany(int id, CreateCompanyDto dto)
+    {
+        var company = await _context.company.FindAsync(id);
+        if (company == null)
+        {
+            return NotFound();
+        }
+        
+        company.CompanyName = dto.CompanyName;
+        company.TaxId = dto.TaxId;
+
+        _context.company.Update(company);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

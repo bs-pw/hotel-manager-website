@@ -78,4 +78,30 @@ public class HotelController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateHotel(int id, CreateHotelDto dto)
+    {
+        var hotel = await _context.hotel.FindAsync(id);
+        if (hotel == null)
+        {
+            return NotFound();
+        }
+        
+        hotel.Name = dto.Name;
+        hotel.Category = dto.Category;
+        hotel.Country = dto.Country;
+        hotel.Address = dto.Address;
+        hotel.PostalCode = dto.PostalCode;
+        hotel.CheckInTime = dto.CheckInTime;
+        hotel.CheckOutTime = dto.CheckOutTime;
+        hotel.PhoneNumber = dto.PhoneNumber;
+        hotel.Email = dto.Email;
+        hotel.Description = dto.Description;
+
+        _context.hotel.Update(hotel);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

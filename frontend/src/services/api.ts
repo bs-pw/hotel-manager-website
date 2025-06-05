@@ -69,6 +69,8 @@ export interface Employee {
   id: number;
   firstName: string;
   lastName: string;
+  usernameMail: string;
+  password?: string;
 }
 
 export interface DisplayRoom {
@@ -84,7 +86,7 @@ export interface UserType { }
 
 export interface AppUser {
   id: number;
-  usernameMail: string;
+  usernameMail?: string;
   employeeId?: number;
   clientId?: number;
   userTypeId: number;
@@ -253,6 +255,11 @@ export const getAppUserByEmployeeId = async (employeeId: number): Promise<AppUse
     throw error; // Re-throw other errors
   }
 }
+
+export const updateAppUser = async (id: number, appUser: Omit<AppUser, 'id'>): Promise<AppUser> => {
+  const response = await axios.put<AppUser>(`${API_URL}/appuser/${id}`, appUser);
+  return response.data;
+};
 
 // UserType
 

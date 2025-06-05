@@ -7,9 +7,10 @@ interface FormInputProps {
     defaultValue?: string | number | readonly string[] | undefined;
     required?: boolean;
     placeholder?: string;
+    autoComplete?: "on" | "off";
 }
 
-const FormInput: React.FC<FormInputProps> = ({ name, labelName, type, defaultValue, required = true, placeholder }) => {
+const FormInput: React.FC<FormInputProps> = ({ name, labelName, type, defaultValue, required = true, placeholder, autoComplete = 'on' }) => {
     return (
         <div className="mb-3">
             <label htmlFor={name} className="form-label">{labelName}</label>
@@ -21,6 +22,7 @@ const FormInput: React.FC<FormInputProps> = ({ name, labelName, type, defaultVal
                 defaultValue={defaultValue}
                 required={required}
                 placeholder={placeholder}
+                autoComplete={autoComplete}
             />
         </div>
     )

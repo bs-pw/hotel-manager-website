@@ -90,13 +90,6 @@ export const getHotelById = async (id: number): Promise<Hotel> => {
   return response.data;
 };
 
-
-
-export const getFacilityType = async (): Promise<FacilityType[]> => {
-  const response = await axios.get<FacilityType[]>(`${API_URL}/facilitytype`);
-  return response.data;
-}
-
 export const getRooms = async (): Promise<Room[]> => {
   const response = await axios.get<Room[]>(`${API_URL}/room`);
   return response.data;
@@ -156,6 +149,32 @@ export const createExtra = async (extra: Omit<ExtrasType, 'id'>): Promise<Extras
 
 export const updateExtra = async (id: number, extra: Omit<ExtrasType, 'id'>): Promise<ExtrasType> => {
   const response = await axios.put<ExtrasType>(`${API_URL}/extrastype/${id}`, extra);
+  return response.data;
+};
+
+// FacilityType
+
+export const getFacilityType = async (): Promise<FacilityType[]> => {
+  const response = await axios.get<FacilityType[]>(`${API_URL}/facilitytype`);
+  return response.data;
+}
+
+export const getFacility = async (id: string): Promise<FacilityType> => {
+  const response = await axios.get<FacilityType>(`${API_URL}/facilitytype/${id}`);
+  return response.data;
+}
+
+export const deleteFacility = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/facilitytype/${id}`);
+}
+
+export const createFacility = async (facility: Omit<FacilityType, 'id'>): Promise<FacilityType> => {
+  const response = await axios.post<FacilityType>(`${API_URL}/facilitytype`, facility);
+  return response.data;
+};
+
+export const updateFacility = async (id: number, facility: Omit<FacilityType, 'id'>): Promise<FacilityType> => {
+  const response = await axios.put<FacilityType>(`${API_URL}/facilitytype/${id}`, facility);
   return response.data;
 };
 

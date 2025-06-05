@@ -24,7 +24,7 @@ const HotelListPage = () => {
                     }
                 }
                 ));
-                console.log(displayHotels);
+                // console.log(displayHotels);
             } catch (err) {
                 setError('Failed to fetch hotel');
                 setLoading(false);
@@ -64,7 +64,7 @@ const HotelListPage = () => {
 
     const handleView = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        navigate(e.currentTarget.value);
+        navigate(e.currentTarget.value + `/rooms`);
     }
 
 

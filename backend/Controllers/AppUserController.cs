@@ -107,7 +107,7 @@ public class AppUserController : ControllerBase
 
     [Authorize(Roles = "admin")]
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateAppUser(int id, CreateAppUserDto dto)
+    public async Task<IActionResult> UpdateAppUser(long id, CreateAppUserDto dto)
     {
         var user = await _context.app_user.FindAsync(id);
         if (user == null)
@@ -145,9 +145,9 @@ public class AppUserController : ControllerBase
 
     [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteAppUser(int id)
+    public async Task<IActionResult> DeleteAppUser(long id)
     {
-        var user = await _context.app_user.FindAsync((long)id);
+        var user = await _context.app_user.FindAsync(id);
         if (user == null)
         {
             return NotFound();

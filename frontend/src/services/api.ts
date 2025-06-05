@@ -7,6 +7,9 @@ export interface Hotel {
   category: string;
   country: string;
   checkInTime: string;
+  address: string;
+  phoneNumber: string;
+  email: string;
 }
 
 export interface HotelDisplay {
@@ -23,31 +26,31 @@ export interface ExtrasType {
   description: string;
 }
 
+export interface RoomStandard {
+  id: number;
+  name: string;
+  description: string;
+}
+
+export interface RoomType {
+  id: number;
+  name: string;
+  capacity: number;
+  roomStandard: RoomStandard;
+  hotel: Hotel;
+}
+
+export interface RoomStatus {
+  id: number;
+  statusName: string;
+  description: string;
+}
+
 export interface Room {
   id: number;
-  roomStatus: {
-    statusName: string;
-    description: string;
-  }
-  roomType: {
-    id: number;
-    name: string;
-    capacity: number;
-    roomStandard: {
-      name: string;
-      description: string;
-    }
-    hotel: {
-      id: number;
-      name: string;
-      category: string;
-      country: string;
-      address: string;
-      phoneNumber: string;
-      email: string;
-    }
-
-  };
+  roomStatus: RoomStatus
+  roomType: RoomType;
+  hotel?: Hotel;
 }
 
 export interface FacilityType {

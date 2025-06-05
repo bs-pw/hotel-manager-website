@@ -25,7 +25,7 @@ export default function MainRouter() {
                     <AdminLayout />
                 </ProtectedAdminRoute>
             }>
-                {/* <Route index element={<AdminDashboardPage />} /> */}
+                <Route index element={<AdminDashboardPage />} />
                 <Route path="dashboard" element={<AdminDashboardPage />} />
                 <Route path="amenity">
                     <Route index element={<AmenityTypePage />} />
@@ -46,7 +46,7 @@ export default function MainRouter() {
                 <Route path="client" element={<EmployeeListPage />} />
                 <Route path="hotel" element={<HotelListPage />} />
 
-                {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}
+                <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
             </Route>
             <Route path="/reservations" element={<ReservationsPage />} />
             <Route path="/rooms_availability" element={<RoomAvailabilityPage />} />

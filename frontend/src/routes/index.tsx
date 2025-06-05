@@ -54,7 +54,7 @@ export default function MainRouter() {
                     <Route index element={<HotelListPage />} />
                     <Route path="add" element={<HotelListPage />} />
                     <Route path="edit/:hotelId" element={<HotelListPage />} />
-                    {/* <Route path=":hotelId/rooms" element={<HotelRoomPage />} /> */}
+                    <Route path=":hotelId/rooms" element={<HotelRoomPage />} />
                 </Route>
 
                 {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}

@@ -37,7 +37,7 @@ export interface RoomType {
   name: string;
   capacity: number;
   roomStandard: RoomStandard;
-  hotel: Hotel;
+  // hotel: Hotel;
 }
 
 export interface RoomStatus {
@@ -47,8 +47,8 @@ export interface RoomStatus {
 }
 
 export interface Room {
-  id: number;
-  roomStatus: RoomStatus
+  id: string;
+  roomStatus: RoomStatus | null;
   roomType: RoomType;
   hotel?: Hotel;
 }
@@ -69,9 +69,13 @@ export interface Employee {
   id: number;
   firstName: string;
   lastName: string;
-  // email: string;
-  // phoneNumber: string;
-  // position: string;
+}
+
+export interface DisplayRoom {
+  id: string;
+  roomType_name: string;
+  roomType_capacity: number;
+  roomType_roomStandard: string;
 }
 
 export interface Client { }
@@ -118,7 +122,7 @@ export const getRooms = async (): Promise<Room[]> => {
   return response.data;
 };
 
-export const getRoomsByHotelId = async (hotelId: number): Promise<Room[]> => {
+export const getRoomsByHotelId = async (hotelId: string): Promise<Room[]> => {
   const response = await axios.get<Room[]>(`${API_URL}/room/by-hotel/${hotelId}`);
   return response.data;
 };

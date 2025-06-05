@@ -17,23 +17,26 @@ public class AuthController : ControllerBase
         _configuration = configuration;
     }
 
-    // [HttpPost("login")]
-    // public IActionResult Login([FromBody] LoginRequest request)
+    // [HttpPost("register")]
+    // public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     // {
-    //     // Change to communication with database
-    //     if (request.Username == "admin" && request.Password == "password")
-    //     {
-    //         var token = GenerateJwtToken("Administrator");
-    //         return Ok(new { token });
-    //     }
-    //     if (request.Username == "user" && request.Password == "password")
-    //     {
-    //         var token = GenerateJwtToken("User");
-    //         return Ok(new { token });
-    //     }
+    //     if (await _context.AppUsers.AnyAsync(u => u.UsernameMail == request.Username))
+    //         return BadRequest("User already exists");
 
-    //     return Unauthorized();
+    //     var hasher = new PasswordHasher<AppUser>();
+    //     var user = new AppUser
+    //     {
+    //         UsernameMail = request.Username,
+    //         UserTypeTypeId = request.UserTypeTypeId,
+    //         PasswordHash = hasher.HashPassword(null, request.Password)
+    //     };
+
+    //     _context.AppUsers.Add(user);
+    //     await _context.SaveChangesAsync();
+
+    //     return Ok("User registered");
     // }
+
 
     [HttpPost("login")]
     public IActionResult Login([FromBody] LoginRequest request)

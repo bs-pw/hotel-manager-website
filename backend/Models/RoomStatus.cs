@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-using backend.Models.Common;
+
 namespace backend.Models;
 
 public class RoomStatus

@@ -76,10 +76,10 @@ const EmployeeFormPage = () => {
 
             if (appUser) {
                 // Update existing app user
-                await updateAppUser(appUser.id, { usernameMail, password, userTypeId });
+                // await updateAppUser(appUser.id, { usernameMail, password, userTypeId });
             } else {
                 // Create new app user
-                await createAppUser({ usernameMail, password, userTypeId, employeeId: newEmployee.id });
+                // await createAppUser({ usernameMail, password, userTypeId, employeeId: newEmployee.id });
             }
 
             navigate('..');
@@ -90,21 +90,21 @@ const EmployeeFormPage = () => {
     }
 
     if (!employee) {
-        return <div>Facility not found</div>;
+        return <div>Employee not found</div>;
     }
 
     return (
         <div className="container mt-4">
             <h2>{employee.id ? 'Edit Employee' : 'Add Employee'}</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} autoComplete='off'>
                 <h3>Employee Data</h3>
                 <FormInput name='firstName' labelName='First Name' type='text' defaultValue={employee.firstName} />
                 <FormInput name='lastName' labelName='Last Name' type='text' defaultValue={employee.lastName} />
                 <h3>App User Account Data</h3>
                 <FormInput name='usernameEmail' labelName='Username(E-mail)' type='email' defaultValue={appUser?.usernameMail || ''} />
-                <FormInput name='password' labelName='Password' type='password' placeholder='left blank if you do not want to change password' required={false} />
+                <FormInput name='password' labelName='Password' type='password' placeholder='leave blank if you do not want to change password' required={false} />
                 <hr></hr>
-                <select name='userTypeId' className='form-select mb-3' defaultValue={2 /*appUser ? appUser.userTypeId : ''*/}>
+                <select name='userTypeId' className='form-select mb-3' defaultValue={appUser ? appUser.userTypeId : ''}>
                     {!appUser && <option value="">Select User Type</option>}
                     {userTypes.map((type) => (
                         <option

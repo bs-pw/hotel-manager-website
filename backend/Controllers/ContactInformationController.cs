@@ -69,4 +69,23 @@ public class ContactInformationController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateContactInformation(int id, CreateContactInformationDto dto)
+    {
+        var contactInformation = await _context.contact_information.FindAsync(id);
+        if (contactInformation == null)
+        {
+            return NotFound();
+        }
+        
+        contactInformation.ContactInformationTypeId = dto.ContactInformationTypeId;
+        contactInformation.Info = dto.Info;
+        contactInformation.Date = dto.Date;
+
+        _context.contact_information.Update(contactInformation);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

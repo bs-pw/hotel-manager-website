@@ -76,4 +76,24 @@ public class PriceController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdatePrice(int id, CreatePriceDto dto)
+    {
+        var price = await _context.price.FindAsync(id);
+        if (price == null)
+        {
+            return NotFound();
+        }
+        
+        price.RoomTypeId = dto.RoomTypeId;
+        price.PriceValue = dto.PriceValue;
+        price.StartDate = dto.StartDate;
+        price.EndDate = dto.EndDate;
+
+        _context.price.Update(price);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

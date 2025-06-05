@@ -80,4 +80,22 @@ public class EmployeeController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateEmployee(int id, CreateEmployeeDto dto)
+    {
+        var employee = await _context.employee.FindAsync(id);
+        if (employee == null)
+        {
+            return NotFound();
+        }
+        
+        employee.FirstName = dto.FirstName;
+        employee.LastName = dto.LastName;
+
+        _context.employee.Update(employee);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

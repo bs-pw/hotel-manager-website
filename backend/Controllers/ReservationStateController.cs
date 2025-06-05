@@ -66,4 +66,21 @@ public class ReservationStateController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateReservationState(int id, CreateReservationStateDto dto)
+    {
+        var reservationState = await _context.reservation_state.FindAsync(id);
+        if (reservationState == null)
+        {
+            return NotFound();
+        }
+        
+        reservationState.Name = dto.Name;
+        
+        _context.reservation_state.Update(reservationState);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

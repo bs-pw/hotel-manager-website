@@ -73,4 +73,23 @@ public class AmenityInHotelController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateAmenityInHotel(int id, CreateAmenityInHotelDto dto)
+    {
+        var amenity = await _context.amenity_in_hotel.FindAsync(id);
+        if (amenity == null)
+        {
+            return NotFound();
+        }
+
+        amenity.HotelId = dto.HotelId;
+        amenity.AmenityTypeId = dto.AmenityTypeId;
+        amenity.Location = dto.Location;
+
+        _context.amenity_in_hotel.Update(amenity);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

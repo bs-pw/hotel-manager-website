@@ -1,6 +1,7 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using BCrypt.Net;
 
 namespace backend.Controllers;
 
@@ -22,7 +23,7 @@ public class ClientController : ControllerBase
     public async Task<ActionResult<IEnumerable<Client>>> GetClients()
     {
         _logger.LogInformation("Getting all Clients");
-        return await _context.client
+        return await _context.client_t
             .AsNoTracking()
             .ToListAsync();
     }
@@ -30,7 +31,7 @@ public class ClientController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<Client>> GetClient(int id)
     {
-        var client = await _context.client
+        var client = await _context.client_t
             .FirstOrDefaultAsync(u => u.Id == id);
 
         if (client == null)
@@ -49,7 +50,19 @@ public class ClientController : ControllerBase
             PreferredLanguage = dto.PreferredLanguage
         };
 
-        _context.client.Add(client);
+        _context.client_t.Add(client);
+        await _context.SaveChangesAsync();
+
+        string hashedPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+        var appUser = new AppUser
+        {
+            UsernameMail = dto.UsernameMail,
+            PasswordHash = hashedPassword,
+            ClientId = client.Id,
+            UserTypeId = 1 // Client
+        };
+
+        _context.app_user.Add(appUser);
         await _context.SaveChangesAsync();
 
         return CreatedAtAction(nameof(GetClients), new { id = client.Id }, client);
@@ -58,13 +71,13 @@ public class ClientController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteClient(int id)
     {
-        var client = await _context.client.FindAsync(id);
+        var client = await _context.client_t.FindAsync(id);
         if (client == null)
         {
             return NotFound();
         }
 
-        _context.client.Remove(client);
+        _context.client_t.Remove(client);
         await _context.SaveChangesAsync();
 
         return NoContent();

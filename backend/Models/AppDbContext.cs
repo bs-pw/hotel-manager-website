@@ -13,7 +13,7 @@ public class AppDbContext : DbContext
     public DbSet<AmenityInHotel> amenity_in_hotel { get; set; } = null!;
     public DbSet<AmenityType> amenity_type { get; set; } = null!;
     public DbSet<AppUser> app_user { get; set; } = null!;
-    public DbSet<Client> client { get; set; } = null!;
+    public DbSet<Client> client_t { get; set; } = null!;
     public DbSet<Company> company { get; set; } = null!;
     public DbSet<ContactInformation> contact_information { get; set; } = null!;
     public DbSet<ContactInformationField> contact_information_field { get; set; } = null!;

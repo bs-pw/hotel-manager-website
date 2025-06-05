@@ -1,6 +1,7 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using BCrypt.Net;
 
 namespace backend.Controllers;
 
@@ -48,6 +49,18 @@ public class EmployeeController : ControllerBase
         };
 
         _context.employee.Add(employee);
+        await _context.SaveChangesAsync();
+
+        string hashedPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+        var appUser = new AppUser
+        {
+            UsernameMail = dto.UsernameMail,
+            PasswordHash = hashedPassword,
+            EmployeeId = employee.Id,
+            UserTypeId = 2 // Employee
+        };
+
+        _context.app_user.Add(appUser);
         await _context.SaveChangesAsync();
 
         return CreatedAtAction(nameof(GetEmployees), new { id = employee.Id }, employee);

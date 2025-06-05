@@ -187,7 +187,7 @@ commit;
 INSERT INTO app_user (username_mail, password_hash, employee_employee_id, user_type_type_id) VALUES 
 ('alice.smith@example.com', 'hashedpassword789', 1, 2),
 ('bob.johnson@example.com', 'hashedpassword012', 2, 2),
-('admin', 'password', 3, 1);
+('admin', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 3, 1);
 
 commit;
 

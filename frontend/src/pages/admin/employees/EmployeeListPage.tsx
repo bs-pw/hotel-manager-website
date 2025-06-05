@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Employee } from '../../../services/api';
-import { getEmployees } from '../../../services/api';
+import { getEmployees, deleteEmployee } from '../../../services/api';
 import { Link, useNavigate } from 'react-router-dom';
 import List from '../../../components/common/List';
 
@@ -39,9 +39,9 @@ const EmployeeListPage = () => {
     const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         try {
-            // if (await client.deleteUser(e.currentTarget.value)) {
-            //     getUsers();
-            // }
+            const employeeId = parseInt(e.currentTarget.value);
+            await deleteEmployee(employeeId);
+            setEmployees(prev => prev.filter(emp => emp.id !== employeeId));
         } catch (error) {
             setError('Error deleting employee');
         }

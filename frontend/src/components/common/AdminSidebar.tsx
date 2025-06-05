@@ -12,6 +12,7 @@ const AdminSidebar = () => {
         { link: 'amenity', label: '<i class="bi bi-wifi"></i> Amenity Type' },
         { link: 'extras', label: '<i class="bi bi-plugin"></i> Extras Type' },
         { link: 'facility', label: '<i class="bi bi-rocket"></i> Facilities Type' },
+        { link: 'room_standard', label: '<i class="bi bi-door-closed"></i> Room Standard' },
     ];
 
     return (

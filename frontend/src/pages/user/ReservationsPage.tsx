@@ -36,7 +36,7 @@ export default function ReservationsPage() {
                     placeholderText="Choose check-out date"
                 />
             </div>
-            <button type="submit" className="btn btn-primary" style={{ marginLeft: 20 }} disabled={!checkIn || !checkOut}>
+            <button type="submit" className="btn btn-primary reservation-btn" style={{ marginLeft: 20 }} disabled={!checkIn || !checkOut}>
                 Reserve your stay
             </button>
         </form >

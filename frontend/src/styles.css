@@ -97,7 +97,7 @@ body {
 
 .check-in,
 .check-out,
-.btn {
+.reservation-btn {
     margin: 50px;
     width: auto;
     height: fit-content;

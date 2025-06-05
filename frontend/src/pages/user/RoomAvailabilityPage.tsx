@@ -1,5 +1,4 @@
-import { /*getRoomTypes,*/ } from "../services/api"
-import type { Room } from "../services/api"
+import type { Room } from "../../services/api"
 import axios from "axios"
 import { useState, useEffect } from "react"
 
@@ -13,7 +12,6 @@ export default function RoomAvailabilityPage() {
     useEffect(() => {
         async function fetchRoomTypes() {
             try {
-                // const data = await getRoomTypes()
                 const response = await axios.get((`/api/room`))
                 setRooms(response.data)
             } catch (err) {

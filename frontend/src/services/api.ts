@@ -7,6 +7,9 @@ export interface Hotel {
   category: string;
   country: string;
   checkInTime: string;
+  address: string;
+  phoneNumber: string;
+  email: string;
 }
 
 export interface HotelDisplay {
@@ -23,31 +26,31 @@ export interface ExtrasType {
   description: string;
 }
 
+export interface RoomStandard {
+  id: number;
+  name: string;
+  description: string;
+}
+
+export interface RoomType {
+  id: number;
+  name: string;
+  capacity: number;
+  roomStandard: RoomStandard;
+  hotel: Hotel;
+}
+
+export interface RoomStatus {
+  id: number;
+  statusName: string;
+  description: string;
+}
+
 export interface Room {
   id: number;
-  roomStatus: {
-    statusName: string;
-    description: string;
-  }
-  roomType: {
-    id: number;
-    name: string;
-    capacity: number;
-    roomStandard: {
-      name: string;
-      description: string;
-    }
-    hotel: {
-      id: number;
-      name: string;
-      category: string;
-      country: string;
-      address: string;
-      phoneNumber: string;
-      email: string;
-    }
-
-  };
+  roomStatus: RoomStatus
+  roomType: RoomType;
+  hotel?: Hotel;
 }
 
 export interface FacilityType {
@@ -71,6 +74,26 @@ export interface Employee {
   // position: string;
 }
 
+export interface Client { }
+
+export interface UserType { }
+
+export interface AppUser {
+  id: number;
+  usernameMail: string;
+  employeeId?: number;
+  clientId?: number;
+  userTypeId: number;
+  employee?: Employee;
+  client?: Client;
+  userType?: UserType;
+}
+
+export interface UserType {
+  id: number;
+  name: string;
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -90,22 +113,10 @@ export const getHotelById = async (id: number): Promise<Hotel> => {
   return response.data;
 };
 
-
-
-export const getFacilityType = async (): Promise<FacilityType[]> => {
-  const response = await axios.get<FacilityType[]>(`${API_URL}/facilitytype`);
-  return response.data;
-}
-
 export const getRooms = async (): Promise<Room[]> => {
   const response = await axios.get<Room[]>(`${API_URL}/room`);
   return response.data;
 };
-
-export const getEmployees = async (): Promise<Employee[]> => {
-  const response = await axios.get<Employee[]>(`${API_URL}/employee`);
-  return response.data;
-}
 
 // AmenityType
 
@@ -158,6 +169,89 @@ export const updateExtra = async (id: number, extra: Omit<ExtrasType, 'id'>): Pr
   const response = await axios.put<ExtrasType>(`${API_URL}/extrastype/${id}`, extra);
   return response.data;
 };
+
+// FacilityType
+
+export const getFacilityType = async (): Promise<FacilityType[]> => {
+  const response = await axios.get<FacilityType[]>(`${API_URL}/facilitytype`);
+  return response.data;
+}
+
+export const getFacility = async (id: string): Promise<FacilityType> => {
+  const response = await axios.get<FacilityType>(`${API_URL}/facilitytype/${id}`);
+  return response.data;
+}
+
+export const deleteFacility = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/facilitytype/${id}`);
+}
+
+export const createFacility = async (facility: Omit<FacilityType, 'id'>): Promise<FacilityType> => {
+  const response = await axios.post<FacilityType>(`${API_URL}/facilitytype`, facility);
+  return response.data;
+};
+
+export const updateFacility = async (id: number, facility: Omit<FacilityType, 'id'>): Promise<FacilityType> => {
+  const response = await axios.put<FacilityType>(`${API_URL}/facilitytype/${id}`, facility);
+  return response.data;
+};
+
+// AppUser
+export const getAppUsers = async (): Promise<AppUser[]> => {
+  const response = await axios.get<AppUser[]>(`${API_URL}/appuser`);
+  return response.data;
+}
+
+export const getAppUser = async (id: string): Promise<AppUser> => {
+  const response = await axios.get<AppUser>(`${API_URL}/appuser/${id}`);
+  return response.data;
+}
+
+export const getAppUserByEmployeeId = async (employeeId: number): Promise<AppUser | null> => {
+  try {
+    const response = await axios.get<AppUser>(`${API_URL}/appuser/by-employee/${employeeId}`);
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 404) {
+      return null; // Employee not found
+    }
+    throw error; // Re-throw other errors
+  }
+}
+
+// UserType
+
+export const getUserTypes = async (): Promise<UserType[]> => {
+  const response = await axios.get<UserType[]>(`${API_URL}/usertype`);
+  return response.data;
+}
+
+// Employee
+
+export const getEmployees = async (): Promise<Employee[]> => {
+  const response = await axios.get<Employee[]>(`${API_URL}/employee`);
+  return response.data;
+}
+
+export const getEmployee = async (id: string): Promise<Employee> => {
+  const response = await axios.get<Employee>(`${API_URL}/employee/${id}`);
+  return response.data;
+}
+
+export const deleteEmployee = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/employee/${id}`);
+}
+
+export const createEmployee = async (employee: Omit<Employee, 'id'>): Promise<Employee> => {
+  const response = await axios.post<Employee>(`${API_URL}/employee`, employee);
+  return response.data;
+};
+
+export const updateEmployee = async (id: number, employee: Omit<Employee, 'id'>): Promise<Employee> => {
+  const response = await axios.put<Employee>(`${API_URL}/employee/${id}`, employee);
+  return response.data;
+};
+
 
 // Authentication
 

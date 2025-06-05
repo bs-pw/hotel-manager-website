@@ -6,9 +6,10 @@ interface FormInputProps {
     type: string;
     defaultValue?: string | number | readonly string[] | undefined;
     required?: boolean;
+    placeholder?: string;
 }
 
-const FormInput: React.FC<FormInputProps> = ({ name, labelName, type, defaultValue, required = true }) => {
+const FormInput: React.FC<FormInputProps> = ({ name, labelName, type, defaultValue, required = true, placeholder }) => {
     return (
         <div className="mb-3">
             <label htmlFor={name} className="form-label">{labelName}</label>
@@ -19,6 +20,7 @@ const FormInput: React.FC<FormInputProps> = ({ name, labelName, type, defaultVal
                 name={name}
                 defaultValue={defaultValue}
                 required={required}
+                placeholder={placeholder}
             />
         </div>
     )

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-using backend.Models.Common;
+
 namespace backend.Models;
 public class Payment
 {
@@ -28,4 +28,13 @@ public class Payment
 
     [ForeignKey(nameof(ReservationStateChronologyChronologyId) + "," + nameof(ReservationStateChronologyReservationReservationId))]
     public virtual ReservationStateChronology ReservationStateChronology { get; set; } = null!;
+}
+
+public class CreatePaymentDto
+{
+    public int PaymentMethodMethodId { get; set; }
+    public decimal Amount { get; set; }
+    public DateTime PaymentDate { get; set; }
+    public long ReservationStateChronologyChronologyId { get; set; }
+    public long ReservationStateChronologyReservationReservationId { get; set; }
 }

@@ -46,21 +46,21 @@ public class AppUserController : ControllerBase
     }
 
     [HttpGet("by-employee/{employeeId}")]
-    public async Task<ActionResult<IEnumerable<AppUser>>> GetAppUsersByEmployee(int employeeId)
+    public async Task<ActionResult<AppUser>> GetAppUserByEmployee(int employeeId)
     {
-        var users = await _context.app_user
+        var user = await _context.app_user
             .Where(u => u.EmployeeId == employeeId)
             .Include(u => u.Employee)
             // .Include(u => u.Client)
             .Include(u => u.UserType)
-            .ToListAsync();
+            .FirstOrDefaultAsync();
 
-        if (users == null || !users.Any())
+        if (user == null)
         {
             return NotFound();
         }
 
-        return Ok(users);
+        return Ok(user);
     }
 
     [HttpGet("by-client/{clientId}")]

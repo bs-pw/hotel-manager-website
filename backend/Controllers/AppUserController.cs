@@ -107,7 +107,7 @@ public class AppUserController : ControllerBase
 
     [Authorize(Roles = "admin")]
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateAppUser(long id, CreateAppUserDto dto)
+    public async Task<IActionResult> UpdateAppUser(long id, UpdateAppUserDto dto)
     {
         var user = await _context.app_user.FindAsync(id);
         if (user == null)
@@ -115,12 +115,27 @@ public class AppUserController : ControllerBase
             return NotFound();
         }
 
-        string hashedPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
-        user.UsernameMail = dto.UsernameMail;
-        user.PasswordHash = hashedPassword;
-        user.EmployeeId = dto.EmployeeId;
-        user.ClientId = dto.ClientId;
-        user.UserTypeId = dto.UserTypeId;
+        if (dto.UsernameMail != null)
+        {
+            user.UsernameMail = dto.UsernameMail;
+        }
+        if (dto.Password != null)
+        {
+            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+        }
+        if (dto.EmployeeId.HasValue)
+        {
+            user.EmployeeId = dto.EmployeeId.Value;
+        }
+        if (dto.ClientId.HasValue)
+        {
+            user.ClientId = dto.ClientId.Value;
+        }
+        if (dto.UserTypeId.HasValue)
+        {
+            user.UserTypeId = dto.UserTypeId.Value;
+        }
+
 
         _context.Entry(user).State = EntityState.Modified;
 

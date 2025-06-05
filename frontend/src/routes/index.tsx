@@ -9,6 +9,7 @@ import ProtectedAdminRoute from './ProtectedAdminRoute'
 import AdminLayout from '../components/layout/AdminLayout'
 import ExtrasTypePage from '../pages/admin/extras/ExtrasTypePage'
 import FacilityTypePage from '../pages/admin/facilities/FacilityTypePage'
+import RoomStandardPage from '../pages/admin/roomStandard/RoomStandardPage'
 import EmployeeListPage from '../pages/admin/employees/EmployeeListPage'
 import HotelListPage from '../pages/admin/hotel/HotelListPage'
 import HotelRoomPage from '../pages/admin/hotel/room/HotelRoomPage'
@@ -16,6 +17,7 @@ import AmenityTypePage from '../pages/admin/amenity/AmenityTypePage'
 import AmenityTypeFormPage from '../pages/admin/amenity/AmenityTypeFormPage'
 import ExtrasTypeFormPage from '../pages/admin/extras/ExtrasTypeFormPage'
 import FacilityTypeFormPage from '../pages/admin/facilities/FacilityTypeFormPage'
+import RoomStandardFormPage from '../pages/admin/roomStandard/RoomStandardFormPage'
 import EmployeeFormPage from '../pages/admin/employees/EmployeeFormPage'
 
 export default function MainRouter() {
@@ -43,6 +45,11 @@ export default function MainRouter() {
                     <Route index element={<FacilityTypePage />} />
                     <Route path="add" element={<FacilityTypeFormPage />} />
                     <Route path="edit/:id" element={<FacilityTypeFormPage />} />
+                </Route>
+                <Route path="room_standard">
+                    <Route index element={<RoomStandardPage />} />
+                    <Route path="add" element={<RoomStandardFormPage />} />
+                    <Route path="edit/:id" element={<RoomStandardFormPage />} />
                 </Route>
                 <Route path="employee">
                     <Route index element={<EmployeeListPage />} />

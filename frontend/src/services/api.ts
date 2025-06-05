@@ -127,6 +127,32 @@ export const getRoomsByHotelId = async (hotelId: string): Promise<Room[]> => {
   return response.data;
 };
 
+
+export const getRoomStandards = async (): Promise<RoomStandard[]> => {
+  const response = await axios.get<RoomStandard[]>(`${API_URL}/roomstandard`);
+  return response.data;
+};
+
+export const getRoomStandard = async (id: string): Promise<RoomStandard> => {
+  const response = await axios.get<RoomStandard>(`${API_URL}/roomstandard/${id}`);
+  return response.data;
+};
+
+export const deleteRoomStandard = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/roomstandard/${id}`);
+};
+
+export const createRoomStandard = async (standard: Omit<RoomStandard, 'id'>): Promise<RoomStandard> => {
+  const response = await axios.post<RoomStandard>(`${API_URL}/roomstandard`, standard);
+  return response.data;
+};
+
+export const updateRoomStandard = async (id: number, standard: Omit<RoomStandard, 'id'>): Promise<RoomStandard> => {
+  const response = await axios.put<RoomStandard>(`${API_URL}/roomstandard/${id}`, standard);
+  return response.data;
+};
+
+
 // AmenityType
 
 export const getAmenities = async (): Promise<AmenityType[]> => {

@@ -329,7 +329,7 @@ ALTER TABLE app_user
 
 ALTER TABLE app_user
     ADD CONSTRAINT app_user_employee_fk FOREIGN KEY ( employee_employee_id )
-        REFERENCES employee ( employee_id );
+        REFERENCES employee ( employee_id ) ON DELETE CASCADE;
 
 ALTER TABLE app_user
     ADD CONSTRAINT app_user_user_type_fk FOREIGN KEY ( user_type_type_id )

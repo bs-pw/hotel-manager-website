@@ -84,10 +84,11 @@ public class AppUserController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<AppUser>> CreateAppUser(CreateAppUserDto dto)
     {
+        string hashedPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
         AppUser user = new AppUser
         {
             UsernameMail = dto.UsernameMail,
-            PasswordHash = dto.PasswordHash,
+            PasswordHash = hashedPassword,
             EmployeeId = dto.EmployeeId,
             ClientId = dto.ClientId,
             UserTypeId = dto.UserTypeId
@@ -108,8 +109,9 @@ public class AppUserController : ControllerBase
             return NotFound();
         }
 
+        string hashedPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
         user.UsernameMail = dto.UsernameMail;
-        user.PasswordHash = dto.PasswordHash;
+        user.PasswordHash = hashedPassword;
         user.EmployeeId = dto.EmployeeId;
         user.ClientId = dto.ClientId;
         user.UserTypeId = dto.UserTypeId;

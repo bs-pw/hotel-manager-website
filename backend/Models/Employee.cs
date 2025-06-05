@@ -18,6 +18,8 @@ public class Employee
 
 public class CreateEmployeeDto
 {
+    public string UsernameMail { get; set; } = null!;
+    public string Password { get; set; } = null!;
     public string FirstName { get; set; } = null!;
     public string LastName { get; set; } = null!;
 }

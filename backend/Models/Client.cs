@@ -13,5 +13,7 @@ public class Client
 
 public class CreateClientDto
 {
+    public string UsernameMail { get; set; } = null!;
+    public string Password { get; set; } = null!;
     public int PreferredLanguage { get; set; }
 }

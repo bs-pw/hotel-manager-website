@@ -118,6 +118,11 @@ export const getRooms = async (): Promise<Room[]> => {
   return response.data;
 };
 
+export const getRoomsByHotelId = async (hotelId: number): Promise<Room[]> => {
+  const response = await axios.get<Room[]>(`${API_URL}/room/by-hotel/${hotelId}`);
+  return response.data;
+};
+
 // AmenityType
 
 export const getAmenities = async (): Promise<AmenityType[]> => {

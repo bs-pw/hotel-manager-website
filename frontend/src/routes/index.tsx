@@ -11,6 +11,7 @@ import ExtrasTypePage from '../pages/admin/extras/ExtrasTypePage'
 import FacilityTypePage from '../pages/admin/facilities/FacilityTypePage'
 import EmployeeListPage from '../pages/admin/employees/EmployeeListPage'
 import HotelListPage from '../pages/admin/hotel/HotelListPage'
+import HotelRoomPage from '../pages/admin/hotel/room/HotelRoomPage'
 import AmenityTypePage from '../pages/admin/amenity/AmenityTypePage'
 import AmenityTypeFormPage from '../pages/admin/amenity/AmenityTypeFormPage'
 import ExtrasTypeFormPage from '../pages/admin/extras/ExtrasTypeFormPage'
@@ -49,9 +50,14 @@ export default function MainRouter() {
                     <Route path="edit/:empId" element={<EmployeeFormPage />} />
                 </Route>
                 <Route path="client" element={<EmployeeListPage />} />
-                <Route path="hotel" element={<HotelListPage />} />
+                <Route path="hotel" >
+                    <Route index element={<HotelListPage />} />
+                    <Route path="add" element={<HotelListPage />} />
+                    <Route path="edit/:hotelId" element={<HotelListPage />} />
+                    {/* <Route path=":hotelId/rooms" element={<HotelRoomPage />} /> */}
+                </Route>
 
-                <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
+                {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}
             </Route>
             <Route path="/reservations" element={<ReservationsPage />} />
             <Route path="/rooms_availability" element={<RoomAvailabilityPage />} />

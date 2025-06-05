@@ -64,7 +64,7 @@ const HotelListPage = () => {
 
     const handleView = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        navigate(e.currentTarget.value);
+        navigate(e.currentTarget.value+`/rooms`);
     }
 
 

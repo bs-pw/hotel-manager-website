@@ -45,7 +45,7 @@ public class RoomController : ControllerBase
         return Ok(room);
     }
 
-    [HttpGet("byHotel/{hotelId}")]
+    [HttpGet("by-hotel/{hotelId}")]
     public async Task<ActionResult<IEnumerable<Room>>> GetRoomsByHotel(string hotelId)
     {
         if (!int.TryParse(hotelId, out int hotelIdInt))
@@ -56,7 +56,6 @@ public class RoomController : ControllerBase
         var rooms = await _context.room
             .Include(r => r.RoomType)
             .Include(r => r.RoomType.RoomStandard)
-            .Include(r => r.RoomType.Hotel)
             .Where(r => r.RoomType.HotelId == hotelIdInt)
             .ToListAsync();
 

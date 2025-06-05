@@ -72,7 +72,7 @@ const ExtrasTypeFormPage = () => {
 
     return (
         <div className="container mt-4">
-            <h2>{extras.id ? 'Edit Amenity' : 'Add Amenity'}</h2>
+            <h2>{extras.id ? 'Edit Extra' : 'Add Extra'}</h2>
             <form onSubmit={handleSubmit}>
                 <FormInput name='name' labelName='Name' type='text' defaultValue={extras.name} />
                 <FormInput name='price' labelName='Price' type='number' defaultValue={extras.price} />

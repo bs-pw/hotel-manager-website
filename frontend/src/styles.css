@@ -83,9 +83,22 @@ body {
 }
 
 /* Reservations.tsx */
-.hej {
-    color: black;
+.date-reservation-container {
+    max-width: auto;
+    margin: "0 auto";
     margin-right: 8px;
     margin-top: 20px;
     padding-top: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: auto;
+
+}
+
+.check-in,
+.check-out,
+.reservation-btn {
+    margin: 50px;
+    width: auto;
+    height: fit-content;
 }

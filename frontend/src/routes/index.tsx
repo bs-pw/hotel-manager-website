@@ -1,19 +1,21 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import MainPage from '../pages/MainPage'
-import ReservationsPage from '../pages/ReservationsPage'
-import RoomAvailabilityPage from '../pages/RoomAvailabilityPage'
+import ReservationsPage from '../pages/user/ReservationsPage'
+import RoomAvailabilityPage from '../pages/user/RoomAvailabilityPage'
 import LoginPage from '../pages/LoginPage'
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage'
 // import ProtectedRoute from './ProtectedRoute'
 import ProtectedAdminRoute from './ProtectedAdminRoute'
 import AdminLayout from '../components/layout/AdminLayout'
 import ExtrasTypePage from '../pages/admin/extras/ExtrasTypePage'
-import FacilityTypePage from '../pages/admin/FacilityTypePage'
+import FacilityTypePage from '../pages/admin/facilities/FacilityTypePage'
 import EmployeeListPage from '../pages/admin/employees/EmployeeListPage'
 import HotelListPage from '../pages/admin/hotel/HotelListPage'
 import AmenityTypePage from '../pages/admin/amenity/AmenityTypePage'
 import AmenityTypeFormPage from '../pages/admin/amenity/AmenityTypeFormPage'
 import ExtrasTypeFormPage from '../pages/admin/extras/ExtrasTypeFormPage'
+import FacilityTypeFormPage from '../pages/admin/facilities/FacilityTypeFormPage'
+import EmployeeFormPage from '../pages/admin/employees/EmployeeFormPage'
 
 export default function MainRouter() {
     return (
@@ -24,7 +26,7 @@ export default function MainRouter() {
                     <AdminLayout />
                 </ProtectedAdminRoute>
             }>
-                {/* <Route index element={<AdminDashboardPage />} /> */}
+                <Route index element={<AdminDashboardPage />} />
                 <Route path="dashboard" element={<AdminDashboardPage />} />
                 <Route path="amenity">
                     <Route index element={<AmenityTypePage />} />
@@ -36,12 +38,20 @@ export default function MainRouter() {
                     <Route path="add" element={<ExtrasTypeFormPage />} />
                     <Route path="edit/:id" element={<ExtrasTypeFormPage />} />
                 </Route>
-                <Route path="facility" element={<FacilityTypePage />} />
-                <Route path="employee" element={<EmployeeListPage />} />
+                <Route path="facility">
+                    <Route index element={<FacilityTypePage />} />
+                    <Route path="add" element={<FacilityTypeFormPage />} />
+                    <Route path="edit/:id" element={<FacilityTypeFormPage />} />
+                </Route>
+                <Route path="employee">
+                    <Route index element={<EmployeeListPage />} />
+                    <Route path="add" element={<EmployeeFormPage />} />
+                    <Route path="edit/:empId" element={<EmployeeFormPage />} />
+                </Route>
                 <Route path="client" element={<EmployeeListPage />} />
                 <Route path="hotel" element={<HotelListPage />} />
 
-                {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}
+                <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
             </Route>
             <Route path="/reservations" element={<ReservationsPage />} />
             <Route path="/rooms_availability" element={<RoomAvailabilityPage />} />

@@ -141,14 +141,15 @@ INSERT INTO reservations_extra (reservation_reservation_id, extras_type_extras_t
 commit;
 
 INSERT INTO user_type (name) VALUES 
-('Client'),
-('Employee');
+('Admin'),
+('Employee'),
+('Client');
 
 commit;
 
 INSERT INTO app_user (username_mail, password_hash, client_client_id, user_type_type_id) VALUES 
-('john.doe@example.com', 'hashedpassword123', 1, 1),
-('maria.gonzalez@example.com', 'hashedpassword456', 2, 1);
+('john.doe@example.com', 'hashedpassword123', 1, 3),
+('maria.gonzalez@example.com', 'hashedpassword456', 2, 3);
 
 commit;
 
@@ -178,13 +179,15 @@ commit;
 
 INSERT INTO employee (first_name, last_name) VALUES 
 ('Alice', 'Smith'),
-('Bob', 'Johnson');
+('Bob', 'Johnson'),
+('Test', 'Testowy');
 
 commit;
 
 INSERT INTO app_user (username_mail, password_hash, employee_employee_id, user_type_type_id) VALUES 
 ('alice.smith@example.com', 'hashedpassword789', 1, 2),
-('bob.johnson@example.com', 'hashedpassword012', 2, 2);
+('bob.johnson@example.com', 'hashedpassword012', 2, 2),
+('admin', 'password', 3, 1);
 
 commit;
 

@@ -5,7 +5,7 @@ import { useState, useEffect } from "react"
 
 import { Container, ListGroup } from "react-bootstrap"
 
-export default function RoomAvailability() {
+export default function RoomAvailabilityPage() {
 
     const [rooms, setRooms] = useState<Room[]>([])
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);

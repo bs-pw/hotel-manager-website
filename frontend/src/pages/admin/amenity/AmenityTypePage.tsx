@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import type { AmenityType } from '../../services/api';
-import { getAmenities } from '../../services/api';
+import type { AmenityType } from '../../../services/api';
+import { getAmenities, deleteAmenity } from '../../../services/api';
 import { Link, useNavigate } from 'react-router-dom';
-import List from '../../components/common/List';
+import List from '../../../components/common/List';
 
 const AmenityTypePage = () => {
     const [amenities, setAmenity] = useState<AmenityType[]>([]);
@@ -35,15 +35,14 @@ const AmenityTypePage = () => {
 
     const columnNames = ['Id', 'Name', 'Description'];
 
-    // TODO: Implement delete and edit functionality
     const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         try {
-            // if (await client.deleteUser(e.currentTarget.value)) {
-            //     getUsers();
-            // }
+            const id = parseInt(e.currentTarget.value);
+            await deleteAmenity(id);
+            setAmenity(amenities.filter(amenity => amenity.id !== id));
         } catch (error) {
-            setError('Error deleting extra');
+            setError('Error deleting amenity');
         }
     }
 

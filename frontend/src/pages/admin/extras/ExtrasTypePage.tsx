@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import type { ExtrasType } from '../../services/api';
-import { getExtrasType } from '../../services/api';
+import type { ExtrasType } from '../../../services/api';
+import { getExtrasType } from '../../../services/api';
 import { Link, useNavigate } from 'react-router-dom';
-import List from '../../components/common/List';
+import List from '../../../components/common/List';
+import { deleteExtra } from '../../../services/api';
 
 const ExtrasTypePage = () => {
     const [extras, setExtras] = useState<ExtrasType[]>([]);
@@ -34,15 +35,14 @@ const ExtrasTypePage = () => {
 
     const columnNames = ['Id', 'Name', 'Price', 'Description'];
 
-    // TODO: Implement delete and edit functionality
     const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         try {
-            // if (await client.deleteUser(e.currentTarget.value)) {
-            //     getUsers();
-            // }
+            const id = parseInt(e.currentTarget.value);
+            await deleteExtra(id);
+            setExtras(extras.filter(extras => extras.id !== id));
         } catch (error) {
-            setError('Error deleting extra');
+            setError('Error deleting amenity');
         }
     }
 

@@ -90,10 +90,7 @@ export const getHotelById = async (id: number): Promise<Hotel> => {
   return response.data;
 };
 
-export const getExtrasType = async (): Promise<ExtrasType[]> => {
-  const response = await axios.get<ExtrasType[]>(`${API_URL}/extrastype`);
-  return response.data;
-};
+
 
 export const getFacilityType = async (): Promise<FacilityType[]> => {
   const response = await axios.get<FacilityType[]>(`${API_URL}/facilitytype`);
@@ -110,10 +107,59 @@ export const getEmployees = async (): Promise<Employee[]> => {
   return response.data;
 }
 
+// AmenityType
+
 export const getAmenities = async (): Promise<AmenityType[]> => {
   const response = await axios.get<AmenityType[]>(`${API_URL}/amenitytype`);
   return response.data;
 };
+
+export const getAmenity = async (id: string): Promise<AmenityType> => {
+  const response = await axios.get<AmenityType>(`${API_URL}/amenitytype/${id}`);
+  return response.data;
+}
+
+export const deleteAmenity = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/amenitytype/${id}`);
+}
+
+export const createAmenity = async (amenity: Omit<AmenityType, 'id'>): Promise<AmenityType> => {
+  const response = await axios.post<AmenityType>(`${API_URL}/amenitytype`, amenity);
+  return response.data;
+};
+
+export const updateAmenity = async (id: number, amenity: Omit<AmenityType, 'id'>): Promise<AmenityType> => {
+  const response = await axios.put<AmenityType>(`${API_URL}/amenitytype/${id}`, amenity);
+  return response.data;
+};
+
+// ExtrasType
+
+export const getExtrasType = async (): Promise<ExtrasType[]> => {
+  const response = await axios.get<ExtrasType[]>(`${API_URL}/extrastype`);
+  return response.data;
+};
+
+export const getExtra = async (id: string): Promise<ExtrasType> => {
+  const response = await axios.get<ExtrasType>(`${API_URL}/extrastype/${id}`);
+  return response.data;
+}
+
+export const deleteExtra = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/extrastype/${id}`);
+}
+
+export const createExtra = async (extra: Omit<ExtrasType, 'id'>): Promise<ExtrasType> => {
+  const response = await axios.post<ExtrasType>(`${API_URL}/extrastype`, extra);
+  return response.data;
+};
+
+export const updateExtra = async (id: number, extra: Omit<ExtrasType, 'id'>): Promise<ExtrasType> => {
+  const response = await axios.put<ExtrasType>(`${API_URL}/extrastype/${id}`, extra);
+  return response.data;
+};
+
+// Authentication
 
 export async function login(username: string, password: string) {
   const response = await axios.post(`${API_URL}/auth/login`, { username, password });

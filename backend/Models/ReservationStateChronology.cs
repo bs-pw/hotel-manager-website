@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using backend.Models.Common;
 namespace backend.Models;
+
 public class ReservationStateChronology
 {
     [Column("chronology_id")]
@@ -21,4 +22,11 @@ public class ReservationStateChronology
 
     [ForeignKey("ReservationStateStateId")]
     public virtual ReservationState ReservationState { get; set; } = null!;
+}
+
+public class CreateReservationStateChronologyDto
+{
+    public long ReservationReservationId { get; set; }
+    public DateTime Date { get; set; }
+    public int ReservationStateStateId { get; set; }
 }

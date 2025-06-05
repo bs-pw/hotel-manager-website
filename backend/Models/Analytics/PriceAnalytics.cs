@@ -13,10 +13,6 @@ public class PriceAnalytics
     [Column("room_type_room_type_id")]
     public int RoomTypeId { get; set; }
 
-    //TODO
-    // [ForeignKey("RoomTypeId")]
-    // public RoomType RoomType { get; set; } = null!;
-
     [Column("date_period")]
     public DateTime DatePeriod { get; set; }
 
@@ -28,4 +24,7 @@ public class PriceAnalytics
 
     [Column("max_price", TypeName = "numeric(8,2)")]
     public decimal MaxPrice { get; set; }
+
+    [ForeignKey("RoomTypeRoomTypeId")]
+    public virtual RoomType? RoomType { get; set; }
 }

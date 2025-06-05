@@ -5,9 +5,9 @@ namespace backend.Models;
 public class AppDbContext : DbContext
 {
 
-    // public DbSet<ClientAnalytics> client_analytics { get; set; } = null!;
-    // public DbSet<PaymentAnalytics> payment_analytics { get; set; } = null!;
-    // public DbSet<PriceAnalytics> price_analytics { get; set; } = null!;
+    public DbSet<ClientAnalytics> client_analytics { get; set; } = null!;
+    public DbSet<PaymentAnalytics> payment_analytics { get; set; } = null!;
+    public DbSet<PriceAnalytics> price_analytics { get; set; } = null!;
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
     public DbSet<AmenityInHotel> amenity_in_hotel { get; set; } = null!;
     public DbSet<AmenityType> amenity_type { get; set; } = null!;
@@ -39,7 +39,7 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        //AAdditional configuration needed to make composite keys work
+        //Additional configuration needed to make composite keys work
         modelBuilder.Entity<ReservationStateChronology>()
             .HasKey(e => new { e.ChronologyId, e.ReservationReservationId });
 
@@ -60,20 +60,20 @@ public class AppDbContext : DbContext
             .OnDelete(DeleteBehavior.Cascade);
 
         
-        // modelBuilder.Entity<PriceAnalytics>()
-        //     .HasKey(e => new { e.RoomTypeRoomTypeId, e.Month, e.Year });
+        modelBuilder.Entity<PriceAnalytics>()
+            .HasKey(e => new { e.RoomTypeId, e.Month, e.Year });
 
-        // modelBuilder.Entity<PaymentAnalytics>()
-        //     .HasKey(e => new { e.PaymentMethodMethodId, e.Month, e.Year });
+        modelBuilder.Entity<PaymentAnalytics>()
+            .HasKey(e => new { e.PaymentMethodMethodId, e.Month, e.Year });
 
-        // modelBuilder.Entity<ClientAnalytics>()
-        //     .HasKey(e => new { e.ClientClientId, e.Year, e.Month });
+        modelBuilder.Entity<ClientAnalytics>()
+            .HasKey(e => new { e.ClientClientId, e.Year, e.Month });
 
-        // modelBuilder.Entity<PaymentAnalytics>()
-        //     .HasOne(e => e.PaymentMethod)
-        //     .WithMany()
-        //     .HasForeignKey(e => e.PaymentMethodMethodId)
-        //     .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<PaymentAnalytics>()
+            .HasOne(e => e.PaymentMethod)
+            .WithMany()
+            .HasForeignKey(e => e.PaymentMethodMethodId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         base.OnModelCreating(modelBuilder);
     }

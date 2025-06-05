@@ -86,6 +86,11 @@ export interface AppUser {
   userType?: UserType;
 }
 
+export interface UserType {
+  id: number;
+  name: string;
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -211,6 +216,13 @@ export const getAppUserByEmployeeId = async (employeeId: number): Promise<AppUse
   }
 }
 
+// UserType
+
+export const getUserTypes = async (): Promise<UserType[]> => {
+  const response = await axios.get<UserType[]>(`${API_URL}/usertype`);
+  return response.data;
+}
+
 // Employee
 
 export const getEmployees = async (): Promise<Employee[]> => {
@@ -222,6 +234,20 @@ export const getEmployee = async (id: string): Promise<Employee> => {
   const response = await axios.get<Employee>(`${API_URL}/employee/${id}`);
   return response.data;
 }
+
+export const deleteEmployee = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/employee/${id}`);
+}
+
+export const createEmployee = async (employee: Omit<Employee, 'id'>): Promise<Employee> => {
+  const response = await axios.post<Employee>(`${API_URL}/employee`, employee);
+  return response.data;
+};
+
+export const updateEmployee = async (id: number, employee: Omit<Employee, 'id'>): Promise<Employee> => {
+  const response = await axios.put<Employee>(`${API_URL}/employee/${id}`, employee);
+  return response.data;
+};
 
 
 // Authentication

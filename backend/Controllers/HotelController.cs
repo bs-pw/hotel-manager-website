@@ -1,10 +1,10 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-// using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
-// [Authorize] use after login gets implemented
+
 [ApiController]
 [Route("api/[controller]")]
 
@@ -19,7 +19,6 @@ public class HotelController : ControllerBase
         _logger = logger;
     }
 
-    // [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Hotel>>> GetHotels()
     {
@@ -41,6 +40,7 @@ public class HotelController : ControllerBase
         return Ok(hotel);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPost]
     public async Task<ActionResult<Hotel>> CreateHotel(CreateHotelDto dto)
     {
@@ -64,6 +64,7 @@ public class HotelController : ControllerBase
         return CreatedAtAction(nameof(GetHotels), new { id = hotel.Id }, hotel);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteHotel(int id)
     {
@@ -79,6 +80,7 @@ public class HotelController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateHotel(int id, CreateHotelDto dto)
     {

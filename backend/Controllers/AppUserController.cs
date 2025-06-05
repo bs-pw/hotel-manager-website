@@ -1,6 +1,7 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
 
@@ -17,6 +18,7 @@ public class AppUserController : ControllerBase
         _logger = logger;
     }
 
+    [Authorize(Roles = "admin")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<AppUser>>> GetAppUsers()
     {
@@ -28,6 +30,7 @@ public class AppUserController : ControllerBase
             .ToListAsync();
     }
 
+    [Authorize(Roles = "admin")]
     [HttpGet("{id}")]
     public async Task<ActionResult<AppUser>> GetAppUser(int id)
     {
@@ -45,6 +48,7 @@ public class AppUserController : ControllerBase
         return Ok(user);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpGet("by-employee/{employeeId}")]
     public async Task<ActionResult<AppUser>> GetAppUserByEmployee(int employeeId)
     {
@@ -63,6 +67,7 @@ public class AppUserController : ControllerBase
         return Ok(user);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpGet("by-client/{clientId}")]
     public async Task<ActionResult<IEnumerable<AppUser>>> GetAppUsersByClient(int clientId)
     {
@@ -100,6 +105,7 @@ public class AppUserController : ControllerBase
         return CreatedAtAction(nameof(GetAppUsers), new { id = user.Id }, user);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateAppUser(int id, CreateAppUserDto dto)
     {
@@ -137,6 +143,7 @@ public class AppUserController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteAppUser(int id)
     {

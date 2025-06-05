@@ -2,6 +2,7 @@ using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using BCrypt.Net;
+using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
 
@@ -19,6 +20,7 @@ public class ClientController : ControllerBase
         _logger = logger;
     }
 
+    [Authorize(Roles = "admin,employee")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Client>>> GetClients()
     {
@@ -28,6 +30,7 @@ public class ClientController : ControllerBase
             .ToListAsync();
     }
     
+    [Authorize(Roles = "admin,employee")]
     [HttpGet("{id}")]
     public async Task<ActionResult<Client>> GetClient(int id)
     {
@@ -68,6 +71,7 @@ public class ClientController : ControllerBase
         return CreatedAtAction(nameof(GetClients), new { id = client.Id }, client);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteClient(int id)
     {
@@ -83,6 +87,7 @@ public class ClientController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = "admin,employee")]
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateClient(int id, CreateClientDto dto)
     {

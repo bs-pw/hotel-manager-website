@@ -1,6 +1,7 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
 
@@ -18,6 +19,7 @@ public class CompanyController : ControllerBase
         _logger = logger;
     }
 
+    [Authorize(Roles = "admin,employee")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Company>>> GetCompanies()
     {
@@ -25,6 +27,7 @@ public class CompanyController : ControllerBase
         return await _context.company.ToListAsync();
     }
     
+    [Authorize(Roles = "admin,employee")]
     [HttpGet("{id}")]
     public async Task<ActionResult<Company>> GetCompany(int id)
     {
@@ -54,6 +57,7 @@ public class CompanyController : ControllerBase
         return CreatedAtAction(nameof(GetCompanies), new { id = company.Id }, company);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteCompany(int id)
     {
@@ -69,6 +73,7 @@ public class CompanyController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = "admin,employee")]
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateCompany(int id, CreateCompanyDto dto)
     {

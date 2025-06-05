@@ -1,6 +1,7 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
 
@@ -38,6 +39,7 @@ public class AmenityTypeController : ControllerBase
         return Ok(amenity);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPost]
     public async Task<ActionResult<AmenityType>> CreateAmenityType(CreateAmenityTypeDto dto)
     {
@@ -53,6 +55,7 @@ public class AmenityTypeController : ControllerBase
         return CreatedAtAction(nameof(GetAmenityTypes), new { id = amenity.Id }, amenity);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteAmenityType(int id)
     {
@@ -68,6 +71,7 @@ public class AmenityTypeController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateAmenityType(int id, CreateAmenityTypeDto dto)
     {

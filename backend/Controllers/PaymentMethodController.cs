@@ -66,4 +66,21 @@ public class PaymentMethodController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdatePaymentMethod(int id, CreatePaymentMethodDto dto)
+    {
+        var paymentMethod = await _context.payment_method.FindAsync(id);
+        if (paymentMethod == null)
+        {
+            return NotFound();
+        }
+        
+        paymentMethod.MethodName = dto.MethodName;
+
+        _context.payment_method.Update(paymentMethod);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

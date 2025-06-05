@@ -66,4 +66,21 @@ public class UserTypeController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateUserType(int id, CreateUserTypeDto dto)
+    {
+        var userType = await _context.user_type.FindAsync(id);
+        if (userType == null)
+        {
+            return NotFound();
+        }
+        
+        userType.Name = dto.Name;
+
+        _context.user_type.Update(userType);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

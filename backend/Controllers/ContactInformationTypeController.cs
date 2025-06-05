@@ -67,4 +67,21 @@ public class ContactInformationTypeController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateContactInformationType(int id, CreateContactInformationTypeDto dto)
+    {
+        var contactInformationType = await _context.contact_information_type.FindAsync(id);
+        if (contactInformationType == null)
+        {
+            return NotFound();
+        }
+        
+        contactInformationType.TypeName = dto.TypeName;
+
+        _context.contact_information_type.Update(contactInformationType);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

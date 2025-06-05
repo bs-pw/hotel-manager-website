@@ -74,4 +74,24 @@ public class RoomTypeController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateRoomType(int id, CreateRoomTypeDto dto)
+    {
+        var roomType = await _context.room_type.FindAsync(id);
+        if (roomType == null)
+        {
+            return NotFound();
+        }
+        
+        roomType.HotelId = dto.HotelId;
+        roomType.Capacity = dto.Capacity;
+        roomType.Name = dto.Name;
+        roomType.RoomStandardId = dto.RoomStandardId;
+
+        _context.room_type.Update(roomType);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

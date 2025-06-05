@@ -67,4 +67,22 @@ public class FacilityTypeController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateFacilityType(int id, CreateFacilityTypeDto dto)
+    {
+        var facilityType = await _context.facility_type.FindAsync(id);
+        if (facilityType == null)
+        {
+            return NotFound();
+        }
+        
+        facilityType.Name = dto.Name;
+        facilityType.Description = dto.Description;
+
+        _context.facility_type.Update(facilityType);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

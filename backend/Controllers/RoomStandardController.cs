@@ -67,4 +67,22 @@ public class RoomStandardController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateRoomStandard(int id, CreateRoomStandardDto dto)
+    {
+        var roomStandard = await _context.room_standard.FindAsync(id);
+        if (roomStandard == null)
+        {
+            return NotFound();
+        }
+        
+        roomStandard.Name = dto.Name;
+        roomStandard.Description = dto.Description;
+
+        _context.room_standard.Update(roomStandard);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

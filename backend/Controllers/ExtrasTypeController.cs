@@ -58,13 +58,32 @@ public class ExtrasTypeController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteExtrasType(int id)
     {
-        var extras_type = await _context.extras_type.FindAsync(id);
-        if (extras_type == null)
+        var extrasType = await _context.extras_type.FindAsync(id);
+        if (extrasType == null)
         {
             return NotFound();
         }
 
-        _context.extras_type.Remove(extras_type);
+        _context.extras_type.Remove(extrasType);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateExtrasType(int id, CreateExtrasTypeDto dto)
+    {
+        var extrasType = await _context.extras_type.FindAsync(id);
+        if (extrasType == null)
+        {
+            return NotFound();
+        }
+        
+        extrasType.Name = dto.Name;
+        extrasType.Price = dto.Price;
+        extrasType.Description = dto.Description;
+
+        _context.extras_type.Update(extrasType);
         await _context.SaveChangesAsync();
 
         return NoContent();

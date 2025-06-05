@@ -70,4 +70,24 @@ public class ReservationController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateReservation(int id, CreateReservationDto dto)
+    {
+        var reservation = await _context.reservation.FindAsync(id);
+        if (reservation == null)
+        {
+            return NotFound();
+        }
+        
+        reservation.ClientId = dto.ClientId;
+        reservation.StartDate = dto.StartDate;
+        reservation.EndDate = dto.EndDate;
+        reservation.NumberOfGuests = dto.NumberOfGuests;
+
+        _context.reservation.Update(reservation);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

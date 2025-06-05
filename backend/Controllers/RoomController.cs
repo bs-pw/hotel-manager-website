@@ -98,4 +98,24 @@ public class RoomController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateRoom(int id, CreateRoomDto dto)
+    {
+        var room = await _context.room.FindAsync(id);
+        if (room == null)
+        {
+            return NotFound();
+        }
+        
+        room.Id = dto.Id;
+        room.RoomStatusId = dto.RoomStatusId;
+        room.RoomTypeId = dto.RoomTypeId;
+        room.FloorNumber = dto.FloorNumber;
+
+        _context.room.Update(room);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

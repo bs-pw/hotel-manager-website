@@ -1,62 +1,62 @@
 using Microsoft.AspNetCore.Mvc;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Identity;
 using System.Text;
 using Microsoft.Extensions.Configuration;
-
+using backend.Models;
+using BCrypt.Net;
 
 [ApiController]
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
 {
     private readonly IConfiguration _configuration;
+    private readonly AppDbContext _context;
 
-    public AuthController(IConfiguration configuration)
+    public AuthController(IConfiguration configuration, AppDbContext appDbContext)
     {
         _configuration = configuration;
+        _context = appDbContext;
     }
 
-    // [HttpPost("login")]
-    // public IActionResult Login([FromBody] LoginRequest request)
-    // {
-    //     // Change to communication with database
-    //     if (request.Username == "admin" && request.Password == "password")
-    //     {
-    //         var token = GenerateJwtToken("Administrator");
-    //         return Ok(new { token });
-    //     }
-    //     if (request.Username == "user" && request.Password == "password")
-    //     {
-    //         var token = GenerateJwtToken("User");
-    //         return Ok(new { token });
-    //     }
-
-    //     return Unauthorized();
-    // }
 
     [HttpPost("login")]
-    public IActionResult Login([FromBody] LoginRequest request)
+    public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
-        if (request.Username == "admin" && request.Password == "password")
+        var user = await _context.app_user
+            .FirstOrDefaultAsync(u => u.UsernameMail == request.Username);
+
+        if (user == null)
+            return Unauthorized();
+
+        var result = BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash);  
+
+        if (result == false)
         {
-            var token = GenerateJwtToken("admin");
-            return Ok(new { token });
-        }
-        if (request.Username == "employee" && request.Password == "password")
-        {
-            var token = GenerateJwtToken("employee");
-            return Ok(new { token });
+            return Unauthorized();
+         
         }
 
-        return Unauthorized();
+        var role = user.UserTypeId switch
+        {
+            1 => "admin",
+            2 => "employee",
+            3 => "client",
+            _ => "unknown"
+        };
+
+        var token = GenerateJwtToken(user.UsernameMail, role);
+        return Ok(new { token });
     }
 
-    private string GenerateJwtToken(string role)
+    private string GenerateJwtToken(string username, string role)
     {
         var claims = new[]
         {
-            new Claim(ClaimTypes.Name, "user"),
+            new Claim(ClaimTypes.Name, username),
             new Claim(ClaimTypes.Role, role)
         };
 

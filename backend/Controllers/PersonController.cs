@@ -70,4 +70,24 @@ public class PersonController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdatePerson(int id, CreatePersonDto dto)
+    {
+        var person = await _context.person.FindAsync(id);
+        if (person == null)
+        {
+            return NotFound();
+        }
+        
+        person.FirstName = dto.FirstName;
+        person.LastName = dto.LastName;
+        person.DateOfBirth = dto.DateOfBirth;
+        person.Gender = dto.Gender;
+
+        _context.person.Update(person);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

@@ -71,6 +71,21 @@ export interface Employee {
   // position: string;
 }
 
+export interface Client { }
+
+export interface UserType { }
+
+export interface AppUser {
+  id: number;
+  usernameMail: string;
+  employeeId?: number;
+  clientId?: number;
+  userTypeId: number;
+  employee?: Employee;
+  client?: Client;
+  userType?: UserType;
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -94,11 +109,6 @@ export const getRooms = async (): Promise<Room[]> => {
   const response = await axios.get<Room[]>(`${API_URL}/room`);
   return response.data;
 };
-
-export const getEmployees = async (): Promise<Employee[]> => {
-  const response = await axios.get<Employee[]>(`${API_URL}/employee`);
-  return response.data;
-}
 
 // AmenityType
 
@@ -177,6 +187,42 @@ export const updateFacility = async (id: number, facility: Omit<FacilityType, 'i
   const response = await axios.put<FacilityType>(`${API_URL}/facilitytype/${id}`, facility);
   return response.data;
 };
+
+// AppUser
+export const getAppUsers = async (): Promise<AppUser[]> => {
+  const response = await axios.get<AppUser[]>(`${API_URL}/appuser`);
+  return response.data;
+}
+
+export const getAppUser = async (id: string): Promise<AppUser> => {
+  const response = await axios.get<AppUser>(`${API_URL}/appuser/${id}`);
+  return response.data;
+}
+
+export const getAppUserByEmployeeId = async (employeeId: number): Promise<AppUser | null> => {
+  try {
+    const response = await axios.get<AppUser>(`${API_URL}/appuser/by-employee/${employeeId}`);
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 404) {
+      return null; // Employee not found
+    }
+    throw error; // Re-throw other errors
+  }
+}
+
+// Employee
+
+export const getEmployees = async (): Promise<Employee[]> => {
+  const response = await axios.get<Employee[]>(`${API_URL}/employee`);
+  return response.data;
+}
+
+export const getEmployee = async (id: string): Promise<Employee> => {
+  const response = await axios.get<Employee>(`${API_URL}/employee/${id}`);
+  return response.data;
+}
+
 
 // Authentication
 

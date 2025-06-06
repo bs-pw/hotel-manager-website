@@ -113,18 +113,29 @@ const EmployeeFormPage = () => {
                 <FormInput name='firstName' labelName='First Name' type='text' defaultValue={employee.firstName} />
                 <FormInput name='lastName' labelName='Last Name' type='text' defaultValue={employee.lastName} />
                 <h3>App User Account Data</h3>
-                <FormInput name='usernameEmail' labelName='Username(E-mail)' type='email' defaultValue={appUser?.usernameMail} />
+                <FormInput name='usernameMail' labelName='Username(E-mail)' type='email' defaultValue={appUser?.usernameMail} />
                 <FormInput name='password' labelName='Password' type='password' placeholder='leave blank if you do not want to change password' required={false} autoComplete='off' />
                 {appUser && (
                     <>
                         <hr />
+                        <span className="text-muted mx-2">
+                            Current Permissions: <strong>{userTypes.find(ut => ut.id === appUser.userTypeId)?.name}</strong>
+                        </span>
                         <button
                             type="button"
                             className="btn btn-warning"
                             onClick={handleUpdatePermissions}
                             value={1}
                         >
-                            {appUser.userTypeId === 1 ? ("Demote to Employee") : ("Promote to Admin")}
+                            {appUser.userTypeId === 1 ? (
+                                <>
+                                    <i className="bi bi-person-fill-down"></i> Demote to Employee
+                                </>
+                            ) : (
+                                <>
+                                    <i className="bi bi-person-fill-up"></i> Promote to Admin
+                                </>
+                            )}
                         </button>
                         <hr />
                     </>

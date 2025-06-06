@@ -82,7 +82,7 @@ public class EmployeeController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateEmployee(int id, CreateEmployeeDto dto)
+    public async Task<IActionResult> UpdateEmployee(int id, UpdateEmployeeDto dto)
     {
         var employee = await _context.employee.FindAsync(id);
         if (employee == null)

@@ -23,3 +23,9 @@ public class CreateEmployeeDto
     public string FirstName { get; set; } = null!;
     public string LastName { get; set; } = null!;
 }
+
+public class UpdateEmployeeDto
+{
+    public string FirstName { get; set; } = null!;
+    public string LastName { get; set; } = null!;
+}

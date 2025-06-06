@@ -29,7 +29,7 @@ public class ClientController : ControllerBase
             .AsNoTracking()
             .ToListAsync();
     }
-    
+
     [Authorize(Roles = "admin,employee")]
     [HttpGet("{id}")]
     public async Task<ActionResult<Client>> GetClient(int id)
@@ -89,14 +89,14 @@ public class ClientController : ControllerBase
 
     [Authorize(Roles = "admin,employee")]
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateClient(int id, CreateClientDto dto)
+    public async Task<IActionResult> UpdateClient(int id, UpdateClientDto dto)
     {
         var client = await _context.client_t.FindAsync(id);
         if (client == null)
         {
             return NotFound();
         }
-        
+
         client.PreferredLanguage = dto.PreferredLanguage;
 
         _context.client_t.Update(client);

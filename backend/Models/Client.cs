@@ -17,3 +17,8 @@ public class CreateClientDto
     public string Password { get; set; } = null!;
     public int PreferredLanguage { get; set; }
 }
+
+public class UpdateClientDto
+{
+    public int PreferredLanguage { get; set; }
+}

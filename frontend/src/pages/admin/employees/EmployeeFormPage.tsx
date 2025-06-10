@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import { Employee, AppUser, getEmployee, getAppUserByEmployeeId, UserType, getUserTypes, updateEmployee, createEmployee, updateAppUser } from '../../../services/api';
 import { useNavigate, useParams } from 'react-router-dom';
 import FormInput from '../../../components/common/FormInput';
-import FormTextarea from '../../../components/common/FormTextarea';
 
 const EmployeeFormPage = () => {
     const [employee, setEmployee] = useState<Employee | null>(null);
@@ -27,11 +26,11 @@ const EmployeeFormPage = () => {
                 if (appUserData) {
                     setAppUser(appUserData);
                 } else {
-                    setAppUser(null);
+                    setAppUser({ id: 0, usernameMail: '', passwordHash: '', userTypeId: 1 });
                 }
 
             } else {
-                setEmployee({ id: 0, firstName: '', lastName: '', usernameMail: '' });
+                setEmployee({ id: 0, firstName: '', lastName: '' });
             }
             setLoading(false);
         } catch (err) {
@@ -46,7 +45,7 @@ const EmployeeFormPage = () => {
     }, [employeeId]);
 
     if (loading) {
-        return <div>Loading facility...</div>;
+        return <div>Loading employees...</div>;
     }
 
     if (error) {
@@ -64,24 +63,18 @@ const EmployeeFormPage = () => {
             id: employee?.id || 0,
             firstName,
             lastName,
-            usernameMail: usernameMail || '',
-            ...(password ? { password } : {})
         };
+        const newAppUser: AppUser = {
+            id: appUser?.id || 0,
+            usernameMail: usernameMail,
+            ...(password ? { password } : {})
+        }
         try {
             if (newEmployee.id) {
-                // Update existing employee
                 await updateEmployee(newEmployee.id, newEmployee);
+                await updateAppUser(newAppUser.id, newAppUser);
             } else {
-                // Create new employee
                 await createEmployee(newEmployee);
-            }
-
-            if (appUser) {
-                // Update existing app user
-                // await updateAppUser(appUser.id, { usernameMail, password, userTypeId });
-            } else {
-                // Create new app user
-                // await createAppUser({ usernameMail, password, userTypeId, employeeId: newEmployee.id });
             }
 
             navigate('..');
@@ -94,7 +87,6 @@ const EmployeeFormPage = () => {
     const handleUpdatePermissions = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         if (appUser) {
-            // Update existing app user permissions
             const userTypeId = appUser.userTypeId === 1 ? 2 : 1;
             await updateAppUser(appUser.id, { userTypeId });
             fetchEmployee();

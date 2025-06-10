@@ -69,8 +69,6 @@ export interface Employee {
   id: number;
   firstName: string;
   lastName: string;
-  usernameMail: string;
-  password?: string;
 }
 
 export interface DisplayRoom {
@@ -87,9 +85,10 @@ export interface UserType { }
 export interface AppUser {
   id: number;
   usernameMail?: string;
+  passwordHash?: string;
   employeeId?: number;
   clientId?: number;
-  userTypeId: number;
+  userTypeId?: number;
   employee?: Employee;
   client?: Client;
   userType?: UserType;

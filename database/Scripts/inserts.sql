@@ -43,11 +43,11 @@ CALL insert_person(3, 'Pierre', 'Dupont', TO_DATE('1978-11-05', 'YYYY-MM-DD'), '
 
 commit;
 
-CALL insert_company(1, 'TechCorp', 123456789);
+CALL insert_company(1, 'TechCorp', '123456789');
 
 commit;
 
-CALL insert_company(2, 'Global Solutions', 987654321);
+CALL insert_company(2, 'Global Solutions', '987654321');
 
 commit;
 

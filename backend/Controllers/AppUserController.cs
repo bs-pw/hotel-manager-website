@@ -173,4 +173,35 @@ public class AppUserController : ControllerBase
 
         return NoContent();
     }
+
+    [Authorize]
+    [HttpPost("change-password/{id}")]
+    public async Task<IActionResult> ChangePassword(long id, ChangePasswordDto dto)
+    {
+        var user = await _context.app_user.FindAsync(id);
+        if (user == null)
+        {
+            return NotFound("User not found.");
+        }
+
+        var currentUsername = User.Identity?.Name;
+        var isAdmin = User.IsInRole("admin");
+
+        if (!isAdmin && user.UsernameMail != currentUsername)
+        {
+            return Forbid("You are not allowed to change this password.");
+        }
+
+        if (!BCrypt.Net.BCrypt.Verify(dto.OldPassword, user.PasswordHash))
+        {
+            return BadRequest("Old password is incorrect.");
+        }
+
+        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+        _context.Entry(user).State = EntityState.Modified;
+        await _context.SaveChangesAsync();
+
+        return Ok("Password changed successfully.");
+    }
+
 }

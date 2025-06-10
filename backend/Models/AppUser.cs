@@ -51,3 +51,9 @@ public class UpdateAppUserDto
     public int? ClientId { get; set; }
     public int? UserTypeId { get; set; }
 }
+
+public class ChangePasswordDto
+{
+    public string OldPassword { get; set; }
+    public string NewPassword { get; set; }
+}

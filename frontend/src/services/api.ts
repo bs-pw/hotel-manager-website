@@ -69,6 +69,8 @@ export interface Employee {
   id: number;
   firstName: string;
   lastName: string;
+  usernameMail: string;
+  password?: string;
 }
 
 export interface DisplayRoom {
@@ -84,7 +86,7 @@ export interface UserType { }
 
 export interface AppUser {
   id: number;
-  usernameMail: string;
+  usernameMail?: string;
   employeeId?: number;
   clientId?: number;
   userTypeId: number;
@@ -126,6 +128,32 @@ export const getRoomsByHotelId = async (hotelId: string): Promise<Room[]> => {
   const response = await axios.get<Room[]>(`${API_URL}/room/by-hotel/${hotelId}`);
   return response.data;
 };
+
+
+export const getRoomStandards = async (): Promise<RoomStandard[]> => {
+  const response = await axios.get<RoomStandard[]>(`${API_URL}/roomstandard`);
+  return response.data;
+};
+
+export const getRoomStandard = async (id: string): Promise<RoomStandard> => {
+  const response = await axios.get<RoomStandard>(`${API_URL}/roomstandard/${id}`);
+  return response.data;
+};
+
+export const deleteRoomStandard = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/roomstandard/${id}`);
+};
+
+export const createRoomStandard = async (standard: Omit<RoomStandard, 'id'>): Promise<RoomStandard> => {
+  const response = await axios.post<RoomStandard>(`${API_URL}/roomstandard`, standard);
+  return response.data;
+};
+
+export const updateRoomStandard = async (id: number, standard: Omit<RoomStandard, 'id'>): Promise<RoomStandard> => {
+  const response = await axios.put<RoomStandard>(`${API_URL}/roomstandard/${id}`, standard);
+  return response.data;
+};
+
 
 // AmenityType
 
@@ -227,6 +255,11 @@ export const getAppUserByEmployeeId = async (employeeId: number): Promise<AppUse
     throw error; // Re-throw other errors
   }
 }
+
+export const updateAppUser = async (id: number, appUser: Omit<AppUser, 'id'>): Promise<AppUser> => {
+  const response = await axios.put<AppUser>(`${API_URL}/appuser/${id}`, appUser);
+  return response.data;
+};
 
 // UserType
 

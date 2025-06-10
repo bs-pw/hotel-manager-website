@@ -42,3 +42,12 @@ public class CreateAppUserDto
     public int? ClientId { get; set; }
     public int UserTypeId { get; set; }
 }
+
+public class UpdateAppUserDto
+{
+    public string? UsernameMail { get; set; }
+    public string? Password { get; set; }
+    public int? EmployeeId { get; set; }
+    public int? ClientId { get; set; }
+    public int? UserTypeId { get; set; }
+}

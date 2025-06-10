@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react';
-import { Employee, AppUser, getEmployee, getAppUserByEmployeeId, UserType, getUserTypes, updateEmployee, createEmployee } from '../../../services/api';
+import { Employee, AppUser, getEmployee, getAppUserByEmployeeId, UserType, getUserTypes, updateEmployee, createEmployee, updateAppUser } from '../../../services/api';
 import { useNavigate, useParams } from 'react-router-dom';
 import FormInput from '../../../components/common/FormInput';
 import FormTextarea from '../../../components/common/FormTextarea';
@@ -14,33 +14,34 @@ const EmployeeFormPage = () => {
     const navigate = useNavigate();
     const employeeId = useParams().empId;
 
-    useEffect(() => {
-        const fetchEmployee = async () => {
-            try {
-                const userTypesData = await getUserTypes();
-                setUserTypes(userTypesData);
+    const fetchEmployee = async () => {
+        try {
+            const userTypesData = await getUserTypes();
+            setUserTypes(userTypesData);
 
-                if (employeeId) {
-                    const data = await getEmployee(employeeId);
-                    setEmployee(data);
+            if (employeeId) {
+                const data = await getEmployee(employeeId);
+                setEmployee(data);
 
-                    const appUserData = await getAppUserByEmployeeId(data.id);
-                    if (appUserData) {
-                        setAppUser(appUserData);
-                    } else {
-                        setAppUser(null);
-                    }
-
+                const appUserData = await getAppUserByEmployeeId(data.id);
+                if (appUserData) {
+                    setAppUser(appUserData);
                 } else {
-                    setEmployee({ id: 0, firstName: '', lastName: '' });
+                    setAppUser(null);
                 }
-                setLoading(false);
-            } catch (err) {
-                setError('Failed to fetch employee');
-                setLoading(false);
-                console.error(err);
+
+            } else {
+                setEmployee({ id: 0, firstName: '', lastName: '', usernameMail: '' });
             }
+            setLoading(false);
+        } catch (err) {
+            setError('Failed to fetch employee');
+            setLoading(false);
+            console.error(err);
         }
+    }
+
+    useEffect(() => {
         fetchEmployee();
     }, [employeeId]);
 
@@ -59,11 +60,12 @@ const EmployeeFormPage = () => {
         const lastName = formData.get('lastName') as string;
         const usernameMail = formData.get('usernameMail') as string;
         const password = formData.get('password') as string;
-        const userTypeId = parseInt(formData.get('userTypeId') as string);
         const newEmployee: Employee = {
             id: employee?.id || 0,
             firstName,
-            lastName
+            lastName,
+            usernameMail: usernameMail || '',
+            ...(password ? { password } : {})
         };
         try {
             if (newEmployee.id) {
@@ -76,10 +78,10 @@ const EmployeeFormPage = () => {
 
             if (appUser) {
                 // Update existing app user
-                await updateAppUser(appUser.id, { usernameMail, password, userTypeId });
+                // await updateAppUser(appUser.id, { usernameMail, password, userTypeId });
             } else {
                 // Create new app user
-                await createAppUser({ usernameMail, password, userTypeId, employeeId: newEmployee.id });
+                // await createAppUser({ usernameMail, password, userTypeId, employeeId: newEmployee.id });
             }
 
             navigate('..');
@@ -89,33 +91,56 @@ const EmployeeFormPage = () => {
         }
     }
 
+    const handleUpdatePermissions = async (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        if (appUser) {
+            // Update existing app user permissions
+            const userTypeId = appUser.userTypeId === 1 ? 2 : 1;
+            await updateAppUser(appUser.id, { userTypeId });
+            fetchEmployee();
+        }
+    }
+
     if (!employee) {
-        return <div>Facility not found</div>;
+        return <div>Employee not found</div>;
     }
 
     return (
         <div className="container mt-4">
             <h2>{employee.id ? 'Edit Employee' : 'Add Employee'}</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} autoComplete='off'>
                 <h3>Employee Data</h3>
                 <FormInput name='firstName' labelName='First Name' type='text' defaultValue={employee.firstName} />
                 <FormInput name='lastName' labelName='Last Name' type='text' defaultValue={employee.lastName} />
                 <h3>App User Account Data</h3>
-                <FormInput name='usernameEmail' labelName='Username(E-mail)' type='email' defaultValue={appUser?.usernameMail || ''} />
-                <FormInput name='password' labelName='Password' type='password' placeholder='left blank if you do not want to change password' required={false} />
-                <hr></hr>
-                <select name='userTypeId' className='form-select mb-3' defaultValue={2 /*appUser ? appUser.userTypeId : ''*/}>
-                    {!appUser && <option value="">Select User Type</option>}
-                    {userTypes.map((type) => (
-                        <option
-                            key={type.id}
-                            value={type.id}
-                            disabled
+                <FormInput name='usernameMail' labelName='Username(E-mail)' type='email' defaultValue={appUser?.usernameMail} />
+                <FormInput name='password' labelName='Password' type='password' placeholder='leave blank if you do not want to change password' required={false} autoComplete='off' />
+                {appUser && (
+                    <>
+                        <hr />
+                        <span className="text-muted mx-2">
+                            Current Permissions: <strong>{userTypes.find(ut => ut.id === appUser.userTypeId)?.name}</strong>
+                        </span>
+                        <button
+                            type="button"
+                            className="btn btn-warning"
+                            onClick={handleUpdatePermissions}
+                            value={1}
                         >
-                            {type.name}
-                        </option>
-                    ))}
-                </select>
+                            {appUser.userTypeId === 1 ? (
+                                <>
+                                    <i className="bi bi-person-fill-down"></i> Demote to Employee
+                                </>
+                            ) : (
+                                <>
+                                    <i className="bi bi-person-fill-up"></i> Promote to Admin
+                                </>
+                            )}
+                        </button>
+                        <hr />
+                    </>
+                )}
+
                 <button type="submit" className="btn btn-primary">Save</button>&nbsp;
                 <button type="button" className="btn btn-danger" onClick={() => navigate("..")}>Cancel</button>
             </form>

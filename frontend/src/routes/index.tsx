@@ -19,6 +19,9 @@ import ExtrasTypeFormPage from '../pages/admin/extras/ExtrasTypeFormPage'
 import FacilityTypeFormPage from '../pages/admin/facilities/FacilityTypeFormPage'
 import RoomStandardFormPage from '../pages/admin/roomStandard/RoomStandardFormPage'
 import EmployeeFormPage from '../pages/admin/employees/EmployeeFormPage'
+import ClientListPage from '../pages/admin/client/ClientListPage'
+import CompanyClientListPage from '../pages/admin/client/company/CompanyClientListPage'
+import CompanyClientFormPage from '../pages/admin/client/company/CompanyClientFormPage'
 
 export default function MainRouter() {
     return (
@@ -56,7 +59,20 @@ export default function MainRouter() {
                     <Route path="add" element={<EmployeeFormPage />} />
                     <Route path="edit/:empId" element={<EmployeeFormPage />} />
                 </Route>
-                <Route path="client" element={<EmployeeListPage />} />
+                <Route path="client">
+                    <Route path="company" >
+                        <Route index element={<CompanyClientListPage />} />
+                        <Route path="add" element={<CompanyClientFormPage />} />
+                        <Route path="edit/:clientId" element={<CompanyClientFormPage />} />
+                    </Route>
+                    <Route path="private" >
+                        <Route index element={<ClientListPage />} />
+                        <Route path="add" element={<ClientListPage />} />
+                        <Route path="edit/:clientId" element={<ClientListPage />} />
+                    </Route>
+                    <Route path="*" element={<Navigate to="company" replace />} />
+                    <Route index element={<Navigate to="company" replace />} />
+                </Route>
                 <Route path="hotel" >
                     <Route index element={<HotelListPage />} />
                     <Route path="add" element={<HotelListPage />} />

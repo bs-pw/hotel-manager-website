@@ -78,7 +78,25 @@ export interface DisplayRoom {
   roomType_roomStandard: string;
 }
 
-export interface Client { }
+export interface Company {
+  id: number;
+  companyName: string;
+  taxId: number;
+}
+
+export interface Person {
+  id: number;
+  firstName: string;
+  lastName: string;
+  dateOfBirth: string;
+  gender: string;
+}
+
+export interface Client {
+  id: number;
+  company?: Company;
+  person?: Person;
+}
 
 export interface UserType { }
 
@@ -293,6 +311,31 @@ export const updateEmployee = async (id: number, employee: Omit<Employee, 'id'>)
   return response.data;
 };
 
+// Company
+
+export const getCompanies = async (): Promise<Company[]> => {
+  const response = await axios.get<Company[]>(`${API_URL}/company`);
+  return response.data;
+}
+
+export const getCompany = async (id: string): Promise<Company> => {
+  const response = await axios.get<Company>(`${API_URL}/company/${id}`);
+  return response.data;
+}
+
+export const deleteCompany = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/company/${id}`);
+}
+
+export const createCompany = async (company: Omit<Company, 'id'>): Promise<Company> => {
+  const response = await axios.post<Company>(`${API_URL}/company`, company);
+  return response.data;
+};
+
+export const updateCompany = async (id: number, company: Omit<Company, 'id'>): Promise<Company> => {
+  const response = await axios.put<Company>(`${API_URL}/company/${id}`, company);
+  return response.data;
+};
 
 // Authentication
 

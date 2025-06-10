@@ -1,12 +1,12 @@
 import React from 'react'
 import { useState, useEffect } from 'react';
-import { Employee, AppUser, getEmployee, getAppUserByEmployeeId, UserType, getUserTypes, updateEmployee, createEmployee, updateAppUser, Company, updateCompany, createCompany } from '../../../../services/api';
+import { Company, updateCompany, createCompany } from '../../../../services/api';
 import { useNavigate, useParams } from 'react-router-dom';
 import FormInput from '../../../../components/common/FormInput';
 import { getCompany } from '../../../../services/api';
 
 const CompanyClientFormPage = () => {
-    const [client, setClient] = useState<Company>({ id: 0, companyName: '', taxId: 0 });
+    const [client, setClient] = useState<Company>({ id: 0, companyName: '', taxId: '' });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
@@ -47,7 +47,7 @@ const CompanyClientFormPage = () => {
         const newClient: Company = {
             id: client.id || 0,
             companyName,
-            taxId: parseInt(taxId, 10)
+            taxId: taxId
         };
 
         try {

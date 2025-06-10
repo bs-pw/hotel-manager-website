@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { Company, Employee } from '../../../../services/api';
-import { getCompanies, getEmployees } from '../../../../services/api';
+import type { Company } from '../../../../services/api';
+import { getCompanies } from '../../../../services/api';
 import { Link, useNavigate } from 'react-router-dom';
 import List from '../../../../components/common/List';
 

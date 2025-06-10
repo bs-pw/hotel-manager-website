@@ -81,7 +81,7 @@ export interface DisplayRoom {
 export interface Company {
   id: number;
   companyName: string;
-  taxId: number;
+  taxId: string;
 }
 
 export interface Person {

@@ -13,6 +13,7 @@ const AdminSidebar = () => {
     ]
     const dictionaryItems = [
         { link: 'amenity', label: '<i class="bi bi-wifi"></i> Amenity Type' },
+        { link: 'contact_information_type', label: '<i class="bi bi-person-lines-fill"></i> Contact Information Type' },
         { link: 'extras', label: '<i class="bi bi-plugin"></i> Extras Type' },
         { link: 'facility', label: '<i class="bi bi-rocket"></i> Facilities Type' },
         { link: 'room_standard', label: '<i class="bi bi-door-closed"></i> Room Standard' },

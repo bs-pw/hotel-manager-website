@@ -117,6 +117,11 @@ export interface UserType {
   name: string;
 }
 
+export interface ContactInformationType {
+  id: number;
+  typeName: string;
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -334,6 +339,32 @@ export const createCompany = async (company: Omit<Company, 'id'>): Promise<Compa
 
 export const updateCompany = async (id: number, company: Omit<Company, 'id'>): Promise<Company> => {
   const response = await axios.put<Company>(`${API_URL}/company/${id}`, company);
+  return response.data;
+};
+
+// ContactInformationType
+
+export const getContactInformationTypes = async (): Promise<ContactInformationType[]> => {
+  const response = await axios.get<ContactInformationType[]>(`${API_URL}/contactinformationtype`);
+  return response.data;
+}
+
+export const getContactInformationType = async (id: string): Promise<ContactInformationType> => {
+  const response = await axios.get<ContactInformationType>(`${API_URL}/contactinformationtype/${id}`);
+  return response.data;
+}
+
+export const deleteContactInformationType = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/contactinformationtype/${id}`);
+}
+
+export const createContactInformationType = async (contactInfoType: Omit<ContactInformationType, 'id'>): Promise<ContactInformationType> => {
+  const response = await axios.post<ContactInformationType>(`${API_URL}/contactinformationtype`, contactInfoType);
+  return response.data;
+};
+
+export const updateContactInformationType = async (id: number, contactInfoType: Omit<ContactInformationType, 'id'>): Promise<ContactInformationType> => {
+  const response = await axios.put<ContactInformationType>(`${API_URL}/contactinformationtype/${id}`, contactInfoType);
   return response.data;
 };
 

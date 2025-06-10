@@ -21,6 +21,7 @@ import RoomStandardFormPage from '../pages/admin/roomStandard/RoomStandardFormPa
 import EmployeeFormPage from '../pages/admin/employees/EmployeeFormPage'
 import ClientListPage from '../pages/admin/client/ClientListPage'
 import CompanyClientListPage from '../pages/admin/client/company/CompanyClientListPage'
+import CompanyClientFormPage from '../pages/admin/client/company/CompanyClientFormPage'
 
 export default function MainRouter() {
     return (
@@ -61,8 +62,8 @@ export default function MainRouter() {
                 <Route path="client">
                     <Route path="company" >
                         <Route index element={<CompanyClientListPage />} />
-                        <Route path="add" element={<ClientListPage />} />
-                        <Route path="edit/:clientId" element={<ClientListPage />} />
+                        <Route path="add" element={<CompanyClientFormPage />} />
+                        <Route path="edit/:clientId" element={<CompanyClientFormPage />} />
                     </Route>
                     <Route path="private" >
                         <Route index element={<ClientListPage />} />

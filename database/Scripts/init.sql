@@ -56,7 +56,7 @@ ALTER TABLE client_t ADD CONSTRAINT client_pk PRIMARY KEY (client_id);
 CREATE TABLE company_t (
     client_id    INTEGER NOT NULL,
     company_name VARCHAR(64) NOT NULL,
-    tax_id       BIGINT NOT NULL
+    tax_id       VARCHAR(32) NOT NULL
 );
 
 ALTER TABLE company_t ADD CONSTRAINT company_pk PRIMARY KEY (client_id);

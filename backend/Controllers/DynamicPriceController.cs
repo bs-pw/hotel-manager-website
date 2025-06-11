@@ -48,6 +48,7 @@ public class DynamicPriceController : ControllerBase
 
         var totalDays = ((TimeSpan)(request.EndDate - request.StartDate)).Days + 1;
 
+        // Occupancy
         for (var day = 0; day < totalDays; day++)
         {
             var currentDate = request.StartDate.AddDays(day);
@@ -73,6 +74,13 @@ public class DynamicPriceController : ControllerBase
             }
         }
 
+        // Weekend
+        if (currentDate.DayOfWeek == DayOfWeek.Friday || currentDate.DayOfWeek == DayOfWeek.Saturday)
+        {
+            price += basePrice * 1.15m;
+        }
+
+        // Summer
         if (request.StartDate.Month >= 6 && request.StartDate.Month <= 9)
         {
             price *= 1.20m;

@@ -11,19 +11,16 @@ namespace backend.Controllers;
 public class CompanyController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<CompanyController> _logger;
 
-    public CompanyController(AppDbContext context, ILogger<CompanyController> logger)
+    public CompanyController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [Authorize(Roles = "admin,employee")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Company>>> GetCompanies()
     {
-        _logger.LogInformation("Getting all Companys");
         return await _context.company_t
             .Include(a => a.Client)
             .ToListAsync();

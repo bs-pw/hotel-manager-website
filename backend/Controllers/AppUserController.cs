@@ -10,19 +10,16 @@ namespace backend.Controllers;
 public class AppUserController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<AppUserController> _logger;
 
-    public AppUserController(AppDbContext context, ILogger<AppUserController> logger)
+    public AppUserController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     // [Authorize(Roles = "admin")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<NoPasswordAppUserDto>>> GetAppUsers()
     {
-        _logger.LogInformation("Getting all App Users");
         var users = await _context.app_user
             .Include(u => u.Employee)
             .Include(u => u.Client)

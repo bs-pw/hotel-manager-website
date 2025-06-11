@@ -21,8 +21,7 @@ public class HotelControllerTests
             .Options;
 
         _context = new AppDbContext(options);
-        var logger = new Mock<ILogger<HotelController>>();
-        _controller = new HotelController(_context, logger.Object);
+        _controller = new HotelController(_context);
     }
 
     [OneTimeTearDown]
@@ -150,7 +149,6 @@ public class HotelControllerTests
     [Test]
     public async Task UpdateHotel_UpdatesHotel_WhenHotelExists()
     {
-        // Arrange
         var testHotel = CreateTestHotel(1);
         _context.hotel.Add(testHotel);
         _context.SaveChanges();
@@ -171,7 +169,6 @@ public class HotelControllerTests
     [Test]
     public async Task UpdateHotel_ReturnsNotFound_WhenHotelDoesNotExist()
     {
-        // Arrange
         var dto = CreateTestHotelDto();
 
         var result = await _controller.UpdateHotel(999, dto);
@@ -182,7 +179,6 @@ public class HotelControllerTests
     [Test]
     public async Task UpdateHotel_UpdatesAllProperties()
     {
-        // Arrange
         var testHotel = CreateTestHotel(1);
         _context.hotel.Add(testHotel);
         _context.SaveChanges();
@@ -225,18 +221,14 @@ public class HotelControllerTests
     [Test]
     public async Task DeleteHotel_DeletesHotel_WhenHotelExists()
     {
-        // Arrange
         var testHotel = CreateTestHotel(1);
         _context.hotel.Add(testHotel);
         _context.SaveChanges();
 
-        // Act
         var result = await _controller.DeleteHotel(1);
 
-        // Assert
         Assert.That(result, Is.TypeOf<NoContentResult>());
         
-        // Verify hotel was deleted from database
         var deletedHotel = await _context.hotel.FindAsync(1);
         Assert.That(deletedHotel, Is.Null);
     }
@@ -286,24 +278,6 @@ public class HotelControllerTests
             Description = "Test hotel from DTO"
         };
     }
-
-    // private void SetupAdminUser()
-    // {
-    //     var claims = new List<Claim>
-    //     {
-    //         new Claim(ClaimTypes.Role, "admin")
-    //     };
-    //     var identity = new ClaimsIdentity(claims, "TestAuthType");
-    //     var principal = new ClaimsPrincipal(identity);
-        
-    //     _controller.ControllerContext = new ControllerContext
-    //     {
-    //         HttpContext = new DefaultHttpContext
-    //         {
-    //             User = principal
-    //         }
-    //     };
-    // }
 
     #endregion
 

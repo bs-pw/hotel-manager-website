@@ -11,18 +11,15 @@ namespace backend.Controllers;
 public class HotelController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<HotelController> _logger;
 
-    public HotelController(AppDbContext context, ILogger<HotelController> logger)
+    public HotelController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Hotel>>> GetHotels()
     {
-        _logger.LogInformation("Getting all Hotels");
         return await _context.hotel.ToListAsync(); 
     }
 

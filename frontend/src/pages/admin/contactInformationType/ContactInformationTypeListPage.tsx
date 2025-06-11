@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { AmenityType, ContactInformationType } from '../../../services/api';
-import { getAmenities, deleteAmenity, getContactInformationTypes, deleteContactInformationType } from '../../../services/api';
+import type { ContactInformationType } from '../../../services/api';
+import { getContactInformationTypes, deleteContactInformationType } from '../../../services/api';
 import { Link, useNavigate } from 'react-router-dom';
 import List from '../../../components/common/List';
 

@@ -24,6 +24,8 @@ import CompanyClientListPage from '../pages/admin/client/company/CompanyClientLi
 import CompanyClientFormPage from '../pages/admin/client/company/CompanyClientFormPage'
 import ContactInformationTypeListPage from '../pages/admin/contactInformationType/ContactInformationTypeListPage'
 import ContactInformationTypeFormPage from '../pages/admin/contactInformationType/ContactInformationTypeFormPage'
+import PaymentMethodListPage from '../pages/admin/paymentMethod/PaymentMethodListPage'
+import PaymentMethodFormPage from '../pages/admin/paymentMethod/PaymentMethodFormPage'
 
 export default function MainRouter() {
     return (
@@ -84,7 +86,12 @@ export default function MainRouter() {
                 <Route path="contact_information_type" >
                     <Route index element={<ContactInformationTypeListPage />} />
                     <Route path="add" element={<ContactInformationTypeFormPage />} />
-                    <Route path="edit/:id" element={<AmenityTypeFormPage />} />
+                    <Route path="edit/:id" element={<ContactInformationTypeFormPage />} />
+                </Route>
+                <Route path='payment_method'>
+                    <Route index element={<PaymentMethodListPage />} />
+                    <Route path="add" element={<PaymentMethodFormPage />} />
+                    <Route path="edit/:id" element={<PaymentMethodFormPage />} />
                 </Route>
 
                 {/* <Route path="*" element={<Navigate to="/admin/dashboard" replace />} /> */}

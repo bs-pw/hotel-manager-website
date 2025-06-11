@@ -66,7 +66,7 @@ const ContactInformationTypeFormPage = () => {
 
     return (
         <div className="container mt-4">
-            <h2>{contactInformationType.id ? 'Edit contact information type' : 'Add contact information type'}</h2>
+            <h2>{contactInformationType.id ? 'Edit' : 'Add'} contact information type</h2>
             <form onSubmit={handleSubmit}>
                 <FormInput name='name' labelName='Name' type='text' defaultValue={contactInformationType.typeName} />
                 <button type="submit" className="btn btn-primary">Save</button>&nbsp;

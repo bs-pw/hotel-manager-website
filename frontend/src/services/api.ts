@@ -122,6 +122,11 @@ export interface ContactInformationType {
   typeName: string;
 }
 
+export interface PaymentMethod {
+  methodId: number;
+  methodName: string;
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -365,6 +370,32 @@ export const createContactInformationType = async (contactInfoType: Omit<Contact
 
 export const updateContactInformationType = async (id: number, contactInfoType: Omit<ContactInformationType, 'id'>): Promise<ContactInformationType> => {
   const response = await axios.put<ContactInformationType>(`${API_URL}/contactinformationtype/${id}`, contactInfoType);
+  return response.data;
+};
+
+// PaymentMethod
+
+export const getPaymentMethods = async (): Promise<PaymentMethod[]> => {
+  const response = await axios.get<PaymentMethod[]>(`${API_URL}/PaymentMethod`);
+  return response.data;
+}
+
+export const getPaymentMethod = async (id: string): Promise<PaymentMethod> => {
+  const response = await axios.get<PaymentMethod>(`${API_URL}/PaymentMethod/${id}`);
+  return response.data;
+}
+
+export const deletePaymentMethod = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/PaymentMethod/${id}`);
+}
+
+export const createPaymentMethod = async (paymentMethod: Omit<PaymentMethod, 'methodId'>): Promise<PaymentMethod> => {
+  const response = await axios.post<PaymentMethod>(`${API_URL}/PaymentMethod`, paymentMethod);
+  return response.data;
+};
+
+export const updatePaymentMethod = async (id: number, contactInfoType: Omit<PaymentMethod, 'methodId'>): Promise<PaymentMethod> => {
+  const response = await axios.put<PaymentMethod>(`${API_URL}/PaymentMethod/${id}`, contactInfoType);
   return response.data;
 };
 

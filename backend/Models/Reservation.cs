@@ -10,6 +10,9 @@ public class Reservation
     [Column("client_client_id")]
     public int ClientId { get; set; }
 
+    [Column("total_price")]
+    public decimal TotalPrice { get; set; }
+
     [ForeignKey("ClientId")]
     public Client Client { get; set; } = null!;
 
@@ -26,6 +29,7 @@ public class Reservation
 public class CreateReservationDto
 {
     public int ClientId { get; set; }
+    public decimal TotalPrice { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public int NumberOfGuests { get; set; }

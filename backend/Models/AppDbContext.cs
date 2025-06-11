@@ -64,7 +64,7 @@ public class AppDbContext : DbContext
             .HasKey(e => new { e.RoomTypeId, e.Month, e.Year });
 
         modelBuilder.Entity<PaymentAnalytics>()
-            .HasKey(e => new { e.PaymentMethodMethodId, e.Month, e.Year });
+            .HasKey(e => new { e.PaymentMethodId, e.Month, e.Year });
 
         modelBuilder.Entity<ClientAnalytics>()
             .HasKey(e => new { e.ClientId, e.Year, e.Month });
@@ -72,7 +72,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<PaymentAnalytics>()
             .HasOne(e => e.PaymentMethod)
             .WithMany()
-            .HasForeignKey(e => e.PaymentMethodMethodId)
+            .HasForeignKey(e => e.PaymentMethodId)
             .OnDelete(DeleteBehavior.Cascade);
 
         base.OnModelCreating(modelBuilder);

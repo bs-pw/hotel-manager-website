@@ -11,7 +11,7 @@ public class PaymentAnalytics
     public int Month { get; set; }
 
     [Column("payment_method_method_id")]
-    public int PaymentMethodMethodId { get; set; }
+    public int PaymentMethodId { get; set; }
 
     [Column("transaction_count")]
     public int TransactionCount { get; set; }
@@ -22,6 +22,6 @@ public class PaymentAnalytics
     [Column("average_transaction_value")]
     public decimal AverageTransactionValue { get; set; }
 
-    [ForeignKey("PaymentMethodMethodId")]
+    [ForeignKey("PaymentMethodId")]
     public virtual PaymentMethod PaymentMethod { get; set; } = null!;
 }

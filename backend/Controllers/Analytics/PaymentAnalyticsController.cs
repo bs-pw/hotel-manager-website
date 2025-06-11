@@ -21,6 +21,8 @@ public class PaymentAnalyticsController : ControllerBase
     public async Task<ActionResult<IEnumerable<PaymentAnalytics>>> GetPaymentAnalytics()
     {
         _logger.LogInformation("Getting Payment Analytics");
-        return await _context.payment_analytics.ToListAsync();
+        return await _context.payment_analytics
+            .Include(a => a.PaymentMethod)
+            .ToListAsync();
     }
 }

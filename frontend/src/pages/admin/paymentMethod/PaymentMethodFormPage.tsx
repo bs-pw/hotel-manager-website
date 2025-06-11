@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react';
-import { ContactInformationType, createContactInformationType, createPaymentMethod, getContactInformationType, getPaymentMethod, PaymentMethod, updateContactInformationType, updatePaymentMethod } from '../../../services/api';
+import { createPaymentMethod, getPaymentMethod, PaymentMethod, updatePaymentMethod } from '../../../services/api';
 import { useNavigate, useParams } from 'react-router-dom';
 import FormInput from '../../../components/common/FormInput';
 

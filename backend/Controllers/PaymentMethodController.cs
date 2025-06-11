@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class PaymentMethodController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<PaymentMethodController> _logger;
 
-    public PaymentMethodController(AppDbContext context, ILogger<PaymentMethodController> logger)
+    public PaymentMethodController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<PaymentMethod>>> GetPaymentMethods()
     {
-        _logger.LogInformation("Getting Payment Methods");
         return await _context.payment_method.ToListAsync();
     }
     

@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class ExtrasTypeController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<ExtrasTypeController> _logger;
 
-    public ExtrasTypeController(AppDbContext context, ILogger<ExtrasTypeController> logger)
+    public ExtrasTypeController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ExtrasType>>> GetExtrasTypes()
     {
-        _logger.LogInformation("Getting all Extra Types");
         return await _context.extras_type
             .ToListAsync();
     }

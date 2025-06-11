@@ -41,7 +41,7 @@ public class AmenityInHotelController : ControllerBase
         return Ok(amenity);
     }
 
-    // [Authorize(Roles = "admin")]
+    [Authorize(Roles = "admin")]
     [HttpPost]
     public async Task<ActionResult<AmenityInHotel>> CreateAmenityInHotel(CreateAmenityInHotelDto dto)
     {

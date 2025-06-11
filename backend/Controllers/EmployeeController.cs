@@ -10,18 +10,15 @@ namespace backend.Controllers;
 public class EmployeeController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<EmployeeController> _logger;
 
-    public EmployeeController(AppDbContext context, ILogger<EmployeeController> logger)
+    public EmployeeController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Employee>>> GetEmployees()
     {
-        _logger.LogInformation("Getting all Employees");
         return await _context.employee.ToListAsync();
     }
     

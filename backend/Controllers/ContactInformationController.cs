@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class ContactInformationController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<ContactInformationController> _logger;
 
-    public ContactInformationController(AppDbContext context, ILogger<ContactInformationController> logger)
+    public ContactInformationController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ContactInformation>>> GetContactInformations()
     {
-        _logger.LogInformation("Getting all contact information");
         return await _context.contact_information
             .ToListAsync();
     }

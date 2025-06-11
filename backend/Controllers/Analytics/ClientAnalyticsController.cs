@@ -21,6 +21,9 @@ public class ClientAnalyticsController : ControllerBase
     public async Task<ActionResult<IEnumerable<ClientAnalytics>>> GetClientAnalytics()
     {
         _logger.LogInformation("Getting Client Analytics");
-        return await _context.client_analytics.ToListAsync();
+        return await _context.client_analytics
+            .Include(a => a.Client)
+            .Include(a => a.PreferredRoomType)
+            .ToListAsync();
     }
 }

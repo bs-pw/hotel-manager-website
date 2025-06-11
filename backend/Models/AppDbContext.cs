@@ -67,7 +67,7 @@ public class AppDbContext : DbContext
             .HasKey(e => new { e.PaymentMethodMethodId, e.Month, e.Year });
 
         modelBuilder.Entity<ClientAnalytics>()
-            .HasKey(e => new { e.ClientClientId, e.Year, e.Month });
+            .HasKey(e => new { e.ClientId, e.Year, e.Month });
 
         modelBuilder.Entity<PaymentAnalytics>()
             .HasOne(e => e.PaymentMethod)

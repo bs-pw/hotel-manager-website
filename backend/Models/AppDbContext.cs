@@ -24,7 +24,7 @@ public class AppDbContext : DbContext
     public DbSet<Hotel> hotel { get; set; } = null!;
     public DbSet<Payment> payment { get; set; } = null!;
     public DbSet<PaymentMethod> payment_method { get; set; } = null!;
-    public DbSet<Person> person { get; set; } = null!;
+    public DbSet<Person> person_t { get; set; } = null!;
     public DbSet<Price> price { get; set; } = null!;
     public DbSet<Reservation> reservation { get; set; } = null!;
     public DbSet<ReservationState> reservation_state { get; set; } = null!;

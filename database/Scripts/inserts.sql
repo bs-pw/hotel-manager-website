@@ -148,8 +148,8 @@ INSERT INTO user_type (name) VALUES
 commit;
 
 INSERT INTO app_user (username_mail, password_hash, client_client_id, user_type_type_id) VALUES 
-('john.doe@example.com', 'hashedpassword123', 1, 3),
-('maria.gonzalez@example.com', 'hashedpassword456', 2, 3);
+('john.doe@example.com', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 1, 3),
+('maria.gonzalez@example.com', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 2, 3);
 
 commit;
 

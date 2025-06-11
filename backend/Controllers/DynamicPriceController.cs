@@ -25,18 +25,60 @@ public class DynamicPriceController : ControllerBase
     [HttpPost("getDynamicPrice")]
     public async Task<IActionResult> GetDynamicPrice([FromBody] DynamicPriceRequest request)
     {
-        var basePrice = await _context.price
+        var roomTypePrice = await _context.price
             .FirstOrDefaultAsync(u => u.RoomTypeId == request.RoomTypeId);
 
-        if (basePrice == null)
+        if (roomTypePrice == null)
         {
             return NotFound("Base price not found.");
         }
 
-        var price = basePrice.PriceValue;
+        decimal price = 0; 
+        decimal basePrice = roomTypePrice.PriceValue;
 
-        //TODO w zaleznosci od zajetosci hotelu tym drozej
-        //TODO w zaleznosci od sezonu tym drozej
+        var hotelId = await _context.room_type
+            .Where(rt => rt.Id == request.RoomTypeId)
+            .Select(rt => rt.HotelId)
+            .FirstOrDefaultAsync();
+
+        if (hotelId == 0)
+        {
+            return NotFound("Hotel not found for given RoomType.");
+        }
+
+        var totalDays = ((TimeSpan)(request.EndDate - request.StartDate)).Days + 1;
+
+        for (var day = 0; day < totalDays; day++)
+        {
+            var currentDate = request.StartDate.AddDays(day);
+
+            var occupancyResult = await _context
+                .Database
+                .SqlQuery<HotelOccupancyResult>($"SELECT hotel_occupancy({hotelId}, {request.StartDate:yyyy-MM-dd}::DATE) AS hotel_occupancy")
+                .AsNoTracking()
+                .FirstOrDefaultAsync();
+            var occupancyRate = occupancyResult?.hotel_occupancy ?? 0;
+
+            if (occupancyRate >= 80)
+            {
+                price += basePrice * 1.25m;
+            }
+            else if (occupancyRate >= 50)
+            {
+                price += basePrice * 1.10m;
+            }
+            else
+            {
+                price += basePrice;
+            }
+        }
+
+        if (request.StartDate.Month >= 6 && request.StartDate.Month <= 9)
+        {
+            price *= 1.20m;
+        }
+
+        price = Math.Round(price, 2);
 
         return Ok(price);
     }

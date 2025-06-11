@@ -57,3 +57,15 @@ public class ChangePasswordDto
     public string OldPassword { get; set; }
     public string NewPassword { get; set; }
 }
+
+public class NoPasswordAppUserDto
+{
+    public long Id { get; set; }
+    public string UsernameMail { get; set; } = null!;
+    public int? EmployeeId { get; set; }
+    public int? ClientId { get; set; }
+    public int UserTypeId { get; set; }
+    public virtual Employee Employee { get; set; }
+    public virtual Client Client { get; set; }
+    public virtual UserType UserType { get; set; } = null!;
+}

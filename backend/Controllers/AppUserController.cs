@@ -18,21 +18,23 @@ public class AppUserController : ControllerBase
         _logger = logger;
     }
 
-    [Authorize(Roles = "admin")]
+    // [Authorize(Roles = "admin")]
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<AppUser>>> GetAppUsers()
+    public async Task<ActionResult<IEnumerable<NoPasswordAppUserDto>>> GetAppUsers()
     {
         _logger.LogInformation("Getting all App Users");
-        return await _context.app_user
+        var users = await _context.app_user
             .Include(u => u.Employee)
             .Include(u => u.Client)
             .Include(u => u.UserType)
             .ToListAsync();
+
+        return Ok(users.Select(MapToNoPasswordAppUserDto));
     }
 
-    [Authorize(Roles = "admin")]
+    // [Authorize(Roles = "admin")]
     [HttpGet("{id}")]
-    public async Task<ActionResult<AppUser>> GetAppUser(int id)
+    public async Task<ActionResult<NoPasswordAppUserDto>> GetAppUser(int id)
     {
         var user = await _context.app_user
             .Include(u => u.Employee)
@@ -45,12 +47,12 @@ public class AppUserController : ControllerBase
             return NotFound();
         }
 
-        return Ok(user);
+        return Ok(MapToNoPasswordAppUserDto(user));
     }
 
-    [Authorize(Roles = "admin")]
+    // [Authorize(Roles = "admin")]
     [HttpGet("by-employee/{employeeId}")]
-    public async Task<ActionResult<AppUser>> GetAppUserByEmployee(int employeeId)
+    public async Task<ActionResult<NoPasswordAppUserDto>> GetAppUserByEmployee(int employeeId)
     {
         var user = await _context.app_user
             .Where(u => u.EmployeeId == employeeId)
@@ -64,12 +66,12 @@ public class AppUserController : ControllerBase
             return NotFound();
         }
 
-        return Ok(user);
+        return Ok(MapToNoPasswordAppUserDto(user));
     }
 
-    [Authorize(Roles = "admin")]
+    // [Authorize(Roles = "admin")]
     [HttpGet("by-client/{clientId}")]
-    public async Task<ActionResult<IEnumerable<AppUser>>> GetAppUsersByClient(int clientId)
+    public async Task<ActionResult<IEnumerable<NoPasswordAppUserDto>>> GetAppUsersByClient(int clientId)
     {
         var users = await _context.app_user
             .Where(u => u.ClientId == clientId)
@@ -83,7 +85,7 @@ public class AppUserController : ControllerBase
             return NotFound();
         }
 
-        return Ok(users);
+        return Ok(users.Select(MapToNoPasswordAppUserDto));
     }
 
     [HttpPost]
@@ -204,4 +206,18 @@ public class AppUserController : ControllerBase
         return Ok("Password changed successfully.");
     }
 
+    private NoPasswordAppUserDto MapToNoPasswordAppUserDto(AppUser user)
+    {
+        return new NoPasswordAppUserDto
+        {
+            Id = user.Id,
+            UsernameMail = user.UsernameMail,
+            EmployeeId = user.EmployeeId,
+            ClientId = user.ClientId,
+            UserTypeId = user.UserTypeId,
+            Employee = user.Employee,
+            Client = user.Client,
+            UserType = user.UserType
+        };
+    }
 }

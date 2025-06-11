@@ -11,27 +11,27 @@ namespace backend.Controllers;
 public class CompanyController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<CompanyController> _logger;
 
-    public CompanyController(AppDbContext context, ILogger<CompanyController> logger)
+    public CompanyController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [Authorize(Roles = "admin,employee")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Company>>> GetCompanies()
     {
-        _logger.LogInformation("Getting all Companys");
-        return await _context.company.ToListAsync();
+        return await _context.company_t
+            .Include(a => a.Client)
+            .ToListAsync();
     }
     
     [Authorize(Roles = "admin,employee")]
     [HttpGet("{id}")]
     public async Task<ActionResult<Company>> GetCompany(int id)
     {
-        var company = await _context.company
+        var company = await _context.company_t
+            .Include(a => a.Client)
             .FirstOrDefaultAsync(u => u.Id == id);
 
         if (company == null)
@@ -45,13 +45,34 @@ public class CompanyController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Company>> CreateCompany(CreateCompanyDto dto)
     {
+        Client client = new()
+        {
+            PreferredLanguage = dto.PreferredLanguage
+        };
+
+        _context.client_t.Add(client);
+        await _context.SaveChangesAsync();
+
+        string hashedPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+        var appUser = new AppUser
+        {
+            UsernameMail = dto.UsernameMail,
+            PasswordHash = hashedPassword,
+            ClientId = client.Id,
+            UserTypeId = 1 // Client
+        };
+
+        _context.app_user.Add(appUser);
+        await _context.SaveChangesAsync();
+
         Company company = new()
         {
+            Id = client.Id,
             CompanyName = dto.CompanyName,
             TaxId = dto.TaxId
         };
 
-        _context.company.Add(company);
+        _context.company_t.Add(company);
         await _context.SaveChangesAsync();
 
         return CreatedAtAction(nameof(GetCompanies), new { id = company.Id }, company);
@@ -61,13 +82,13 @@ public class CompanyController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteCompany(int id)
     {
-        var company = await _context.company.FindAsync(id);
+        var company = await _context.company_t.FindAsync(id);
         if (company == null)
         {
             return NotFound();
         }
 
-        _context.company.Remove(company);
+        _context.company_t.Remove(company);
         await _context.SaveChangesAsync();
 
         return NoContent();
@@ -75,9 +96,9 @@ public class CompanyController : ControllerBase
 
     [Authorize(Roles = "admin,employee")]
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateCompany(int id, CreateCompanyDto dto)
+    public async Task<IActionResult> UpdateCompany(int id, UpdateCompanyDto dto)
     {
-        var company = await _context.company.FindAsync(id);
+        var company = await _context.company_t.FindAsync(id);
         if (company == null)
         {
             return NotFound();
@@ -86,7 +107,7 @@ public class CompanyController : ControllerBase
         company.CompanyName = dto.CompanyName;
         company.TaxId = dto.TaxId;
 
-        _context.company.Update(company);
+        _context.company_t.Update(company);
         await _context.SaveChangesAsync();
 
         return NoContent();

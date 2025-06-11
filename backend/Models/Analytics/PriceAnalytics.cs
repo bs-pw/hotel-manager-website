@@ -13,18 +13,12 @@ public class PriceAnalytics
     [Column("room_type_room_type_id")]
     public int RoomTypeId { get; set; }
 
-    [Column("date_period")]
-    public DateTime DatePeriod { get; set; }
-
-    [Column("avg_price", TypeName = "numeric(8,2)")]
-    public decimal AvgPrice { get; set; }
-
     [Column("min_price", TypeName = "numeric(8,2)")]
     public decimal MinPrice { get; set; }
 
     [Column("max_price", TypeName = "numeric(8,2)")]
     public decimal MaxPrice { get; set; }
 
-    [ForeignKey("RoomTypeRoomTypeId")]
+    [ForeignKey("RoomTypeId")]
     public virtual RoomType? RoomType { get; set; }
 }

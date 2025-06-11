@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class GuestHistoryController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<GuestHistoryController> _logger;
 
-    public GuestHistoryController(AppDbContext context, ILogger<GuestHistoryController> logger)
+    public GuestHistoryController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<GuestHistory>>> GetGuestHistories()
     {
-        _logger.LogInformation("Getting all Guest History entries");
         return await _context.guest_history
             .Include(g => g.Client)
             .Include(g => g.RoomType)
@@ -28,7 +25,7 @@ public class GuestHistoryController : ControllerBase
     }
     
     [HttpGet("{id}")]
-    public async Task<ActionResult<GuestHistory>> GetGuestHistory(int id)
+    public async Task<ActionResult<GuestHistory>> GetGuestHistory(long id)
     {
         var guestHistory = await _context.guest_history
             .Include(g => g.Client)
@@ -62,7 +59,7 @@ public class GuestHistoryController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteGuestHistory(int id)
+    public async Task<IActionResult> DeleteGuestHistory(long id)
     {
         var guestHistory = await _context.guest_history.FindAsync(id);
         if (guestHistory == null)
@@ -77,7 +74,7 @@ public class GuestHistoryController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateGuestHistory(int id, CreateGuestHistoryDto dto)
+    public async Task<IActionResult> UpdateGuestHistory(long id, CreateGuestHistoryDto dto)
     {
         var guestHistory = await _context.guest_history.FindAsync(id);
         if (guestHistory == null)

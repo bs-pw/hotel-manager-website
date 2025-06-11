@@ -21,6 +21,15 @@ public class Company
 
 public class CreateCompanyDto
 {
+    public string UsernameMail { get; set; } = null!;
+    public string Password { get; set; } = null!;
+    public int PreferredLanguage { get; set; }
     public string CompanyName { get; set; } = null!;
     public string TaxId { get; set; }
+}
+
+public class UpdateCompanyDto
+{
+    public string CompanyName { get; set; } = null!;
+    public string TaxId { get; set; } = null!;
 }

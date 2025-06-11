@@ -21,6 +21,10 @@ public class PriceAnalyticsController : ControllerBase
     public async Task<ActionResult<IEnumerable<PriceAnalytics>>> GetPriceAnalytics()
     {
         _logger.LogInformation("Getting Price Analytics");
-        return await _context.price_analytics.ToListAsync();
+        return await _context.price_analytics
+            .Include(a => a.RoomType)
+            .Include(a => a.RoomType.Hotel)
+            .Include(a => a.RoomType.RoomStandard)
+            .ToListAsync();
     }
 }

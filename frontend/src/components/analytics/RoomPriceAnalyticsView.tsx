@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PriceAnalytics } from '../../services/api';
 import { Container, Table } from 'react-bootstrap';
 import {

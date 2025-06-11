@@ -93,10 +93,10 @@ INSERT INTO room (room_id, room_status_status_id, room_type_room_type_id, floor_
 
 commit;
 
-INSERT INTO reservation (client_client_id, start_date, end_date, number_of_guests) VALUES 
-(1, TO_DATE('2023-10-10', 'YYYY-MM-DD'), TO_DATE('2023-10-15', 'YYYY-MM-DD'), 2);
-INSERT INTO reservation (client_client_id, end_date, number_of_guests) VALUES 
-(2, CURRENT_DATE, 4);
+INSERT INTO reservation (client_client_id, start_date, end_date, total_price, number_of_guests) VALUES 
+(1, TO_DATE('2023-10-10', 'YYYY-MM-DD'), TO_DATE('2023-10-15', 'YYYY-MM-DD'),600.00, 2);
+INSERT INTO reservation (client_client_id, end_date, total_price,number_of_guests) VALUES 
+(2, CURRENT_DATE, 790.00,4);
 
 commit;
 

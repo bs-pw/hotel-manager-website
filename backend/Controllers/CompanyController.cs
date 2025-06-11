@@ -24,7 +24,9 @@ public class CompanyController : ControllerBase
     public async Task<ActionResult<IEnumerable<Company>>> GetCompanies()
     {
         _logger.LogInformation("Getting all Companys");
-        return await _context.company_t.ToListAsync();
+        return await _context.company_t
+            .Include(a => a.Client)
+            .ToListAsync();
     }
     
     [Authorize(Roles = "admin,employee")]
@@ -32,6 +34,7 @@ public class CompanyController : ControllerBase
     public async Task<ActionResult<Company>> GetCompany(int id)
     {
         var company = await _context.company_t
+            .Include(a => a.Client)
             .FirstOrDefaultAsync(u => u.Id == id);
 
         if (company == null)

@@ -22,7 +22,8 @@ public class PersonController : ControllerBase
     public async Task<ActionResult<IEnumerable<Person>>> GetPersons()
     {
         _logger.LogInformation("Getting all Persons");
-        return await _context.person_t.ToListAsync();
+        return await _context.person_t
+            .Include(a => a.Client).ToListAsync();
     }
     
     [HttpGet("{id}")]

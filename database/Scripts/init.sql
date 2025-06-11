@@ -214,6 +214,7 @@ ALTER TABLE price_analytics ADD CONSTRAINT price_analytics_pk PRIMARY KEY (room_
 CREATE TABLE reservation (
     reservation_id   BIGSERIAL NOT NULL,
     client_client_id INTEGER NOT NULL,
+    total_price      NUMERIC(10, 2) NOT NULL,
     start_date       DATE NOT NULL DEFAULT CURRENT_DATE,
     end_date         DATE NOT NULL,
     number_of_guests INTEGER NOT NULL  

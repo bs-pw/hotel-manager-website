@@ -35,9 +35,11 @@ export interface RoomStandard {
 export interface RoomType {
   id: number;
   name: string;
+  hotelId: number;
+  hotel: Hotel
   capacity: number;
-  roomStandard: RoomStandard;
-  // hotel: Hotel;
+  roomStandardId: number;
+  roomStandard: RoomStandard
 }
 
 export interface RoomStatus {
@@ -125,6 +127,27 @@ export interface ContactInformationType {
 export interface PaymentMethod {
   methodId: number;
   methodName: string;
+}
+
+export interface PaymentAnalytics {
+  year: number;
+  month: number;
+  paymentMethodMethodId: number;
+  transactionCount: number;
+  totalRevenue: number;
+  averageTransactionValue: number;
+  paymentMethod: null
+}
+
+export interface PriceAnalytics {
+  year: number;
+  month: number;
+  roomTypeId: number;
+  datePeriod: string;
+  avgPrice: number;
+  minPrice: number;
+  maxPrice: number;
+  roomType: RoomType;
 }
 
 axios.interceptors.request.use((config) => {
@@ -398,6 +421,13 @@ export const updatePaymentMethod = async (id: number, contactInfoType: Omit<Paym
   const response = await axios.put<PaymentMethod>(`${API_URL}/PaymentMethod/${id}`, contactInfoType);
   return response.data;
 };
+
+//Payment Analytics
+
+export const getPaymentAnalytics = async (): Promise<PaymentAnalytics[]> => {
+  const response = await axios.get<PaymentAnalytics[]>(`${API_URL}/PaymentAnalytics`);
+  return response.data;
+}
 
 // Authentication
 

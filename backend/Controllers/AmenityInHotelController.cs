@@ -10,18 +10,18 @@ namespace backend.Controllers;
 public class AmenityInHotelController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<AmenityInHotelController> _logger;
+    // private readonly ILogger<AmenityInHotelController> _logger;
 
-    public AmenityInHotelController(AppDbContext context, ILogger<AmenityInHotelController> logger)
+    public AmenityInHotelController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
+        // _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<AmenityInHotel>>> GetAmenitiesInHotel()
     {
-        _logger.LogInformation("Getting all Amenity Types");
+        // _logger.LogInformation("Getting all Amenity Types");
         return await _context.amenity_in_hotel
             .Include(a => a.Hotel)
             .Include(a => a.Type)

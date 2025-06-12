@@ -110,38 +110,4 @@ public class RoomController : ControllerBase
 
         return NoContent();
     }
-
-    public class RoomReservationDatesDto
-    {
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
-    }
-
-    [HttpGet("reservations/{id}/{roomTypeId}")]
-    public async Task<ActionResult<IEnumerable<RoomReservationDatesDto>>> GetRoomReservationDates(string id, int roomTypeId)
-    {
-        // Raw SQL: pobierz reservation_reservation_id dla danego pokoju
-        var reservationIds = await _context.Database
-            .SqlQueryRaw<long>(
-                @"SELECT reservation_reservation_id 
-                  FROM room_reservation 
-                  WHERE room_room_id = {0} AND room_room_type_room_type_id = {1}",
-                id, roomTypeId)
-            .ToListAsync();
-
-        if (!reservationIds.Any())
-            return Ok(new List<RoomReservationDatesDto>());
-
-        // Pobierz daty z tabeli reservation
-        var reservations = await _context.reservation
-            .Where(r => reservationIds.Contains(r.Id))
-            .Select(r => new RoomReservationDatesDto
-            {
-                StartDate = r.StartDate,
-                EndDate = r.EndDate
-            })
-            .ToListAsync();
-
-        return Ok(reservations);
-    }
 }

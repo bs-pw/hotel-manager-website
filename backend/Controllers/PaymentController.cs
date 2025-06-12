@@ -46,8 +46,7 @@ public class PaymentController : ControllerBase
             PaymentMethodMethodId = dto.PaymentMethodMethodId,
             Amount = dto.Amount,
             PaymentDate = dto.PaymentDate,
-            ReservationStateChronologyChronologyId = dto.ReservationStateChronologyChronologyId,
-            ReservationStateChronologyReservationReservationId = dto.ReservationStateChronologyReservationReservationId
+            ReservationReservationId = dto.ReservationReservationId,
         };
 
         _context.payment.Add(payment);
@@ -85,8 +84,7 @@ public class PaymentController : ControllerBase
         payment.PaymentMethodMethodId = dto.PaymentMethodMethodId;
         payment.Amount = dto.Amount;
         payment.PaymentDate = dto.PaymentDate;
-        payment.ReservationStateChronologyChronologyId = dto.ReservationStateChronologyChronologyId;
-        payment.ReservationStateChronologyReservationReservationId = dto.ReservationStateChronologyReservationReservationId;
+        payment.ReservationReservationId = dto.ReservationReservationId;
 
         _context.payment.Update(payment);
         await _context.SaveChangesAsync();

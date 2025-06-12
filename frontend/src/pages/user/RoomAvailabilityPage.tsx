@@ -1,5 +1,6 @@
 import type { Room } from "../../services/api"
 import axios from "axios"
+import DatePicker from "react-datepicker";
 import { useNavigate } from "react-router-dom"
 import { useState, useEffect } from "react"
 
@@ -10,6 +11,8 @@ export default function RoomAvailabilityPage() {
     const navigate = useNavigate();
     const [rooms, setRooms] = useState<Room[]>([]);
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+    const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
+    const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
 
     useEffect(() => {
         async function fetchRoomTypes() {
@@ -29,6 +32,38 @@ export default function RoomAvailabilityPage() {
             <Container
                 className="availability-view"
             >
+                <Container className="date-view">
+                    <div className="reservation-date-container">
+                        <div className="check-in">
+                            <label style={{ marginRight: 10 }}>Check-in date:</label>
+                            <DatePicker
+                                selected={checkIn}
+                                onChange={date => setCheckIn(date ?? undefined)}
+                                selectsStart
+                                startDate={checkIn}
+                                endDate={checkOut}
+                                maxDate={checkOut}
+                                dateFormat="yyyy-MM-dd"
+                                className="form-control"
+                                placeholderText="Choose check-in date"
+                            />
+                        </div>
+                        <div className="check-out">
+                            <label style={{ marginRight: 10 }}>Check-out date:</label>
+                            <DatePicker
+                                selected={checkOut}
+                                onChange={date => setCheckOut(date ?? undefined)}
+                                selectsEnd
+                                startDate={checkIn}
+                                endDate={checkOut}
+                                minDate={checkIn}
+                                dateFormat="yyyy-MM-dd"
+                                className="form-control"
+                                placeholderText="Choose check-out date"
+                            />
+                        </div>
+                    </div>
+                </Container>
                 <Container className="rooms-view">
                     <ListGroup>
                         {rooms.map(

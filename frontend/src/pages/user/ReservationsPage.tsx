@@ -1,6 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { Container } from "react-bootstrap";
 // import jwtDecode from "jwt-decode";
@@ -97,37 +96,6 @@ export default function ReservationsPage() {
                             />
                         </div>
                         <FormTextarea name="notes" labelName="Dodatkowe uwagi" />
-                    </div>
-
-                    <div className="reservation-date-container">
-                        <div className="check-in">
-                            <label style={{ marginRight: 10 }}>Check-in date:</label>
-                            <DatePicker
-                                selected={checkIn}
-                                onChange={date => setCheckIn(date ?? undefined)}
-                                selectsStart
-                                startDate={checkIn}
-                                endDate={checkOut}
-                                maxDate={checkOut}
-                                dateFormat="yyyy-MM-dd"
-                                className="form-control"
-                                placeholderText="Choose check-in date"
-                            />
-                        </div>
-                        <div className="check-out">
-                            <label style={{ marginRight: 10 }}>Check-out date:</label>
-                            <DatePicker
-                                selected={checkOut}
-                                onChange={date => setCheckOut(date ?? undefined)}
-                                selectsEnd
-                                startDate={checkIn}
-                                endDate={checkOut}
-                                minDate={checkIn}
-                                dateFormat="yyyy-MM-dd"
-                                className="form-control"
-                                placeholderText="Choose check-out date"
-                            />
-                        </div>
                     </div>
                 </div>
                 <button

@@ -11,44 +11,31 @@ export default function RoomAvailabilityPage() {
     const navigate = useNavigate();
     const [rooms, setRooms] = useState<Room[]>([]);
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
-    const [bookedIntervals, setBookedIntervals] = useState<{ start: Date, end: Date }[]>([]);
     const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
     const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
 
     useEffect(() => {
-        async function fetchRoomTypes() {
-            try {
-                const response = await axios.get((`/api/room`));
-                console.log("API response:", response.data);
-                setRooms(Array.isArray(response.data) ? response.data : []);
-            } catch (err) {
-                console.error(err);
+        async function fetchAvailableRoomTypes() {
+            if (checkIn && checkOut) {
+                try {
+                    const start = checkIn.toISOString().split('T')[0];
+                    const end = checkOut.toISOString().split('T')[0];
+                    const response = await axios.get(`/api/RoomType/availability/${start}/${end}`);
+                    setRooms(response.data);
+                } catch (err) {
+                    setRooms([]);
+                }
+            } else {
+                setRooms([]);
             }
         }
-        fetchRoomTypes()
-    }, [])
-
-    async function fetchReservations(selectedRoom: Room) {
-        try {
-            const response = await axios.get((`/api/room/${selectedRoom.id}/${selectedRoom?.roomTypeId}`))
-            setBookedIntervals(
-                response.data.map((r: any) => ({
-                    start: new Date(r.start),
-                    end: new Date(r.end)
-                }))
-            );
-            console.log(bookedIntervals)
-        } catch (err) {
-            setBookedIntervals([])
-        }
-    }
+        fetchAvailableRoomTypes();
+    }, [checkIn, checkOut]);
 
     function handleRoomClick(room: Room) {
         setSelectedRoom(room);
         setCheckIn(undefined);
         setCheckOut(undefined);
-        setBookedIntervals([]);
-        fetchReservations(room);
     }
 
     return (
@@ -67,11 +54,9 @@ export default function RoomAvailabilityPage() {
                                 startDate={checkIn}
                                 endDate={checkOut}
                                 maxDate={checkOut}
-                                excludeDateIntervals={bookedIntervals}
                                 dateFormat="yyyy-MM-dd"
                                 className="form-control"
                                 placeholderText="Choose check-in date"
-                                disabled={!selectedRoom}
                             />
                         </div>
                         <div className="check-out">
@@ -83,11 +68,9 @@ export default function RoomAvailabilityPage() {
                                 startDate={checkIn}
                                 endDate={checkOut}
                                 minDate={checkIn}
-                                excludeDateIntervals={bookedIntervals}
                                 dateFormat="yyyy-MM-dd"
                                 className="form-control"
                                 placeholderText="Choose check-out date"
-                                disabled={!selectedRoom}
                             />
                         </div>
                     </div>

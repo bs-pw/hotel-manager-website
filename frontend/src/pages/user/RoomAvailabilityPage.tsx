@@ -32,12 +32,6 @@ export default function RoomAvailabilityPage() {
         fetchAvailableRoomTypes();
     }, [checkIn, checkOut]);
 
-    // function handleRoomClick(room: RoomType) {
-    //     setSelectedRoom(room);
-    //     setCheckIn(undefined);
-    //     setCheckOut(undefined);
-    // }
-
     return (
         <Container className="roomAvail-main-view">
             <Container
@@ -84,7 +78,7 @@ export default function RoomAvailabilityPage() {
                                     key={room.id}
                                     onClick={() => {
                                         console.log("Selected room:", room);
-                                        // handleRoomClick(room);
+                                        setSelectedRoom(room);
                                     }}
                                     active={selectedRoom?.id === room.id}
                                 >
@@ -104,11 +98,10 @@ export default function RoomAvailabilityPage() {
                             >
                                 <h3>Room Information</h3>
                                 <h5>{selectedRoom.name + '\n'}</h5>
+
                                 <p>Capacity: {selectedRoom.capacity + '\n'}</p>
-                                {/* <p>Description: {selectedRoom.roomStatus.description + '\n'}</p>
-                                <p>Capacity: {selectedRoom.roomType.capacity + '\n'}</p>
-                                <p>Room Standard: {selectedRoom.roomType.roomStandard.name + '\n'}</p>
-                                <p>Room Standard Description: {selectedRoom.roomType.roomStandard.description + '\n'}</p> */}
+                                <p>Room Standard: {selectedRoom.roomStandard.name + '\n'}</p>
+                                <p>Room Standard Description: {selectedRoom.roomStandard.description + '\n'}</p>
                             </div>
                         ) : <div style={{ color: "orange" }}>
                             "Choose room baddie"
@@ -119,17 +112,17 @@ export default function RoomAvailabilityPage() {
                             selectedRoom ? (
                                 <div
                                     style={{ color: "black" }}
-                                    key={selectedRoom.roomType.hotel.id}
+                                    key={selectedRoom.hotel.id}
                                 >
                                     <h3>Hotel Information {'\n'}</h3>
-                                    <h5>{selectedRoom.roomType.hotel.name + '\n'}</h5>
-                                    <p>Status: {selectedRoom.roomType.hotel.category + '\n'}</p>
-                                    <p>Description: {selectedRoom.roomType.hotel.country + '\n'}</p>
-                                    <p>Capacity: {selectedRoom.roomType.hotel.address + '\n'}</p>
+                                    <h5>{selectedRoom.hotel.name + '\n'}</h5>
+                                    <p>Status: {selectedRoom.hotel.category + '\n'}</p>
+                                    <p>Description: {selectedRoom.hotel.country + '\n'}</p>
+                                    <p>Capacity: {selectedRoom.hotel.address + '\n'}</p>
                                     <p>Contact:</p>
                                     <ul>
-                                        <li>{selectedRoom.roomType.hotel.phoneNumber + '\n'}</li>
-                                        <li>{selectedRoom.roomType.hotel.email + '\n'} </li>
+                                        <li>{selectedRoom.hotel.phoneNumber + '\n'}</li>
+                                        <li>{selectedRoom.hotel.email + '\n'} </li>
                                     </ul>
 
                                 </div>

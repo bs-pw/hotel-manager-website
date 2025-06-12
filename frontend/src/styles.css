@@ -91,9 +91,6 @@ body {
 
 .rooms-results {
     flex: 1 1 0;
-    /* padding: 24px;
-    border-radius: 16px;
-    box-shadow: 0 2px 8px #0001; */
     overflow-y: auto;
     min-width: 0;
     display: flex;
@@ -123,7 +120,5 @@ body {
     width: 100%;
     align-items: flex-start;
 }
-
-
 
 .reservation-btn {}

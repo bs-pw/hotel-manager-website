@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import axios from "axios";
 import "react-datepicker/dist/react-datepicker.css";
 import { Container } from "react-bootstrap";
 import FormTextarea from "../../components/common/FormTextarea";
@@ -13,7 +14,15 @@ export default function ReservationsPage() {
     const [userData, setUserData] = useState<any>(null)
 
     useEffect(() => {
-        getAppUserId();
+        const token = localStorage.getItem("token");
+        if (token) {
+            const userId = getAppUserId(token); // zakładam, że ta funkcja zwraca id
+            if (userId) {
+                axios.get(`/api/AppUser/me/${userId}`)
+                    .then(res => setUserData(res.data))
+                    .catch(() => setUserData(null));
+            }
+        }
     }, []);
 
     const [reservationType, setReservationType] = useState<"person" | "company">("person")
@@ -22,6 +31,7 @@ export default function ReservationsPage() {
     const [lastName, setLastName] = useState<string>("");
     const [companyName, setCompanyName] = useState<string>("");
     const [nip, setNip] = useState<string>("");
+    const [numberOfGuests, setNumberOfGuests] = useState<Number>(1);
     const [email, setEmail] = useState<string>("");
     const [phone, setPhoneNumber] = useState<string>("");
     const [checkIn, setCheckIn] = useState<Date | undefined>(
@@ -46,9 +56,31 @@ export default function ReservationsPage() {
         }
     }, [location, navigate]);
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        alert("Reservation sent successfully");
+
+        const clientId = userData?.id;
+
+        const reservation = {
+            clientId: clientId,
+            totalPrice: 100,
+            startDate: checkIn ? checkIn.toISOString().split('T')[0] : "",
+            endDate: checkOut ? checkOut.toISOString().split('T')[0] : "",
+            numberOfGuests: 1,
+            roomTypeId: location.state?.room?.id
+        };
+
+        try {
+            await axios.post('/api/Reservation', reservation, {
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            alert("Reservation sent successfully!");
+            navigate("/rooms_availability");
+        } catch (error) {
+            alert("Error while sending reservation!");
+        }
     };
 
     return (
@@ -128,6 +160,19 @@ export default function ReservationsPage() {
                                 </div>
                             </>)
                         }
+                        <div className="mb-3">
+                            <label htmlFor="numberOfGuests" className="form-label">Number of guests</label>
+                            <input
+                                id="numberOfGuests"
+                                name="numberOfGuests"
+                                type="number"
+                                min={1}
+                                className="form-control"
+                                value={numberOfGuests}
+                                onChange={e => setNumberOfGuests(Number(e.target.value))}
+                                required
+                            />
+                        </div>
                         < div className="mb-3">
                             <label htmlFor="email" className="form-label">Email</label>
                             <input

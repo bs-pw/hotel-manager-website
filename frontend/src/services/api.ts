@@ -460,6 +460,27 @@ export const updateCompany = async (id: number, company: Omit<Company, 'id'>): P
   return response.data;
 };
 
+// Person
+export const getPersons = async (): Promise<Person[]> => {
+  const response = await axios.get<Person[]>(`${API_URL}/person`);
+  return response.data;
+}
+export const getPerson = async (id: string): Promise<Person> => {
+  const response = await axios.get<Person>(`${API_URL}/person/${id}`);
+  return response.data;
+}
+export const deletePerson = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/person/${id}`);
+}
+export const createPerson = async (person: Omit<Person, 'id'>): Promise<Person> => {
+  const response = await axios.post<Person>(`${API_URL}/person`, person);
+  return response.data;
+};
+export const updatePerson = async (id: number, person: Omit<Person, 'id'>): Promise<Person> => {
+  const response = await axios.put<Person>(`${API_URL}/person/${id}`, person);
+  return response.data;
+};
+
 // ContactInformationType
 
 export const getContactInformationTypes = async (): Promise<ContactInformationType[]> => {

@@ -30,6 +30,7 @@ import RegistrationPage from '../pages/auth/RegistrationPage'
 import MyReservationsPage from '../pages/client/MyReservationsPage'
 import HotelFormPage from '../pages/admin/hotel/HotelFormPage'
 import HotelRoomFormPage from '../pages/admin/hotel/room/HotelRoomFormPage'
+import PrivateClientListPage from '../pages/admin/client/private/PrivateClientListPage'
 
 export default function MainRouter() {
     return (
@@ -74,7 +75,7 @@ export default function MainRouter() {
                         <Route path="edit/:clientId" element={<CompanyClientFormPage />} />
                     </Route>
                     <Route path="private" >
-                        <Route index element={<ClientListPage />} />
+                        <Route index element={<PrivateClientListPage />} />
                         <Route path="add" element={<ClientListPage />} />
                         <Route path="edit/:clientId" element={<ClientListPage />} />
                     </Route>

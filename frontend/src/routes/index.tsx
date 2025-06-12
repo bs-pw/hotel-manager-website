@@ -28,6 +28,7 @@ import PaymentMethodListPage from '../pages/admin/paymentMethod/PaymentMethodLis
 import PaymentMethodFormPage from '../pages/admin/paymentMethod/PaymentMethodFormPage'
 import RegistrationPage from '../pages/auth/RegistrationPage'
 import MyReservationsPage from '../pages/client/MyReservationsPage'
+import HotelFormPage from '../pages/admin/hotel/HotelFormPage'
 
 export default function MainRouter() {
     return (
@@ -81,8 +82,8 @@ export default function MainRouter() {
                 </Route>
                 <Route path="hotel" >
                     <Route index element={<HotelListPage />} />
-                    <Route path="add" element={<HotelListPage />} />
-                    <Route path="edit/:hotelId" element={<HotelListPage />} />
+                    <Route path="add" element={<HotelFormPage />} />
+                    <Route path="edit/:hotelId" element={<HotelFormPage />} />
                     <Route path=":hotelId/rooms" element={<HotelRoomPage />} />
                 </Route>
                 <Route path="contact_information_type" >

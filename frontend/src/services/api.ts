@@ -7,9 +7,12 @@ export interface Hotel {
   category: string;
   country: string;
   checkInTime: string;
+  checkOutTime?: string;
   address: string;
+  postalCode?: string;
   phoneNumber: string;
   email: string;
+  description?: string;
 }
 
 export interface HotelDisplay {
@@ -193,15 +196,33 @@ axios.interceptors.request.use((config) => {
   return config;
 });
 
+// Hotel
+
 export const getHotels = async (): Promise<Hotel[]> => {
   const response = await axios.get<Hotel[]>(`${API_URL}/hotel`);
   return response.data;
 };
 
-export const getHotelById = async (id: number): Promise<Hotel> => {
+export const getHotel = async (id: number): Promise<Hotel> => {
   const response = await axios.get<Hotel>(`${API_URL}/hotel/${id}`);
   return response.data;
 };
+
+export const deleteHotel = async (id: number): Promise<void> => {
+  await axios.delete(`${API_URL}/hotel/${id}`);
+}
+
+export const createHotel = async (hotel: Omit<Hotel, 'id'>): Promise<Hotel> => {
+  const response = await axios.post<Hotel>(`${API_URL}/hotel`, hotel);
+  return response.data;
+}
+
+export const updateHotel = async (id: number, hotel: Omit<Hotel, 'id'>): Promise<Hotel> => {
+  const response = await axios.put<Hotel>(`${API_URL}/hotel/${id}`, hotel);
+  return response.data;
+};
+
+// Rooms
 
 export const getRooms = async (): Promise<Room[]> => {
   const response = await axios.get<Room[]>(`${API_URL}/room`);

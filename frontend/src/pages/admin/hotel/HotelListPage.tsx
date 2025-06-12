@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { HotelDisplay } from '../../../services/api';
-import { getHotels } from '../../../services/api';
+import { deleteHotel, getHotels } from '../../../services/api';
 import { Link, useNavigate } from 'react-router-dom';
 import List from '../../../components/common/List';
 
@@ -49,9 +49,9 @@ const HotelListPage = () => {
     const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         try {
-            // if (await client.deleteUser(e.currentTarget.value)) {
-            //     getUsers();
-            // }
+            const id = parseInt(e.currentTarget.value);
+            await deleteHotel(id);
+            setDisplayHotels(displayHotels.filter(hotel => hotel.id !== id));
         } catch (error) {
             setError('Error deleting employee');
         }

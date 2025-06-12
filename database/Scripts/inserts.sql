@@ -347,8 +347,8 @@ commit;
 INSERT INTO app_user (username_mail, password_hash, employee_employee_id, user_type_type_id) VALUES 
 ('alice.smith@example.com', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 1, 2),
 ('bob.johnson@example.com', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 2, 2),
-('admin@admin.com', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 5, 3),
-('pawel.skreta@uv.es', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 4, 3),
+('admin@admin.com', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 5, 1),
+('pawel.skreta@uv.es', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 4, 2),
 ('admin', '$2a$11$k.O4ljDbFjcpYx4quhk4z.AdDFkwDkv6O7bzCwm1llqdsTMlOYb66', 3, 1);
 
 commit;

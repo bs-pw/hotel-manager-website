@@ -28,8 +28,8 @@ public class PaymentControllerTests
             Id = 1,
             ClientId = 1,
             TotalPrice = 500.00m,
-            StartDate = DateTime.Now,
-            EndDate = DateTime.Now.AddDays(2),
+            StartDate = DateOnly.FromDateTime(DateTime.Now),
+            EndDate = DateOnly.FromDateTime(DateTime.Now.AddDays(2)),
             NumberOfGuests = 2
         });
         _context.SaveChanges();

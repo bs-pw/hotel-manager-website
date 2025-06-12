@@ -29,8 +29,8 @@ public class ReservationExtraControllerTests
             Id = 1,
             ClientId = 1,
             TotalPrice = 100,
-            StartDate = new DateTime(2025, 6, 1),
-            EndDate = new DateTime(2025, 6, 10),
+            StartDate = new DateOnly(2025, 6, 1),
+            EndDate = new DateOnly(2025, 6, 10),
             NumberOfGuests = 2
         });
         _context.extras_type.Add(new ExtrasType { Id = 1, Name = "Breakfast", Price = 20, Description = "Breakfast" });

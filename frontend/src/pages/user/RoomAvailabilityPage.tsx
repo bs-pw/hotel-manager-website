@@ -1,5 +1,6 @@
 import type { Room } from "../../services/api"
 import axios from "axios"
+import DatePicker from "react-datepicker";
 import { useNavigate } from "react-router-dom"
 import { useState, useEffect } from "react"
 
@@ -10,14 +11,17 @@ export default function RoomAvailabilityPage() {
     const navigate = useNavigate();
     const [rooms, setRooms] = useState<Room[]>([]);
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+    const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
+    const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
 
     useEffect(() => {
         async function fetchRoomTypes() {
             try {
-                const response = await axios.get((`/api/room`))
-                setRooms(response.data)
+                const response = await axios.get((`/api/room`));
+                console.log("API response:", response.data);
+                setRooms(Array.isArray(response.data) ? response.data : []);
             } catch (err) {
-                console.error(err)
+                console.error(err);
             }
         }
         fetchRoomTypes()
@@ -28,6 +32,38 @@ export default function RoomAvailabilityPage() {
             <Container
                 className="availability-view"
             >
+                <Container className="date-view">
+                    <div className="reservation-date-container">
+                        <div className="check-in">
+                            <label style={{ marginRight: 10 }}>Check-in date:</label>
+                            <DatePicker
+                                selected={checkIn}
+                                onChange={date => setCheckIn(date ?? undefined)}
+                                selectsStart
+                                startDate={checkIn}
+                                endDate={checkOut}
+                                maxDate={checkOut}
+                                dateFormat="yyyy-MM-dd"
+                                className="form-control"
+                                placeholderText="Choose check-in date"
+                            />
+                        </div>
+                        <div className="check-out">
+                            <label style={{ marginRight: 10 }}>Check-out date:</label>
+                            <DatePicker
+                                selected={checkOut}
+                                onChange={date => setCheckOut(date ?? undefined)}
+                                selectsEnd
+                                startDate={checkIn}
+                                endDate={checkOut}
+                                minDate={checkIn}
+                                dateFormat="yyyy-MM-dd"
+                                className="form-control"
+                                placeholderText="Choose check-out date"
+                            />
+                        </div>
+                    </div>
+                </Container>
                 <Container className="rooms-view">
                     <ListGroup>
                         {rooms.map(
@@ -35,14 +71,16 @@ export default function RoomAvailabilityPage() {
                                 <ListGroup.Item
                                     style={{ backgroundColor: "gray", color: "white" }}
                                     key={room.id}
-                                    onClick={() => setSelectedRoom(room)}
+                                    onClick={() => {
+                                        console.log("Selected room:", room);
+                                        setSelectedRoom(room);
+                                    }}
                                     active={selectedRoom?.id === room.id}
                                 >
                                     {room.roomType.name + '\n'}
                                 </ListGroup.Item>
                             )
-                        )
-                        }
+                        )}
                     </ListGroup>
                 </Container>
                 <Container className="rooms-results">
@@ -54,11 +92,11 @@ export default function RoomAvailabilityPage() {
                             >
                                 <h3>Room Information</h3>
                                 <h5>{selectedRoom.roomType.name + '\n'}</h5>
-                                <p>Status: {selectedRoom.roomStatus?.statusName + '\n'}</p>
-                                <p>Description: {selectedRoom.roomStatus?.description + '\n'}</p>
+                                <p>Status: {selectedRoom.roomStatus.statusName + '\n'}</p>
+                                <p>Description: {selectedRoom.roomStatus.description + '\n'}</p>
                                 <p>Capacity: {selectedRoom.roomType.capacity + '\n'}</p>
-                                <p>Room Standard: {selectedRoom.roomType.roomStandard?.name + '\n'}</p>
-                                <p>Room Standard Description: {selectedRoom.roomType.roomStandard?.description + '\n'}</p>
+                                <p>Room Standard: {selectedRoom.roomType.roomStandard.name + '\n'}</p>
+                                <p>Room Standard Description: {selectedRoom.roomType.roomStandard.description + '\n'}</p>
                             </div>
                         ) : <div style={{ color: "orange" }}>
                             "Choose room baddie"

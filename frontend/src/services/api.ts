@@ -50,7 +50,7 @@ export interface RoomStatus {
 
 export interface Room {
   id: string;
-  roomStatus: RoomStatus | null;
+  roomStatus: RoomStatus;
   roomType: RoomType;
   hotel?: Hotel;
 }

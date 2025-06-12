@@ -1,22 +1,72 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from "react";
 import { Nav } from "react-bootstrap";
+import { useNavigate } from 'react-router-dom';
+import { PersonalRegistration, CompanyRegistration, registerCompany, registerPersonal } from '../../services/api';
 
 const RegistrationPage = () => {
     const [activeTab, setActiveTab] = useState("personal");
+    const [error, setError] = useState<string | null>(null);
+    const navigate = useNavigate();
+
+    useEffect(() => {
+
+    }, []);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        const email = (document.getElementById("email") as HTMLInputElement).value;
+        const usernameMail = (document.getElementById("usernameMail") as HTMLInputElement).value;
         const password = (document.getElementById("password") as HTMLInputElement).value;
+        const preferedLanguage = (document.getElementById("language") as HTMLSelectElement).value;
+
         if (activeTab === "personal") {
             const firstName = (document.getElementById("firstName") as HTMLInputElement).value;
             const lastName = (document.getElementById("lastName") as HTMLInputElement).value;
-            console.log("Personal Registration:", { email, password, firstName, lastName });
+            const dateOfBirth = (document.getElementById("dateOfBirth") as HTMLInputElement).value;
+            const gender = (document.getElementById("gender") as HTMLSelectElement).value;
+            // console.log("Personal Registration:", { email, password, firstName, lastName });
+            const personalData: PersonalRegistration = {
+                usernameMail,
+                password,
+                firstName,
+                lastName,
+                dateOfBirth,
+                gender,
+                preferredLanguage: parseInt(preferedLanguage)
+            }
+
+            registerPersonal(personalData)
+                .then(response => {
+                    console.log("Registration successful:", response);
+                    navigate("/login");
+                })
+                .catch(error => {
+                    console.error("Registration failed:", error);
+                    setError("Registration failed. Please try again.");
+                });
+
         } else {
             const companyName = (document.getElementById("companyName") as HTMLInputElement).value;
             const taxId = (document.getElementById("taxId") as HTMLInputElement).value;
-            console.log("Company Registration:", { email, password, companyName, taxId });
+            console.log("Company Registration:", { usernameMail, password, companyName, taxId });
+
+            const companyData: CompanyRegistration = {
+                usernameMail,
+                password,
+                companyName,
+                taxId,
+                preferredLanguage: parseInt(preferedLanguage)
+            }
+
+            registerCompany(companyData)
+                .then(response => {
+                    console.log("Registration successful:", response);
+                    navigate("/login");
+                })
+                .catch(error => {
+                    console.error("Registration failed:", error);
+                    setError("Registration failed. Please try again.");
+                });
         }
     }
     return (
@@ -24,12 +74,21 @@ const RegistrationPage = () => {
             <h2>Registration</h2>
             <form onSubmit={handleSubmit}>
                 <div className="mb-3">
-                    <label htmlFor="email" className="form-label">Email</label>
-                    <input type="email" className="form-control" id="email" required />
+                    <label htmlFor="usernameMail" className="form-label">Email</label>
+                    <input type="email" className="form-control" id="usernameMail" required />
                 </div>
                 <div className="mb-3">
                     <label htmlFor="password" className="form-label">Password</label>
                     <input type="password" className="form-control" id="password" required />
+                </div>
+                <div className="mb-3">
+                    <label htmlFor="language" className="form-label">Preferred Language</label>
+                    <select className="form-select" id="language" defaultValue="en">
+                        <option value="1">English</option>
+                        <option value="2">Deutsch</option>
+                        <option value="3">Français</option>
+                        <option value="4">Español</option>
+                    </select>
                 </div>
                 <Nav
                     variant="tabs"
@@ -56,6 +115,17 @@ const RegistrationPage = () => {
                             <label htmlFor="lastName" className="form-label">Last Name</label>
                             <input type="text" className="form-control" id="lastName" required />
                         </div>
+                        <div className="mb-3">
+                            <label htmlFor="dateOfBirth" className="form-label">Date of Birth</label>
+                            <input type="date" className="form-control" id="dateOfBirth" required />
+                        </div>
+                        <div className="mb-3">
+                            <label htmlFor="gender" className="form-label">Gender</label>
+                            <select className="form-select" id="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
                     </div>
                 )}
                 {activeTab === "company" && (
@@ -72,6 +142,11 @@ const RegistrationPage = () => {
                 )}
                 <button type="submit" className="btn btn-primary">Register</button>
             </form>
+            {error && (
+                <div className="alert alert-danger mt-3" role="alert">
+                    {error}
+                </div>
+            )}
         </div>
     )
 }

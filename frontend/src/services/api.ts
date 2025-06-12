@@ -150,6 +150,29 @@ export interface PriceAnalytics {
   roomType: RoomType;
 }
 
+export interface CompanyRegistration {
+  usernameMail: string;
+  password: string;
+  preferredLanguage: number;
+  companyName: string;
+  taxId: string;
+}
+
+export interface PersonalRegistration {
+  usernameMail: string;
+  password: string;
+  preferredLanguage: number;
+  firstName: string;
+  lastName: string;
+  dateOfBirth: string
+  gender: string;
+}
+
+export interface PreferredLanguage {
+  id: number;
+  name: string;
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -422,6 +445,12 @@ export const updatePaymentMethod = async (id: number, contactInfoType: Omit<Paym
   return response.data;
 };
 
+// PreferredLanguage
+export const getPreferredLanguages = async (): Promise<PreferredLanguage[]> => {
+  const response = await axios.get<PreferredLanguage[]>(`${API_URL}/PreferredLanguage`);
+  return response.data;
+}
+
 //Payment Analytics
 
 export const getPaymentAnalytics = async (): Promise<PaymentAnalytics[]> => {
@@ -433,5 +462,16 @@ export const getPaymentAnalytics = async (): Promise<PaymentAnalytics[]> => {
 
 export async function login(username: string, password: string) {
   const response = await axios.post(`${API_URL}/auth/login`, { username, password });
+  return response.data;
+}
+
+//registration
+export async function registerCompany(data: CompanyRegistration) {
+  const response = await axios.post(`${API_URL}/company`, data);
+  return response.data;
+}
+
+export async function registerPersonal(data: PersonalRegistration) {
+  const response = await axios.post(`${API_URL}/person`, data);
   return response.data;
 }

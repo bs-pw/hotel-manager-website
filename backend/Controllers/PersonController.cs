@@ -54,7 +54,7 @@ public class PersonController : ControllerBase
             UsernameMail = dto.UsernameMail,
             PasswordHash = hashedPassword,
             ClientId = client.Id,
-            UserTypeId = 1 // Client
+            UserTypeId = 3 // Client
         };
 
         _context.app_user.Add(appUser);

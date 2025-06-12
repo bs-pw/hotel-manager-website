@@ -29,8 +29,8 @@ public class ReservationStateChronologyControllerTests
             Id = 1,
             ClientId = 1,
             TotalPrice = 100,
-            StartDate = new DateTime(2025, 6, 1),
-            EndDate = new DateTime(2025, 6, 10),
+            StartDate = new DateOnly(2025, 6, 1),
+            EndDate = new DateOnly(2025, 6, 10),
             NumberOfGuests = 2
         });
         _context.SaveChanges();

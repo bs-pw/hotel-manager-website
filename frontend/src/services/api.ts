@@ -172,6 +172,16 @@ export interface PreferredLanguage {
   languageName: string;
 }
 
+export interface Reservation {
+  id: number;
+  clientId: number;
+  totalPrice: number;
+  client?: Client;
+  startDate: string;
+  endDate: string;
+  numberOfGuests: number;
+}
+
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -478,5 +488,21 @@ export async function registerCompany(data: CompanyRegistration) {
 
 export async function registerPersonal(data: PersonalRegistration) {
   const response = await axios.post(`${API_URL}/person`, data);
+  return response.data;
+}
+
+// Reservation
+export const getReservations = async (): Promise<Reservation[]> => {
+  const response = await axios.get<Reservation[]>(`${API_URL}/reservation`);
+  return response.data;
+}
+
+export const getReservation = async (id: number): Promise<Reservation> => {
+  const response = await axios.get<Reservation>(`${API_URL}/reservation/${id}`);
+  return response.data;
+}
+
+export const getReservationsByClientId = async (clientId: number): Promise<Reservation[]> => {
+  const response = await axios.get<Reservation[]>(`${API_URL}/reservation/by-client/${clientId}`);
   return response.data;
 }

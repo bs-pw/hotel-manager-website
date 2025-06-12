@@ -41,26 +41,9 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         //Additional configuration needed to make composite keys work
-        modelBuilder.Entity<ReservationStateChronology>()
-            .HasKey(e => new { e.ChronologyId, e.ReservationReservationId });
-
-        modelBuilder.Entity<ReservationStateChronology>()
-            .Property(e => e.ChronologyId)
-            .ValueGeneratedOnAdd();
-
-        modelBuilder.Entity<ReservationStateChronology>()
-            .HasOne(e => e.Reservation)
-            .WithMany()
-            .HasForeignKey(e => e.ReservationReservationId)
-            .OnDelete(DeleteBehavior.Cascade);
-
-        modelBuilder.Entity<ReservationStateChronology>()
-            .HasOne(e => e.ReservationState)
-            .WithMany()
-            .HasForeignKey(e => e.ReservationStateStateId)
-            .OnDelete(DeleteBehavior.Cascade);
-
-        
+        modelBuilder.Entity<Room>()
+            .HasKey(r => new { r.Id, r.RoomTypeId });
+            
         modelBuilder.Entity<PriceAnalytics>()
             .HasKey(e => new { e.RoomTypeId, e.Month, e.Year });
 

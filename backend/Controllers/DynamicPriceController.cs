@@ -1,11 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.AspNetCore.Identity;
-using System.Text;
-using Microsoft.Extensions.Configuration;
 using backend.Models;
 using BCrypt.Net;
 

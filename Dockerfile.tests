@@ -10,4 +10,4 @@ COPY . .
 
 WORKDIR "/src/backend.Tests"
 
-ENTRYPOINT ["dotnet", "test", "--logger:console;verbosity=detailed"]
+ENTRYPOINT ["dotnet", "test", "--logger:console;verbosity=minimal"]

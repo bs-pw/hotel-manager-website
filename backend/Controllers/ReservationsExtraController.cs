@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class ReservationsExtraController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<ReservationsExtraController> _logger;
 
-    public ReservationsExtraController(AppDbContext context, ILogger<ReservationsExtraController> logger)
+    public ReservationsExtraController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ReservationsExtra>>> GetReservationExtras()
     {
-        _logger.LogInformation("Getting all Reservations Extras");
         return await _context.reservations_extra
             .Include(r => r.ExtrasType)
             .Include(r => r.Reservation)

@@ -1,7 +1,10 @@
 
-public class DynamicPriceRequest
+namespace backend.Models
 {
-    public int RoomTypeId { get; set; }
-    public DateTime StartDate { get; set; }
-    public DateTime? EndDate { get; set; }
+    public class DynamicPriceRequest
+    {
+        public int RoomTypeId { get; set; }
+        public required DateTime StartDate { get; set; }
+        public required DateTime EndDate { get; set; }
+    }
 }

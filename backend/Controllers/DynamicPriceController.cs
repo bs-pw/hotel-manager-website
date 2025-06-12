@@ -1,93 +1,103 @@
-// using Microsoft.AspNetCore.Mvc;
-// using System.IdentityModel.Tokens.Jwt;
-// using System.Security.Claims;
-// using Microsoft.EntityFrameworkCore;
-// using Microsoft.IdentityModel.Tokens;
-// using Microsoft.AspNetCore.Identity;
-// using System.Text;
-// using Microsoft.Extensions.Configuration;
-// using backend.Models;
-// using BCrypt.Net;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using backend.Models;
+using BCrypt.Net;
 
-// [ApiController]
-// [Route("api/[controller]")]
-// public class DynamicPriceController : ControllerBase
-// {
-//     private readonly IConfiguration _configuration;
-//     private readonly AppDbContext _context;
+[ApiController]
+[Route("api/[controller]")]
+public class DynamicPriceController : ControllerBase
+{
+    private readonly IConfiguration _configuration;
+    private readonly AppDbContext _context;
 
-//     public DynamicPriceController(IConfiguration configuration, AppDbContext appDbContext)
-//     {
-//         _configuration = configuration;
-//         _context = appDbContext;
-//     }
+    public DynamicPriceController(IConfiguration configuration, AppDbContext appDbContext)
+    {
+        _configuration = configuration;
+        _context = appDbContext;
+    }
 
-//     [HttpPost("getDynamicPrice")]
-//     public async Task<IActionResult> GetDynamicPrice([FromBody] DynamicPriceRequest request)
-//     {
-//         var roomTypePrice = await _context.price
-//             .FirstOrDefaultAsync(u => u.RoomTypeId == request.RoomTypeId);
+    [HttpPost("getDynamicPrice")]
+    public async Task<IActionResult> GetDynamicPrice([FromBody] DynamicPriceRequest request)
+    {
+        if (request.EndDate == request.StartDate)
+        {
+            return BadRequest("EndDate must be different from StartDate.");
+        }
 
-//         if (roomTypePrice == null)
-//         {
-//             return NotFound("Base price not found.");
-//         }
+        var roomTypePrice = await _context.price
+            .FirstOrDefaultAsync(u => u.RoomTypeId == request.RoomTypeId);
 
-//         decimal price = 0; 
-//         decimal basePrice = roomTypePrice.PriceValue;
+        if (roomTypePrice == null)
+        {
+            return NotFound("Base price not found.");
+        }
 
-//         var hotelId = await _context.room_type
-//             .Where(rt => rt.Id == request.RoomTypeId)
-//             .Select(rt => rt.HotelId)
-//             .FirstOrDefaultAsync();
+        decimal price = 0; 
+        decimal basePrice = roomTypePrice.PriceValue;
 
-//         if (hotelId == 0)
-//         {
-//             return NotFound("Hotel not found for given RoomType.");
-//         }
+        var hotelId = await _context.room_type
+            .Where(rt => rt.Id == request.RoomTypeId)
+            .Select(rt => rt.HotelId)
+            .FirstOrDefaultAsync();
 
-//         var totalDays = ((TimeSpan)(request.EndDate - request.StartDate)).Days + 1;
+        if (hotelId == 0)
+        {
+            return NotFound("Hotel not found for given RoomType.");
+        }
+        int totalDays;
+        totalDays = (request.EndDate - request.StartDate).Days + 1;
 
-//         // Occupancy
-//         for (var day = 0; day < totalDays; day++)
-//         {
-//             var currentDate = request.StartDate.AddDays(day);
+        // Occupancy
+        bool weekendAdjusted = false;
 
-//             var occupancyResult = await _context
-//                 .Database
-//                 .SqlQuery<HotelOccupancyResult>($"SELECT hotel_occupancy({hotelId}, {request.StartDate:yyyy-MM-dd}::DATE) AS hotel_occupancy")
-//                 .AsNoTracking()
-//                 .FirstOrDefaultAsync();
-//             var occupancyRate = occupancyResult?.hotel_occupancy ?? 0;
+        for (var day = 0; day < totalDays; day++)
+        {
+            var currentDate = request.StartDate.AddDays(day);
+            int occupancyRate = 0;
+            try
+            {
+                var occupancyResult = await _context
+                .Database
+                .SqlQuery<HotelOccupancyResult>($"SELECT hotel_occupancy({hotelId}, {currentDate:yyyy-MM-dd}::DATE) AS hotel_occupancy")
+                .AsNoTracking()
+                .FirstOrDefaultAsync();
+                occupancyRate = (int)(occupancyResult?.hotel_occupancy ?? 0);
+            }
+            catch
+            {
+                occupancyRate = 0;
+            }
 
-//             if (occupancyRate >= 80)
-//             {
-//                 price += basePrice * 1.25m;
-//             }
-//             else if (occupancyRate >= 50)
-//             {
-//                 price += basePrice * 1.10m;
-//             }
-//             else
-//             {
-//                 price += basePrice;
-//             }
-//         }
+            if (occupancyRate >= 80)
+            {
+            price += basePrice * 1.25m;
+            }
+            else if (occupancyRate >= 50)
+            {
+            price += basePrice * 1.10m;
+            }
+            else
+            {
+            price += basePrice;
+            }
 
-//         // Weekend
-//         if (currentDate.DayOfWeek == DayOfWeek.Friday || currentDate.DayOfWeek == DayOfWeek.Saturday)
-//         {
-//             price += basePrice * 1.15m;
-//         }
+            // działa inaczej, ale wcześniej w ogóle nie działało, xd 
+            if (!weekendAdjusted && (currentDate.DayOfWeek == DayOfWeek.Friday || currentDate.DayOfWeek == DayOfWeek.Saturday))
+            {
+                price += basePrice * 1.15m;
+                weekendAdjusted = true;
+            }
+        }
 
-//         // Summer
-//         if (request.StartDate.Month >= 6 && request.StartDate.Month <= 9)
-//         {
-//             price *= 1.20m;
-//         }
 
-//         price = Math.Round(price, 2);
+        // Summer
+        if (request.StartDate.Month >= 6 && request.StartDate.Month <= 9)
+        {
+            price *= 1.20m;
+        }
 
-//         return Ok(price);
-//     }
-// }
+        price = Math.Round(price, 2);
+
+        return Ok(price);
+    }
+}

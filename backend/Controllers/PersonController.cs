@@ -10,18 +10,15 @@ namespace backend.Controllers;
 public class PersonController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<PersonController> _logger;
 
-    public PersonController(AppDbContext context, ILogger<PersonController> logger)
+    public PersonController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Person>>> GetPersons()
     {
-        _logger.LogInformation("Getting all Persons");
         return await _context.person_t
             .Include(a => a.Client).ToListAsync();
     }
@@ -45,7 +42,7 @@ public class PersonController : ControllerBase
     {
         Client client = new()
         {
-            PreferredLanguage = dto.PreferredLanguage
+            PreferredLanguageId = dto.PreferredLanguage
         };
 
         _context.client_t.Add(client);
@@ -57,7 +54,7 @@ public class PersonController : ControllerBase
             UsernameMail = dto.UsernameMail,
             PasswordHash = hashedPassword,
             ClientId = client.Id,
-            UserTypeId = 1 // Client
+            UserTypeId = 3 // Client
         };
 
         _context.app_user.Add(appUser);

@@ -9,24 +9,21 @@ namespace backend.Controllers;
 public class ReservationController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<ReservationController> _logger;
 
-    public ReservationController(AppDbContext context, ILogger<ReservationController> logger)
+    public ReservationController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Reservation>>> GetReservations()
     {
-        _logger.LogInformation("Getting all Reservations Types");
         return await _context.reservation
             .ToListAsync();
     }
     
     [HttpGet("{id}")]
-    public async Task<ActionResult<Reservation>> GetReservation(int id)
+    public async Task<ActionResult<Reservation>> GetReservation(long id)
     {
         var reservation = await _context.reservation
             .FirstOrDefaultAsync(u => u.Id == id);
@@ -57,7 +54,7 @@ public class ReservationController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteReservation(int id)
+    public async Task<IActionResult> DeleteReservation(long id)
     {
         var reservation = await _context.reservation.FindAsync(id);
         if (reservation == null)
@@ -72,7 +69,7 @@ public class ReservationController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateReservation(int id, CreateReservationDto dto)
+    public async Task<IActionResult> UpdateReservation(long id, CreateReservationDto dto)
     {
         var reservation = await _context.reservation.FindAsync(id);
         if (reservation == null)

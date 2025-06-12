@@ -14,10 +14,11 @@ export default function RoomAvailabilityPage() {
     useEffect(() => {
         async function fetchRoomTypes() {
             try {
-                const response = await axios.get((`/api/room`))
-                setRooms(response.data)
+                const response = await axios.get((`/api/room`));
+                console.log("API response:", response.data);
+                setRooms(Array.isArray(response.data) ? response.data : []);
             } catch (err) {
-                console.error(err)
+                console.error(err);
             }
         }
         fetchRoomTypes()
@@ -35,14 +36,16 @@ export default function RoomAvailabilityPage() {
                                 <ListGroup.Item
                                     style={{ backgroundColor: "gray", color: "white" }}
                                     key={room.id}
-                                    onClick={() => setSelectedRoom(room)}
+                                    onClick={() => {
+                                        console.log("Selected room:", room);
+                                        setSelectedRoom(room);
+                                    }}
                                     active={selectedRoom?.id === room.id}
                                 >
                                     {room.roomType.name + '\n'}
                                 </ListGroup.Item>
                             )
-                        )
-                        }
+                        )}
                     </ListGroup>
                 </Container>
                 <Container className="rooms-results">
@@ -54,11 +57,11 @@ export default function RoomAvailabilityPage() {
                             >
                                 <h3>Room Information</h3>
                                 <h5>{selectedRoom.roomType.name + '\n'}</h5>
-                                <p>Status: {selectedRoom.roomStatus?.statusName + '\n'}</p>
-                                <p>Description: {selectedRoom.roomStatus?.description + '\n'}</p>
+                                <p>Status: {selectedRoom.roomStatus.statusName + '\n'}</p>
+                                <p>Description: {selectedRoom.roomStatus.description + '\n'}</p>
                                 <p>Capacity: {selectedRoom.roomType.capacity + '\n'}</p>
-                                <p>Room Standard: {selectedRoom.roomType.roomStandard?.name + '\n'}</p>
-                                <p>Room Standard Description: {selectedRoom.roomType.roomStandard?.description + '\n'}</p>
+                                <p>Room Standard: {selectedRoom.roomType.roomStandard.name + '\n'}</p>
+                                <p>Room Standard Description: {selectedRoom.roomType.roomStandard.description + '\n'}</p>
                             </div>
                         ) : <div style={{ color: "orange" }}>
                             "Choose room baddie"

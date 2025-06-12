@@ -16,8 +16,8 @@ const HotelRoomPage = () => {
             try {
                 if (hotelId) {
                     const data = await getRoomsByHotelId(hotelId);
-
                     setDisplayRooms(data.map((room) => {
+                        if (!room.roomType) throw new Error('Room type is missing');
                         return {
                             id: room.id,
                             roomType_name: room.roomType.name,

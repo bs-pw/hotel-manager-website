@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Company } from '../../../../services/api';
 import { getCompanies } from '../../../../services/api';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import List from '../../../../components/common/List';
 
 const CompanyClientListPage = () => {

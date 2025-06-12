@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import type { Company, Person } from '../../../../services/api';
-import { getCompanies, getPersons } from '../../../../services/api';
-import { Link, useNavigate } from 'react-router-dom';
+import type { Person } from '../../../../services/api';
+import { getPersons } from '../../../../services/api';
+import { useNavigate } from 'react-router-dom';
 import List from '../../../../components/common/List';
 
 const PrivateClientListPage = () => {

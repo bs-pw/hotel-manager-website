@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getHotel, createHotel, updateHotel, Hotel, Room, RoomStatus, RoomType, getRoomStatus, getRoomTypes, getRoom, updateRoom, createRoom } from '../../../../services/api';
+import { Room, RoomStatus, RoomType, getRoomStatus, getRoomTypes, getRoom, updateRoom, createRoom } from '../../../../services/api';
 import FormInput from '../../../../components/common/FormInput';
-import FormTextarea from '../../../../components/common/FormTextarea';
 
 const HotelRoomFormPage = () => {
     const [room, setRoom] = useState<Room | null>(null);

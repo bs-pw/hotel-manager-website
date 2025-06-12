@@ -20,6 +20,7 @@ public class RoomController : ControllerBase
     {
         return await _context.room
             .Include(r => r.RoomType)
+            .Include(r => r.RoomStatus)
             .Include(r => r.RoomType.RoomStandard)
             .Include(r => r.RoomType.Hotel)
             .ToListAsync();

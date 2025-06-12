@@ -19,6 +19,11 @@ public class DynamicPriceController : ControllerBase
     [HttpPost("getDynamicPrice")]
     public async Task<IActionResult> GetDynamicPrice([FromBody] DynamicPriceRequest request)
     {
+        if (request.EndDate == request.StartDate)
+        {
+            return BadRequest("EndDate must be different from StartDate.");
+        }
+
         var roomTypePrice = await _context.price
             .FirstOrDefaultAsync(u => u.RoomTypeId == request.RoomTypeId);
 
@@ -40,14 +45,7 @@ public class DynamicPriceController : ControllerBase
             return NotFound("Hotel not found for given RoomType.");
         }
         int totalDays;
-        if (request.EndDate != request.StartDate)
-        {
-            totalDays = (request.EndDate - request.StartDate).Days + 1;
-        }
-        else
-        {
-            return BadRequest("EndDate must be different from StartDate.");
-        }
+        totalDays = (request.EndDate - request.StartDate).Days + 1;
 
         // Occupancy
         bool weekendAdjusted = false;
@@ -55,13 +53,20 @@ public class DynamicPriceController : ControllerBase
         for (var day = 0; day < totalDays; day++)
         {
             var currentDate = request.StartDate.AddDays(day);
-
-            var occupancyResult = await _context
-            .Database
-            .SqlQuery<HotelOccupancyResult>($"SELECT hotel_occupancy({hotelId}, {currentDate:yyyy-MM-dd}::DATE) AS hotel_occupancy")
-            .AsNoTracking()
-            .FirstOrDefaultAsync();
-            var occupancyRate = occupancyResult?.hotel_occupancy ?? 0;
+            int occupancyRate = 0;
+            try
+            {
+                var occupancyResult = await _context
+                .Database
+                .SqlQuery<HotelOccupancyResult>($"SELECT hotel_occupancy({hotelId}, {currentDate:yyyy-MM-dd}::DATE) AS hotel_occupancy")
+                .AsNoTracking()
+                .FirstOrDefaultAsync();
+                occupancyRate = (int)(occupancyResult?.hotel_occupancy ?? 0);
+            }
+            catch
+            {
+                occupancyRate = 0;
+            }
 
             if (occupancyRate >= 80)
             {

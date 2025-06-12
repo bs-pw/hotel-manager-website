@@ -97,7 +97,10 @@ public class AppUserController : ControllerBase
             ClientId = dto.ClientId,
             UserTypeId = dto.UserTypeId
         };
-
+        if (await _context.app_user.AnyAsync(u => u.UsernameMail == dto.UsernameMail))
+        {
+            return Conflict("UsernameMail already exists.");
+        }
         _context.app_user.Add(user);
         await _context.SaveChangesAsync();
 

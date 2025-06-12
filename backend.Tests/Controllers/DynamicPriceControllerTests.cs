@@ -24,9 +24,6 @@ public class DynamicPriceControllerTests
 
         _context = new AppDbContext(options);
 
-        // Dodaj przykładowe dane
-        _context.price.Add(new Price { Id = 1, RoomTypeId = 1, PriceValue = 100 });
-        _context.room_type.Add(new RoomType { Id = 1, HotelId = 1, Capacity = 2, Name = "Standard", RoomStandardId = 1 });
         _context.hotel.Add(new Hotel
         {
             Id = 1,
@@ -41,6 +38,10 @@ public class DynamicPriceControllerTests
             Email = "test@test.pl",
             Description = ""
         });
+        _context.room_standard.Add(new RoomStandard { Id = 1, Name = "Deluxe", Description = "" });
+        _context.room_type.Add(new RoomType { Id = 1, HotelId = 1, Capacity = 2, Name = "Standard", RoomStandardId = 1 });
+        _context.price.Add(new Price { Id = 1, RoomTypeId = 1, PriceValue = 100 });
+
         _context.SaveChanges();
 
         var configuration = new Mock<IConfiguration>().Object;
@@ -53,13 +54,13 @@ public class DynamicPriceControllerTests
         _context.Dispose();
     }
 
-    [TearDown]
-    public void TearDown()
-    {
-        _context.price.RemoveRange(_context.price);
-        _context.room_type.RemoveRange(_context.room_type);
-        _context.SaveChanges();
-    }
+    // [TearDown]
+    // public void TearDown()
+    // {
+    //     _context.price.RemoveRange(_context.price);
+    //     _context.room_type.RemoveRange(_context.room_type);
+    //     _context.SaveChanges();
+    // }
 
     [Test]
     public async Task GetDynamicPrice_ReturnsNotFound_WhenBasePriceNotFound()

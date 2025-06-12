@@ -17,7 +17,7 @@ public class Price
     public decimal PriceValue { get; set; }
 
     [Column("valid_from")]
-    public DateTime StartDate { get; set; }
+    public DateTime? StartDate { get; set; }
 
     [Column("valid_to")]
     public DateTime? EndDate { get; set; }

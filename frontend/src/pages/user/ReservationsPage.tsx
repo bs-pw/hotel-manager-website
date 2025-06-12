@@ -1,16 +1,9 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
 import { useEffect, useState } from "react";
 import "react-datepicker/dist/react-datepicker.css";
 import { Container } from "react-bootstrap";
-import { jwtDecode } from "jwt-decode";
 import FormTextarea from "../../components/common/FormTextarea";
-
-
-type JwtPayload = {
-    "http://schemas.microsoft.com/ws/2008/06/identity/claims/nameidentifier"?: string;
-};
-
+import { getAppUserId } from "../../services/jwtUtils";
 
 export default function ReservationsPage() {
     const location = useLocation();
@@ -20,20 +13,7 @@ export default function ReservationsPage() {
     const [userData, setUserData] = useState<any>(null)
 
     useEffect(() => {
-        const token = localStorage.getItem("token");
-        if (token) {
-            try {
-                const payload = jwtDecode<JwtPayload>(token);
-                const userId = payload["http://schemas.microsoft.com/ws/2008/06/identity/claims/nameidentifier"];
-                if (userId) {
-                    axios.get(`/api/client/${userId}`)
-                        .then(res => setUserData(res.data))
-                        .catch(() => setUserData(null));
-                }
-            } catch (e) {
-                setUserData(null);
-            }
-        }
+        getAppUserId();
     }, []);
 
     const [reservationType, setReservationType] = useState<"person" | "company">("person")

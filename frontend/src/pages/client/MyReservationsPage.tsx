@@ -1,25 +1,56 @@
 import { useEffect, useState } from 'react'
-import { getReservationsByClientId, Reservation } from '../../services/api'
+import { getAppUser, getReservationsByClientId, Reservation } from '../../services/api'
+import { getAppUserId } from '../../services/jwtUtils'
 
 const MyReservationsPage = () => {
     const [reservations, setReservations] = useState<Reservation[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null);
-    const userId = 1 // Replace with actual user ID from JWT
+    const [clientId, setClientId] = useState<number>(0)
+    const token = localStorage.getItem('token')
+
+    useEffect(() => {
+        const getJWTAppUser = () => {
+            const appUserId = getAppUserId(token)
+            if (!appUserId) {
+                throw new Error('No user ID found')
+            }
+            return appUserId
+        }
+
+        const fetchAppUser = async () => {
+            try {
+                const appUserId = getJWTAppUser()
+                const user = await getAppUser(appUserId)
+                setClientId(user.id)
+            } catch (err) {
+                setError('Failed to fetch user data')
+                setLoading(false)
+                console.error(err)
+            }
+        }
+
+        fetchAppUser()
+    }, [token])
 
     useEffect(() => {
         const fetchReservations = async () => {
+            if (!clientId) return;
             try {
-                const data = await getReservationsByClientId(userId)
-                setReservations(data)
+                const reservationsData = await getReservationsByClientId(clientId)
+                setReservations(reservationsData)
                 setLoading(false)
             } catch (err) {
-                setError('Failed to fetch')
+                setError('Failed to fetch reservations')
                 setLoading(false)
+                console.error(err)
             }
         }
-        fetchReservations()
-    }, [userId])
+
+        if (clientId) {
+            fetchReservations()
+        }
+    }, [clientId])
 
     if (loading) {
         return <div>Loading...</div>

@@ -40,7 +40,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
 <dataTypeSize>16 CHAR</dataTypeSize>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>16 CHAR,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="client_id" id="82C054C0-6DE7-70ED-5E51-B42FBE1D5191">
 <createdBy>bytar</createdBy>

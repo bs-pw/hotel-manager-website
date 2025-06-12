@@ -8,6 +8,20 @@
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
 <columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Client_T_client_id" id="F160F9D0-7900-E613-2400-B0912FA741BD">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-04 14:05:07 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="F4CBFE4C-9752-41A7-A49A-5204DECBC0BE" referredColumn="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C"/>
+</associations>
+</Column>
 <Column name="year" id="EF7BB655-63F5-138F-BE1E-2F7C261AC54A">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-26 20:16:57 UTC</createdTime>
@@ -65,6 +79,18 @@
 <indexColumnUsage>
 <colUsage columnID="187E64E5-7566-106D-9003-46DFE81F751E"/>
 <colUsage columnID="EF7BB655-63F5-138F-BE1E-2F7C261AC54A"/>
+<colUsage columnID="F160F9D0-7900-E613-2400-B0912FA741BD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C934CD06-8C88-35C3-5EAE-194FFA919C6B" name="Client_analytics_Client_T_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-04 14:05:07 UTC</createdTime>
+<generatorID>C39962CD-E939-6FBD-4BDE-5D7EB8A16C6B</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F160F9D0-7900-E613-2400-B0912FA741BD"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

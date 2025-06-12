@@ -36,6 +36,7 @@
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
 <referedAttribute>3B47EB4F-B709-4080-9E8E-AC84F894BA4A</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
@@ -67,6 +68,18 @@
 <Attribute name="number_of_guests" id="4D47785C-7FC4-D42A-7BC5-871BC9B2059B">
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-04 14:14:53 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="total_price" id="96A49CE8-D4D7-A04A-199D-599E10B9A211">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-12 01:06:11 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>

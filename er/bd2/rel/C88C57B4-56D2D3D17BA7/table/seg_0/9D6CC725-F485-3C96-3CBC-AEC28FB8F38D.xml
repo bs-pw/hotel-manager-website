@@ -70,7 +70,6 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="2F61A58D-604C-38A0-6F0E-F0A132B8680A"/>
-<colUsage columnID="017C25F6-65B0-91BE-0314-69C0061B5413"/>
 </indexColumnUsage>
 </ind_PK_UK>
 <ind_PK_UK id="A49A872B-9ED1-11C0-479F-10741CDC7B49" name="Reservation_state_chonology_Reservation_FK">

@@ -8,7 +8,10 @@ public class Client
     public int Id { get; set; }
 
     [Column("preferred_language_language_id")]
-    public int PreferredLanguage { get; set; }
+    public int PreferredLanguageId { get; set; }
+
+    [ForeignKey("PreferredLanguageId")]
+    public PreferredLanguage Language { get; set; } = null!;
 }
 
 public class CreateClientDto

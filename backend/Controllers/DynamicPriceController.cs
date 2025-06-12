@@ -45,8 +45,15 @@ public class DynamicPriceController : ControllerBase
         {
             return NotFound("Hotel not found for given RoomType.");
         }
-
-        var totalDays = ((TimeSpan)(request.EndDate - request.StartDate)).Days + 1;
+        int totalDays;
+        if (request.EndDate != request.StartDate)
+        {
+            totalDays = (request.EndDate - request.StartDate).Days + 1;
+        }
+        else
+        {
+            return BadRequest("EndDate must be different from StartDate.");
+        }
 
         // Occupancy
         bool weekendAdjusted = false;

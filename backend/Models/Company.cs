@@ -13,7 +13,7 @@ public class Company
     public string CompanyName { get; set; } = null!;
 
     [Column("tax_id")]
-    public string TaxId { get; set; }
+    public required string TaxId { get; set; } = null!;
 
     [ForeignKey("Id")]
     public virtual Client Client { get; set; } = null!;
@@ -25,7 +25,7 @@ public class CreateCompanyDto
     public string Password { get; set; } = null!;
     public int PreferredLanguage { get; set; }
     public string CompanyName { get; set; } = null!;
-    public string TaxId { get; set; }
+    public string TaxId { get; set; } = null!;
 }
 
 public class UpdateCompanyDto

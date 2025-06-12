@@ -25,10 +25,10 @@ public class AppUser
     public int UserTypeId { get; set; }
 
     [ForeignKey("EmployeeId")]
-    public virtual Employee Employee { get; set; }
+    public virtual Employee Employee { get; set; } = null!;
 
     [ForeignKey("ClientId")]
-    public virtual Client Client { get; set; }
+    public virtual Client Client { get; set; } = null!;
 
     [ForeignKey("UserTypeId")]
     public virtual UserType UserType { get; set; } = null!;
@@ -54,8 +54,8 @@ public class UpdateAppUserDto
 
 public class ChangePasswordDto
 {
-    public string OldPassword { get; set; }
-    public string NewPassword { get; set; }
+    public string OldPassword { get; set; } = null!;
+    public string NewPassword { get; set; } = null!;
 }
 
 public class NoPasswordAppUserDto
@@ -65,7 +65,7 @@ public class NoPasswordAppUserDto
     public int? EmployeeId { get; set; }
     public int? ClientId { get; set; }
     public int UserTypeId { get; set; }
-    public virtual Employee Employee { get; set; }
-    public virtual Client Client { get; set; }
+    public virtual Employee Employee { get; set; } = null!;
+    public virtual Client Client { get; set; } = null!;
     public virtual UserType UserType { get; set; } = null!;
 }

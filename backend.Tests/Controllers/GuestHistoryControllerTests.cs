@@ -22,7 +22,7 @@ public class GuestHistoryControllerTests
 
         _context = new AppDbContext(options);
 
-        _context.client_t.Add(new Client { Id = 1, PreferredLanguage = 1 });
+        _context.client_t.Add(new Client { Id = 1, PreferredLanguageId = 1 });
         _context.room_standard.Add(new RoomStandard { Id = 1, Name = "Standard", Description = "Standard room" });
         _context.hotel.Add(new Hotel { Id = 1, Name = "Test Hotel", Category = "3-star", Country = "PL", Address = "ul. Testowa 1", PostalCode = "00-000", CheckInTime = new TimeOnly(14,0), CheckOutTime = new TimeOnly(11,0), PhoneNumber = "123", Email = "test@test.pl", Description = "" });
         _context.room_type.Add(new RoomType { Id = 1, HotelId = 1, Capacity = 2, Name = "Standard", RoomStandardId = 1 });

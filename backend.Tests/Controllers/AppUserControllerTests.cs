@@ -27,7 +27,7 @@ public class AppUserControllerTests
         _context.user_type.Add(new UserType { Id = 3, Name = "client" });
 
         _context.employee.Add(new Employee { Id = 1, FirstName = "Jan", LastName = "Kowalski" });
-        _context.client_t.Add(new Client { Id = 1, PreferredLanguage = 1 });
+        _context.client_t.Add(new Client { Id = 1, PreferredLanguageId = 1 });
 
         _context.SaveChanges();
 

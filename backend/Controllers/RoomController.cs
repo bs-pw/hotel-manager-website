@@ -57,11 +57,6 @@ public class RoomController : ControllerBase
             .Where(r => r.RoomType.HotelId == hotelIdInt)
             .ToListAsync();
 
-        if (rooms == null || !rooms.Any())
-        {
-            return NotFound();
-        }
-
         return Ok(rooms);
     }
 

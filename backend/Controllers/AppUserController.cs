@@ -16,7 +16,7 @@ public class AppUserController : ControllerBase
         _context = context;
     }
 
-    // [Authorize(Roles = "admin")]
+    [Authorize(Roles = "admin")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<NoPasswordAppUserDto>>> GetAppUsers()
     {
@@ -28,8 +28,33 @@ public class AppUserController : ControllerBase
 
         return Ok(users.Select(MapToNoPasswordAppUserDto));
     }
+    [HttpGet("me/{id}")]
+    public async Task<ActionResult<NoPasswordAppUserDto>> GetMyAppUser(long id)
+    {
+        var currentUserIdClaim = User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.NameIdentifier);
+        var isAdmin = User.IsInRole("admin");
 
-    // [Authorize(Roles = "admin")]
+        if (!isAdmin)
+        {
+            if (currentUserIdClaim == null || !long.TryParse(currentUserIdClaim.Value, out var currentUserId) || currentUserId != id)
+            {
+                return Unauthorized();
+            }
+        }
+
+        var user = await _context.app_user
+            .Include(u => u.Employee)
+            .Include(u => u.Client)
+            .Include(u => u.UserType)
+            .FirstOrDefaultAsync(u => u.Id == id);
+
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(MapToNoPasswordAppUserDto(user));
+    }
     [HttpGet("{id}")]
     public async Task<ActionResult<NoPasswordAppUserDto>> GetAppUser(int id)
     {
@@ -97,7 +122,10 @@ public class AppUserController : ControllerBase
             ClientId = dto.ClientId,
             UserTypeId = dto.UserTypeId
         };
-
+        if (await _context.app_user.AnyAsync(u => u.UsernameMail == dto.UsernameMail))
+        {
+            return Conflict("UsernameMail already exists.");
+        }
         _context.app_user.Add(user);
         await _context.SaveChangesAsync();
 

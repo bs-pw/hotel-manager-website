@@ -24,13 +24,13 @@ public class ReservationStateChronologyController : ControllerBase
             .ToListAsync();
     }
 
-    [HttpGet("{chronologyId}/{reservationId}")]
-    public async Task<ActionResult<ReservationStateChronology>> GetReservationStateChronology(int chronologyId, long reservationId)
+    [HttpGet("{chronologyId}")]
+    public async Task<ActionResult<ReservationStateChronology>> GetReservationStateChronology(long chronologyId)
     {
         var chronology = await _context.reservation_state_chronology
             .Include(r => r.Reservation)
             .Include(r => r.ReservationState)
-            .FirstOrDefaultAsync(r => r.ChronologyId == chronologyId && r.ReservationReservationId == reservationId);
+            .FirstOrDefaultAsync(r => r.ChronologyId == chronologyId);
 
         if (chronology == null)
             return NotFound();
@@ -51,18 +51,19 @@ public class ReservationStateChronologyController : ControllerBase
         _context.reservation_state_chronology.Add(chronology);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(GetReservationStateChronologies), new { id = chronology.ChronologyId }, chronology);
+        return CreatedAtAction(nameof(GetReservationStateChronology), new { chronologyId = chronology.ChronologyId }, chronology);
     }
 
-    [HttpPut("{chronologyId}/{reservationId}")]
-    public async Task<IActionResult> UpdateReservationStateChronology(int chronologyId, long reservationId, CreateReservationStateChronologyDto dto)
+    [HttpPut("{chronologyId}")]
+    public async Task<IActionResult> UpdateReservationStateChronology(long chronologyId, CreateReservationStateChronologyDto dto)
     {
         var chronology = await _context.reservation_state_chronology
-            .FirstOrDefaultAsync(r => r.ChronologyId == chronologyId && r.ReservationReservationId == reservationId);
+            .FirstOrDefaultAsync(r => r.ChronologyId == chronologyId);
 
         if (chronology == null)
             return NotFound();
 
+        chronology.ReservationReservationId = dto.ReservationReservationId;
         chronology.ReservationStateStateId = dto.ReservationStateStateId;
         chronology.Date = dto.Date;
 
@@ -72,11 +73,11 @@ public class ReservationStateChronologyController : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{chronologyId}/{reservationId}")]
-    public async Task<IActionResult> DeleteReservationStateChronology(int chronologyId, long reservationId)
+    [HttpDelete("{chronologyId}")]
+    public async Task<IActionResult> DeleteReservationStateChronology(long chronologyId)
     {
         var chronology = await _context.reservation_state_chronology
-            .FirstOrDefaultAsync(r => r.ChronologyId == chronologyId && r.ReservationReservationId == reservationId);
+            .FirstOrDefaultAsync(r => r.ChronologyId == chronologyId);
 
         if (chronology == null)
             return NotFound();

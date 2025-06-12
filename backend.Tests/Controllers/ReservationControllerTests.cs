@@ -22,7 +22,7 @@ public class ReservationControllerTests
 
         _context = new AppDbContext(options);
 
-        _context.client_t.Add(new Client { Id = 1, PreferredLanguage = 1 });
+        _context.client_t.Add(new Client { Id = 1, PreferredLanguageId = 1 });
         _context.SaveChanges();
 
         _controller = new ReservationController(_context);

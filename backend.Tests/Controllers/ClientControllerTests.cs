@@ -97,7 +97,7 @@ public class ClientControllerTests
         var createdResult = result.Result as CreatedAtActionResult;
         var client = createdResult!.Value as Client;
 
-        Assert.That(client!.PreferredLanguage, Is.EqualTo(dto.PreferredLanguage));
+        Assert.That(client!.PreferredLanguageId, Is.EqualTo(dto.PreferredLanguage));
 
         var savedClient = await _context.client_t.FirstOrDefaultAsync(c => c.Id == client.Id);
         Assert.That(savedClient, Is.Not.Null);
@@ -126,7 +126,7 @@ public class ClientControllerTests
         Assert.That(result, Is.TypeOf<NoContentResult>());
 
         var updatedClient = await _context.client_t.FindAsync(createdClient.Id);
-        Assert.That(updatedClient!.PreferredLanguage, Is.EqualTo(dto.PreferredLanguage));
+        Assert.That(updatedClient!.PreferredLanguageId, Is.EqualTo(dto.PreferredLanguage));
     }
 
     [Test]

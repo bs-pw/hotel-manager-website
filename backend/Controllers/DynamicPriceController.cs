@@ -1,11 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.AspNetCore.Identity;
-using System.Text;
-using Microsoft.Extensions.Configuration;
 using backend.Models;
 using BCrypt.Net;
 
@@ -25,6 +19,11 @@ public class DynamicPriceController : ControllerBase
     [HttpPost("getDynamicPrice")]
     public async Task<IActionResult> GetDynamicPrice([FromBody] DynamicPriceRequest request)
     {
+        if (request.EndDate == request.StartDate)
+        {
+            return BadRequest("EndDate must be different from StartDate.");
+        }
+
         var roomTypePrice = await _context.price
             .FirstOrDefaultAsync(u => u.RoomTypeId == request.RoomTypeId);
 
@@ -45,8 +44,8 @@ public class DynamicPriceController : ControllerBase
         {
             return NotFound("Hotel not found for given RoomType.");
         }
-
-        var totalDays = ((TimeSpan)(request.EndDate - request.StartDate)).Days + 1;
+        int totalDays;
+        totalDays = (request.EndDate - request.StartDate).Days + 1;
 
         // Occupancy
         bool weekendAdjusted = false;
@@ -54,13 +53,20 @@ public class DynamicPriceController : ControllerBase
         for (var day = 0; day < totalDays; day++)
         {
             var currentDate = request.StartDate.AddDays(day);
-
-            var occupancyResult = await _context
-            .Database
-            .SqlQuery<HotelOccupancyResult>($"SELECT hotel_occupancy({hotelId}, {currentDate:yyyy-MM-dd}::DATE) AS hotel_occupancy")
-            .AsNoTracking()
-            .FirstOrDefaultAsync();
-            var occupancyRate = occupancyResult?.hotel_occupancy ?? 0;
+            int occupancyRate = 0;
+            try
+            {
+                var occupancyResult = await _context
+                .Database
+                .SqlQuery<HotelOccupancyResult>($"SELECT hotel_occupancy({hotelId}, {currentDate:yyyy-MM-dd}::DATE) AS hotel_occupancy")
+                .AsNoTracking()
+                .FirstOrDefaultAsync();
+                occupancyRate = (int)(occupancyResult?.hotel_occupancy ?? 0);
+            }
+            catch
+            {
+                occupancyRate = 0;
+            }
 
             if (occupancyRate >= 80)
             {

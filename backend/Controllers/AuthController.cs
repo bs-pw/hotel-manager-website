@@ -48,20 +48,21 @@ public class AuthController : ControllerBase
             _ => "unknown"
         };
 
-        var token = GenerateJwtToken(user.UsernameMail, role);
+        var token = GenerateJwtToken(user.UsernameMail, role, user.Id.ToString());
         return Ok(new { token });
     }
 
-    private string GenerateJwtToken(string username, string role)
+    private string GenerateJwtToken(string username, string role, string id)
     {
         var claims = new[]
         {
             new Claim(ClaimTypes.Name, username),
-            new Claim(ClaimTypes.Role, role)
+            new Claim(ClaimTypes.Role, role),
+            new Claim(ClaimTypes.NameIdentifier, id)
         };
 
         var key = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(_configuration["Jwt:Key"])
+            Encoding.UTF8.GetBytes(_configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key is not configured"))
         );
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 

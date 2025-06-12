@@ -47,7 +47,7 @@ public class ClientController : ControllerBase
     {
         Client client = new()
         {
-            PreferredLanguage = dto.PreferredLanguage
+            PreferredLanguageId = dto.PreferredLanguage
         };
 
         _context.client_t.Add(client);
@@ -94,7 +94,7 @@ public class ClientController : ControllerBase
             return NotFound();
         }
 
-        client.PreferredLanguage = dto.PreferredLanguage;
+        client.PreferredLanguageId = dto.PreferredLanguage;
 
         _context.client_t.Update(client);
         await _context.SaveChangesAsync();

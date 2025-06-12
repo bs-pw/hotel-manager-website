@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class RoomStandardController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<RoomStandardController> _logger;
 
-    public RoomStandardController(AppDbContext context, ILogger<RoomStandardController> logger)
+    public RoomStandardController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<RoomStandard>>> GetRoomStandards()
     {
-        _logger.LogInformation("Getting all Room Standards");
         return await _context.room_standard.ToListAsync();
     }
     

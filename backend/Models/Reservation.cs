@@ -17,10 +17,10 @@ public class Reservation
     public Client Client { get; set; } = null!;
 
     [Column("start_date")]
-    public DateTime StartDate { get; set; }
+    public DateOnly StartDate { get; set; }
 
     [Column("end_date")]
-    public DateTime EndDate { get; set; }
+    public DateOnly EndDate { get; set; }
 
     [Column("number_of_guests")]
     public int NumberOfGuests { get; set; }
@@ -30,7 +30,7 @@ public class CreateReservationDto
 {
     public int ClientId { get; set; }
     public decimal TotalPrice { get; set; }
-    public DateTime StartDate { get; set; }
-    public DateTime EndDate { get; set; }
+    public DateOnly StartDate { get; set; }
+    public DateOnly EndDate { get; set; }
     public int NumberOfGuests { get; set; }
 }

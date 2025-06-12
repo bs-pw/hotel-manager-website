@@ -5,6 +5,7 @@ namespace backend.Models;
 
 public class ReservationStateChronology
 {
+    [Key]
     [Column("chronology_id")]
     public long ChronologyId { get; set; }
 

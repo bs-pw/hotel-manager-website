@@ -47,7 +47,7 @@ public class CompanyController : ControllerBase
     {
         Client client = new()
         {
-            PreferredLanguage = dto.PreferredLanguage
+            PreferredLanguageId = dto.PreferredLanguage
         };
 
         _context.client_t.Add(client);

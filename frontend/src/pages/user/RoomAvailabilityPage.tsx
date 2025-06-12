@@ -3,14 +3,15 @@ import axios from "axios"
 import DatePicker from "react-datepicker";
 import { useNavigate } from "react-router-dom"
 import { useState, useEffect } from "react"
-
 import { Button, Container, ListGroup } from "react-bootstrap"
+
 
 export default function RoomAvailabilityPage() {
 
     const navigate = useNavigate();
     const [rooms, setRooms] = useState<Room[]>([]);
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+    const [bookedIntervals, setBookedIntervals] = useState<{ start: Date, end: Date }[]>([]);
     const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
     const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
 
@@ -26,6 +27,29 @@ export default function RoomAvailabilityPage() {
         }
         fetchRoomTypes()
     }, [])
+
+    async function fetchReservations(selectedRoom: Room) {
+        try {
+            const response = await axios.get((`/api/room/${selectedRoom.id}/${selectedRoom?.roomTypeId}`))
+            setBookedIntervals(
+                response.data.map((r: any) => ({
+                    start: new Date(r.start),
+                    end: new Date(r.end)
+                }))
+            );
+            console.log(bookedIntervals)
+        } catch (err) {
+            setBookedIntervals([])
+        }
+    }
+
+    function handleRoomClick(room: Room) {
+        setSelectedRoom(room);
+        setCheckIn(undefined);
+        setCheckOut(undefined);
+        setBookedIntervals([]);
+        fetchReservations(room);
+    }
 
     return (
         <Container className="roomAvail-main-view">
@@ -43,9 +67,11 @@ export default function RoomAvailabilityPage() {
                                 startDate={checkIn}
                                 endDate={checkOut}
                                 maxDate={checkOut}
+                                excludeDateIntervals={bookedIntervals}
                                 dateFormat="yyyy-MM-dd"
                                 className="form-control"
                                 placeholderText="Choose check-in date"
+                                disabled={!selectedRoom}
                             />
                         </div>
                         <div className="check-out">
@@ -57,9 +83,11 @@ export default function RoomAvailabilityPage() {
                                 startDate={checkIn}
                                 endDate={checkOut}
                                 minDate={checkIn}
+                                excludeDateIntervals={bookedIntervals}
                                 dateFormat="yyyy-MM-dd"
                                 className="form-control"
                                 placeholderText="Choose check-out date"
+                                disabled={!selectedRoom}
                             />
                         </div>
                     </div>
@@ -73,7 +101,7 @@ export default function RoomAvailabilityPage() {
                                     key={room.id}
                                     onClick={() => {
                                         console.log("Selected room:", room);
-                                        setSelectedRoom(room);
+                                        handleRoomClick(room);
                                     }}
                                     active={selectedRoom?.id === room.id}
                                 >
@@ -83,6 +111,7 @@ export default function RoomAvailabilityPage() {
                         )}
                     </ListGroup>
                 </Container>
+
                 <Container className="rooms-results">
                     <Container className="room-info">
                         {selectedRoom ? (
@@ -102,7 +131,6 @@ export default function RoomAvailabilityPage() {
                             "Choose room baddie"
                         </div>}
                     </Container>
-
                     <Container className="hotel-info">
                         {
                             selectedRoom ? (
@@ -126,13 +154,18 @@ export default function RoomAvailabilityPage() {
                         }
                     </Container>
                 </Container>
-
             </Container >
             <Button
-                onClick={() => navigate("/reservations", { state: { room: selectedRoom } })}
+                style={{ margin: "32px auto 0 auto", display: "block", width: "fit-content" }}
+                onClick={() => {
+                    if (checkIn && checkOut && selectedRoom) {
+                        navigate("/reservations", { state: { room: selectedRoom, checkIn, checkOut } });
+                    }
+                }}
+                disabled={!checkIn || !checkOut || !selectedRoom}
             >
                 Reserve
             </Button >
-        </Container>
+        </Container >
     )
 }

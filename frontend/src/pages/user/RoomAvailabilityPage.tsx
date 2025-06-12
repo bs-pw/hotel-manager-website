@@ -1,4 +1,4 @@
-import type { Room } from "../../services/api"
+import type { Room, RoomType } from "../../services/api"
 import axios from "axios"
 import DatePicker from "react-datepicker";
 import { useNavigate } from "react-router-dom"
@@ -9,8 +9,8 @@ import { Button, Container, ListGroup } from "react-bootstrap"
 export default function RoomAvailabilityPage() {
 
     const navigate = useNavigate();
-    const [rooms, setRooms] = useState<Room[]>([]);
-    const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+    const [rooms, setRooms] = useState<RoomType[]>([]);
+    const [selectedRoom, setSelectedRoom] = useState<RoomType | null>(null);
     const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
     const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
 
@@ -32,11 +32,11 @@ export default function RoomAvailabilityPage() {
         fetchAvailableRoomTypes();
     }, [checkIn, checkOut]);
 
-    function handleRoomClick(room: Room) {
-        setSelectedRoom(room);
-        setCheckIn(undefined);
-        setCheckOut(undefined);
-    }
+    // function handleRoomClick(room: RoomType) {
+    //     setSelectedRoom(room);
+    //     setCheckIn(undefined);
+    //     setCheckOut(undefined);
+    // }
 
     return (
         <Container className="roomAvail-main-view">
@@ -84,11 +84,11 @@ export default function RoomAvailabilityPage() {
                                     key={room.id}
                                     onClick={() => {
                                         console.log("Selected room:", room);
-                                        handleRoomClick(room);
+                                        // handleRoomClick(room);
                                     }}
                                     active={selectedRoom?.id === room.id}
                                 >
-                                    {room.roomType.name + '\n'}
+                                    {room.name + '\n'}
                                 </ListGroup.Item>
                             )
                         )}
@@ -103,12 +103,12 @@ export default function RoomAvailabilityPage() {
                                 key={selectedRoom.id}
                             >
                                 <h3>Room Information</h3>
-                                <h5>{selectedRoom.roomType.name + '\n'}</h5>
-                                <p>Status: {selectedRoom.roomStatus.statusName + '\n'}</p>
-                                <p>Description: {selectedRoom.roomStatus.description + '\n'}</p>
+                                <h5>{selectedRoom.name + '\n'}</h5>
+                                <p>Capacity: {selectedRoom.capacity + '\n'}</p>
+                                {/* <p>Description: {selectedRoom.roomStatus.description + '\n'}</p>
                                 <p>Capacity: {selectedRoom.roomType.capacity + '\n'}</p>
                                 <p>Room Standard: {selectedRoom.roomType.roomStandard.name + '\n'}</p>
-                                <p>Room Standard Description: {selectedRoom.roomType.roomStandard.description + '\n'}</p>
+                                <p>Room Standard Description: {selectedRoom.roomType.roomStandard.description + '\n'}</p> */}
                             </div>
                         ) : <div style={{ color: "orange" }}>
                             "Choose room baddie"

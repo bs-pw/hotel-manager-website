@@ -152,8 +152,7 @@ CREATE TABLE payment (
     payment_method_method_id                               INTEGER NOT NULL,
     amount                                                 NUMERIC(10, 2) NOT NULL,
     payment_date                                           DATE NOT NULL DEFAULT CURRENT_DATE,
-    reservation_state_chronology_chronology_id              BIGINT NOT NULL,
-    reservation_state_chronology_reservation_reservation_id BIGINT NOT NULL
+    reservation_reservation_id                             BIGINT NOT NULL
 );
 
 ALTER TABLE payment ADD CONSTRAINT payment_pk PRIMARY KEY (payment_id);
@@ -239,7 +238,7 @@ CREATE TABLE reservation_state_chronology (
     reservation_state_state_id INTEGER NOT NULL
 );
 
-ALTER TABLE reservation_state_chronology ADD CONSTRAINT reservation_state_chronology_pk PRIMARY KEY (chronology_id, reservation_reservation_id);
+ALTER TABLE reservation_state_chronology ADD CONSTRAINT reservation_state_chronology_pk PRIMARY KEY (chronology_id);
 
 CREATE TABLE reservations_extra (
     extra_reservation_id       BIGSERIAL NOT NULL,
@@ -388,10 +387,8 @@ ALTER TABLE payment
         REFERENCES payment_method ( method_id );
 
 ALTER TABLE payment
-    ADD CONSTRAINT payment_reservation_state_chronology_fk FOREIGN KEY ( reservation_state_chronology_chronology_id,
-                                                                        reservation_state_chronology_reservation_reservation_id )
-        REFERENCES reservation_state_chronology ( chronology_id,
-                                                 reservation_reservation_id );
+    ADD CONSTRAINT payment_reservation_fk FOREIGN KEY ( reservation_reservation_id )
+        REFERENCES reservation ( reservation_id );
 
 ALTER TABLE person_t
     ADD CONSTRAINT person_client_fk FOREIGN KEY ( client_id )

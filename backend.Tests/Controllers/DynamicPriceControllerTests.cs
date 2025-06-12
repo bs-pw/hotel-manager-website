@@ -54,14 +54,6 @@ public class DynamicPriceControllerTests
         _context.Dispose();
     }
 
-    // [TearDown]
-    // public void TearDown()
-    // {
-    //     _context.price.RemoveRange(_context.price);
-    //     _context.room_type.RemoveRange(_context.room_type);
-    //     _context.SaveChanges();
-    // }
-
     [Test]
     public async Task GetDynamicPrice_ReturnsNotFound_WhenBasePriceNotFound()
     {

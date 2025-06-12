@@ -33,6 +33,7 @@ public class AppDbContext : DbContext
     public DbSet<ReservationsExtra> reservations_extra { get; set; } = null!;
     public DbSet<Room> room { get; set; } = null!;
     public DbSet<RoomFacility> room_facility { get; set; } = null!;
+    // public DbSet<RoomReservation> room_reservation { get; set; } = null!; TODO
     public DbSet<RoomStandard> room_standard { get; set; } = null!;
     public DbSet<RoomStatus> room_status { get; set; } = null!;
     public DbSet<RoomType> room_type { get; set; } = null!;

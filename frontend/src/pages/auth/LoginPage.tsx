@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useAuth } from "../services/AuthContext";
-import { useNavigate } from "react-router-dom";
-import { login } from "../services/api";
+import { useAuth } from "../../services/AuthContext";
+import { useNavigate, Link } from "react-router-dom";
+import { login } from "../../services/api";
 
 export default function LoginPage() {
     const [username, setUsername] = useState("");
@@ -41,6 +41,9 @@ export default function LoginPage() {
                 className="form-control mb-2"
                 required
             />
+            <button type="button" className="btn btn-link mb-2">
+                <Link to="/register">Don't have an account? Register</Link>
+            </button>
             <button type="submit" className="btn btn-primary mt-2">Login</button>
             {error && <div className="text-danger mt-2">{error}</div>}
         </form>

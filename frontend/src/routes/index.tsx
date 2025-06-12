@@ -2,7 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import MainPage from '../pages/MainPage'
 import ReservationsPage from '../pages/user/ReservationsPage'
 import RoomAvailabilityPage from '../pages/user/RoomAvailabilityPage'
-import LoginPage from '../pages/LoginPage'
+import LoginPage from '../pages/auth/LoginPage'
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage'
 // import ProtectedRoute from './ProtectedRoute'
 import ProtectedAdminRoute from './ProtectedAdminRoute'
@@ -26,6 +26,7 @@ import ContactInformationTypeListPage from '../pages/admin/contactInformationTyp
 import ContactInformationTypeFormPage from '../pages/admin/contactInformationType/ContactInformationTypeFormPage'
 import PaymentMethodListPage from '../pages/admin/paymentMethod/PaymentMethodListPage'
 import PaymentMethodFormPage from '../pages/admin/paymentMethod/PaymentMethodFormPage'
+import RegistrationPage from '../pages/auth/RegistrationPage'
 
 export default function MainRouter() {
     return (
@@ -99,6 +100,7 @@ export default function MainRouter() {
             <Route path="/reservations" element={<ReservationsPage />} />
             <Route path="/rooms_availability" element={<RoomAvailabilityPage />} />
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegistrationPage />} />
             <Route path="/" element={<MainPage />} />
             {/* <Route path="*" element={<Navigate to="/" replace />} /> */}
         </Routes>

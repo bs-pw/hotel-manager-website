@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class RoomFacilityController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<RoomFacilityController> _logger;
 
-    public RoomFacilityController(AppDbContext context, ILogger<RoomFacilityController> logger)
+    public RoomFacilityController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<RoomFacility>>> GetRoomFacilities()
     {
-        _logger.LogInformation("Getting all Room Facilities Types");
         return await _context.room_facility
             .Include(a => a.FacilityType)
             .Include(a => a.RoomType)

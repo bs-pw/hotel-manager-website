@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class RoomTypeController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<RoomTypeController> _logger;
 
-    public RoomTypeController(AppDbContext context, ILogger<RoomTypeController> logger)
+    public RoomTypeController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<RoomType>>> GetRoomTypes()
     {
-        _logger.LogInformation("Getting all Room Types");
         return await _context.room_type
             .Include(a => a.Hotel)
             .Include(a => a.RoomStandard)

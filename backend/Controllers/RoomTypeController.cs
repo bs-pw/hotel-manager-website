@@ -23,7 +23,7 @@ public class RoomTypeController : ControllerBase
             .Include(a => a.RoomStandard)
             .ToListAsync();
     }
-    
+
     [HttpGet("{id}")]
     public async Task<ActionResult<RoomType>> GetRoomType(int id)
     {
@@ -40,6 +40,41 @@ public class RoomTypeController : ControllerBase
         return Ok(roomType);
     }
 
+    [HttpGet("availability/{startDate}/{endDate}")]
+    public async Task<ActionResult<IEnumerable<RoomType>>> GetAvailableRoomTypes(DateOnly startDate, DateOnly endDate)
+    {
+        // Pobierz wszystkie rezerwacje pokoi, które kolidują z podanym zakresem dat
+        var reservedRoomIds = await _context.room_reservation
+            .Include(rr => rr.Reservation)
+            .Where(rr =>
+                rr.Reservation != null &&
+                (
+                    (rr.Reservation.StartDate < endDate && rr.Reservation.EndDate > startDate)
+                )
+            )
+            .Select(rr => new { rr.RoomId, rr.RoomTypeId })
+            .ToListAsync();
+
+        // Zbuduj HashSet z zajętych pokoi (Id + RoomTypeId jako klucz złożony)
+        var reservedSet = new HashSet<(string, int)>(reservedRoomIds.Select(x => (x.RoomId, x.RoomTypeId)));
+
+        // Pobierz wszystkie pokoje, które NIE są zajęte w tym okresie
+        var availableRoomTypes = await _context.room
+            .Where(r => !reservedSet.Contains(new ValueTuple<string, int>(r.Id, r.RoomTypeId)))
+            .Select(r => r.RoomTypeId)
+            .Distinct()
+            .ToListAsync();
+
+        // Zwróć typy pokoi, które mają dostępny przynajmniej jeden pokój
+        var result = await _context.room_type
+            .Include(rt => rt.Hotel)
+            .Include(rt => rt.RoomStandard)
+            .Where(rt => availableRoomTypes.Contains(rt.Id))
+            .ToListAsync();
+
+        return Ok(result);
+    }
+
     [HttpPost]
     public async Task<ActionResult<RoomType>> CreateRoomType(CreateRoomTypeDto dto)
     {
@@ -48,7 +83,7 @@ public class RoomTypeController : ControllerBase
             HotelId = dto.HotelId,
             Capacity = dto.Capacity,
             Name = dto.Name,
-            RoomStandardId = dto.RoomStandardId            
+            RoomStandardId = dto.RoomStandardId
         };
 
         _context.room_type.Add(roomType);
@@ -80,7 +115,7 @@ public class RoomTypeController : ControllerBase
         {
             return NotFound();
         }
-        
+
         roomType.HotelId = dto.HotelId;
         roomType.Capacity = dto.Capacity;
         roomType.Name = dto.Name;

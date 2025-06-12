@@ -5,8 +5,8 @@
 <generatorID>ED6C8D8B-B8A5-DA94-3D99-A070392B0E19</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
 <referredTableLongName>Employee</referredTableLongName>
-<arc>9AE2284D-9169-9533-D858-004121CE7877</arc>
-<deleteRule>NO ACTION</deleteRule>
+<arc>3D5362F0-3766-C4D3-853F-EAEB9D27D322</arc>
+<deleteRule>CASCADE</deleteRule>
 <referredTableID>86B5FAE0-AFB3-3EAA-B6A3-D0B7CAF222A7</referredTableID>
 <keyObject>E9B51AEC-CBFC-E0AB-3B4B-57E841842A32</keyObject>
 <referredKeyID>E9B51AEC-CBFC-E0AB-3B4B-57E841842A32</referredKeyID>

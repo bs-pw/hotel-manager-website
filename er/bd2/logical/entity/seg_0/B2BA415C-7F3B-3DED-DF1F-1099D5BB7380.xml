@@ -15,6 +15,20 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="room_type_id" id="85978DAC-CD3A-1809-EC9C-720FD3C8727D">
+<createdBy>stud</createdBy>
+<createdTime>2025-04-23 17:52:12 UTC</createdTime>
+<generatorID>F8D3689A-C5A5-0D60-4975-19A7A0DE17F5</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>B46CBA0D-5030-3C80-F46F-2DF1AA672F39</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 <Attribute name="year" id="2EA6ED24-E515-C397-8EA0-49A7C1BFBE98">
 <createdBy>stud</createdBy>
 <createdTime>2025-04-23 17:55:29 UTC</createdTime>
@@ -30,44 +44,6 @@
 <Attribute name="month" id="E7EF846B-E337-83D5-495B-407D52908B5E">
 <createdBy>stud</createdBy>
 <createdTime>2025-04-23 17:55:30 UTC</createdTime>
-<ownerDesignName>bd2</ownerDesignName>
-<engineerTo>
-<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
-</engineerTo>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-</Attribute>
-<Attribute name="room_type_id" id="85978DAC-CD3A-1809-EC9C-720FD3C8727D">
-<createdBy>stud</createdBy>
-<createdTime>2025-04-23 17:52:12 UTC</createdTime>
-<generatorID>F8D3689A-C5A5-0D60-4975-19A7A0DE17F5</generatorID>
-<ownerDesignName>bd2</ownerDesignName>
-<engineerTo>
-<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
-</engineerTo>
-<referedAttribute>B46CBA0D-5030-3C80-F46F-2DF1AA672F39</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-</Attribute>
-<Attribute name="date_period" id="A24F3E38-6747-1AC9-7E73-6225A3852524">
-<createdBy>bytar</createdBy>
-<createdTime>2025-04-04 14:40:11 UTC</createdTime>
-<ownerDesignName>bd2</ownerDesignName>
-<engineerTo>
-<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
-</engineerTo>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT008</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-</Attribute>
-<Attribute name="avg_price" id="4124845A-9F07-31C4-D117-6799EDB40669">
-<createdBy>bytar</createdBy>
-<createdTime>2025-04-04 14:47:15 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
@@ -102,4 +78,20 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="2CD38F4F-DB9F-DBE5-D751-3C78F93CEA77" name="Price_analytics PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-12 01:22:34 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>85978DAC-CD3A-1809-EC9C-720FD3C8727D</attributeRef>
+<attributeRef>E7EF846B-E337-83D5-495B-407D52908B5E</attributeRef>
+<attributeRef>2EA6ED24-E515-C397-8EA0-49A7C1BFBE98</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
 </Entity>

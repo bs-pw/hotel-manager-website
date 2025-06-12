@@ -56,21 +56,6 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="Reservation_state_chonology_chronology_id" id="68E1CC53-F8A5-6280-BD65-82796FE879A5">
-<createdBy>Maci9</createdBy>
-<createdTime>2025-04-28 18:31:59 UTC</createdTime>
-<ownerDesignName>bd2</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>12</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
-<autoIncrementCycle>false</autoIncrementCycle>
-<associations>
-<colAssociation fkAssociation="4D00912F-DD1A-8FA9-4919-C84D3244B7AF" referredColumn="2F61A58D-604C-38A0-6F0E-F0A132B8680A"/>
-</associations>
-</Column>
 <Column name="Reservation_state_chonology_Reservation_reservation_id" id="25E73103-368A-B9F9-882B-F4D9E17B5E43">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-28 18:33:41 UTC</createdTime>
@@ -79,10 +64,21 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Reservation_reservation_id" id="6554598A-8E0B-56FC-41F8-08621C26D9CC">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-12 01:11:21 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="4D00912F-DD1A-8FA9-4919-C84D3244B7AF" referredColumn="017C25F6-65B0-91BE-0314-69C0061B5413"/>
+<colAssociation fkAssociation="54C8F432-8EFE-F95B-A23B-5130B777F300" referredColumn="70C551C4-8158-28CB-3C88-FFCCF5946905"/>
 </associations>
 </Column>
 </columns>
@@ -110,15 +106,15 @@
 <colUsage columnID="0A5B1759-CB8F-2F0D-5105-765B96D65FDE"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="C8C1B328-3F3D-DB30-6D65-797D2BFA7D17" name="Payment_Reservation_state_chonology_FK">
+<ind_PK_UK id="02703A47-AF78-7070-79A8-CC33C3929845" name="Payment_Reservation_FK">
 <createdBy>Maci9</createdBy>
-<createdTime>2025-04-28 18:31:59 UTC</createdTime>
+<createdTime>2025-06-12 01:11:21 UTC</createdTime>
+<generatorID>59EADE22-CB28-BB27-F1DA-8B80F8D7EEC5</generatorID>
 <ownerDesignName>bd2</ownerDesignName>
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
-<colUsage columnID="68E1CC53-F8A5-6280-BD65-82796FE879A5"/>
-<colUsage columnID="25E73103-368A-B9F9-882B-F4D9E17B5E43"/>
+<colUsage columnID="6554598A-8E0B-56FC-41F8-08621C26D9CC"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

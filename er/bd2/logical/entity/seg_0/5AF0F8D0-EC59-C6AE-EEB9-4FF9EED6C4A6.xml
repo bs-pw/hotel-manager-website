@@ -15,6 +15,20 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="client_id" id="4842BEBA-815E-11BC-E529-8BE2867ACA3B">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-12 01:21:17 UTC</createdTime>
+<generatorID>1F43659C-639C-D66B-8C4B-87AE73E7B572</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>3B47EB4F-B709-4080-9E8E-AC84F894BA4A</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 <Attribute name="year" id="DCA155C1-CF4A-602F-42BE-5833FB237514">
 <createdBy>Maci9</createdBy>
 <createdTime>2025-04-26 19:27:42 UTC</createdTime>
@@ -76,6 +90,7 @@
 <usedAttributes>
 <attributeRef>37C0CAC1-11DF-77F2-2A3E-B74C689AAA2F</attributeRef>
 <attributeRef>DCA155C1-CF4A-602F-42BE-5833FB237514</attributeRef>
+<attributeRef>4842BEBA-815E-11BC-E529-8BE2867ACA3B</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

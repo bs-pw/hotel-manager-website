@@ -57,7 +57,7 @@ FROM
 <ownerDesignName>bd2</ownerDesignName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
-<dataType>NUMBER</dataType>
+<dataType>VARCHAR2</dataType>
 <headerAlias>tax_id</headerAlias>
 <reference>false</reference>
 <referencedColumn>DE4D30DD-2650-BFAC-0A7B-876C28EBCDB7</referencedColumn>

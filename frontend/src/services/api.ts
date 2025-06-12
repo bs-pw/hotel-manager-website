@@ -71,6 +71,8 @@ export interface Employee {
   id: number;
   firstName: string;
   lastName: string;
+  usernameMail?: string;
+  password?: string;
 }
 
 export interface DisplayRoom {

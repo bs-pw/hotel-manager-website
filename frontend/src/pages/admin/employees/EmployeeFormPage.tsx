@@ -63,6 +63,8 @@ const EmployeeFormPage = () => {
             id: employee?.id || 0,
             firstName,
             lastName,
+            usernameMail: usernameMail,
+            ...(password ? { password } : {})
         };
         const newAppUser: AppUser = {
             id: appUser?.id || 0,

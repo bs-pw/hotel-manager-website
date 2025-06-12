@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class PriceController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<PriceController> _logger;
 
-    public PriceController(AppDbContext context, ILogger<PriceController> logger)
+    public PriceController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Price>>> GetPrices()
     {
-        _logger.LogInformation("Getting all Prices");
         return await _context.price
             .Include(r => r.RoomType)
             .Include(r => r.RoomType.RoomStandard)

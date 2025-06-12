@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class ReservationStateController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<ReservationStateController> _logger;
 
-    public ReservationStateController(AppDbContext context, ILogger<ReservationStateController> logger)
+    public ReservationStateController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ReservationState>>> GetReservationStates()
     {
-        _logger.LogInformation("Getting Reservation States");
         return await _context.reservation_state.ToListAsync();
     }
     

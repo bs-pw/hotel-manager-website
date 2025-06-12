@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { PriceAnalytics } from '../../services/api';
+import { getPriceAnalytics, PriceAnalytics } from '../../services/api';
 import { Container, Table } from 'react-bootstrap';
 import {
     Chart as ChartJS,
@@ -17,83 +17,44 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 
 const RoomPriceAnalyticsView = () => {
     const [data, setData] = useState<PriceAnalytics[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        // Przykładowe dane
-        const mockData: PriceAnalytics[] = [
-            {
-                year: 0,
-                month: 0,
-                roomTypeId: 1,
-                datePeriod: '2025-06-11T00:00:00Z',
-                avgPrice: 200,
-                minPrice: 150,
-                maxPrice: 250,
-                roomType: {
-                    id: 1,
-                    name: 'Standard',
-                    hotelId: 0,
-                    hotel: {
-                        id: 0,
-                        name: 'Hotel ABC',
-                        category: '',
-                        country: '',
-                        address: '',
-                        checkInTime: '',
-                        phoneNumber: '',
-                        email: '',
-                    },
-                    capacity: 2,
-                    roomStandardId: 0,
-                    roomStandard: {
-                        id: 0,
-                        name: '',
-                        description: ''
-                    }
-                }
-            },
-            {
-                year: 0,
-                month: 0,
-                roomTypeId: 2,
-                datePeriod: '2025-06-11T00:00:00Z',
-                avgPrice: 300,
-                minPrice: 250,
-                maxPrice: 350,
-                roomType: {
-                    id: 2,
-                    name: 'Deluxe',
-                    hotelId: 0,
-                    hotel: {
-                        id: 0,
-                        name: 'Hotel ABC',
-                        category: '',
-                        country: '',
-                        address: '',
-                        checkInTime: '',
-                        phoneNumber: '',
-                        email: '',
-                    },
-                    capacity: 3,
-                    roomStandardId: 0,
-                    roomStandard: {
-                        id: 0,
-                        name: '',
-                        description: ''
-                    }
-                }
+        const fetchData = async () => {
+            try {
+                const result = await getPriceAnalytics();
+                setData(result);
+                setLoading(false);
+            } catch (err) {
+                console.error('Failed to fetch room price analytics:', err);
+                setError('Failed to fetch amenities');
+                setLoading(false);
             }
-        ];
-        setData(mockData);
+        }
+        fetchData();
     }, []);
 
-    const generateChartData = (metric: 'avg' | 'min' | 'max', title: string) => {
+    if (loading) {
+        return <div>Loading amenities...</div>;
+    }
+
+    if (error) {
+        return <div>{error}</div>;
+    }
+
+    if (data.length === 0) {
+        return <div>No data available for room price analytics.</div>;
+    }
+
+    const generateChartData = (metric: 'min' | 'max', title: string) => {
         const labelsSet = new Set<string>();
         const roomTypeSet = new Set<string>();
-        const priceMap = new Map<string, Map<string, { avg: number; min: number; max: number }>>();
+        const priceMap = new Map<string, Map<string, { min: number; max: number }>>();
 
         for (const entry of data) {
-            const date = entry.datePeriod.slice(0, 10);
+            // Use year and month instead of datePeriod
+            const date = `${entry.year}-${String(entry.month).padStart(2, '0')}`;
             const roomTypeName = entry.roomType?.name || `Room ${entry.roomTypeId}`;
             labelsSet.add(date);
             roomTypeSet.add(roomTypeName);
@@ -103,7 +64,6 @@ const RoomPriceAnalyticsView = () => {
             }
 
             priceMap.get(date)!.set(roomTypeName, {
-                avg: entry.avgPrice,
                 min: entry.minPrice,
                 max: entry.maxPrice
             });
@@ -129,7 +89,6 @@ const RoomPriceAnalyticsView = () => {
         };
     };
 
-    const avgChart = generateChartData('avg', 'Average Room Price');
     const minChart = generateChartData('min', 'Minimum Room Price');
     const maxChart = generateChartData('max', 'Maximum Room Price');
 
@@ -142,16 +101,15 @@ const RoomPriceAnalyticsView = () => {
         }
     };
 
-
     return (
         <Container className="mt-4">
             <h2>Room Price Table</h2>
             <Table striped bordered hover>
                 <thead>
                     <tr>
-                        <th>Date</th>
+                        <th>Year</th>
+                        <th>Month</th>
                         <th>Room Type</th>
-                        <th>Avg Price</th>
                         <th>Min Price</th>
                         <th>Max Price</th>
                     </tr>
@@ -159,9 +117,9 @@ const RoomPriceAnalyticsView = () => {
                 <tbody>
                     {data.map((entry, idx) => (
                         <tr key={idx}>
-                            <td>{entry.datePeriod.slice(0, 10)}</td>
+                            <td>{entry.year}</td>
+                            <td>{entry.month}</td>
                             <td>{entry.roomType?.name || `Room ${entry.roomTypeId}`}</td>
-                            <td>{entry.avgPrice}</td>
                             <td>{entry.minPrice}</td>
                             <td>{entry.maxPrice}</td>
                         </tr>
@@ -170,9 +128,6 @@ const RoomPriceAnalyticsView = () => {
             </Table>
 
             <h2 className="mt-5">Room Price Charts</h2>
-
-            <h5 className="mt-4">{avgChart.title}</h5>
-            <Bar data={avgChart.data} options={chartOptions} />
 
             <h5 className="mt-5">{minChart.title}</h5>
             <Bar data={minChart.data} options={chartOptions} />

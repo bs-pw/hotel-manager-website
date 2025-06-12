@@ -27,6 +27,7 @@ import ContactInformationTypeFormPage from '../pages/admin/contactInformationTyp
 import PaymentMethodListPage from '../pages/admin/paymentMethod/PaymentMethodListPage'
 import PaymentMethodFormPage from '../pages/admin/paymentMethod/PaymentMethodFormPage'
 import RegistrationPage from '../pages/auth/RegistrationPage'
+import MyReservationsPage from '../pages/client/MyReservationsPage'
 
 export default function MainRouter() {
     return (
@@ -101,6 +102,7 @@ export default function MainRouter() {
             <Route path="/rooms_availability" element={<RoomAvailabilityPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegistrationPage />} />
+            <Route path="/my_reservations" element={<MyReservationsPage />} />
             <Route path="/" element={<MainPage />} />
             {/* <Route path="*" element={<Navigate to="/" replace />} /> */}
         </Routes>

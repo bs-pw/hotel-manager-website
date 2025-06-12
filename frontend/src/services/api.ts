@@ -50,7 +50,7 @@ export interface RoomStatus {
 
 export interface Room {
   id: string;
-  roomStatus: RoomStatus | null;
+  roomStatus: RoomStatus;
   roomType: RoomType;
   hotel?: Hotel;
 }
@@ -132,11 +132,11 @@ export interface PaymentMethod {
 export interface PaymentAnalytics {
   year: number;
   month: number;
-  paymentMethodMethodId: number;
+  paymentMethodId: number;
   transactionCount: number;
   totalRevenue: number;
   averageTransactionValue: number;
-  paymentMethod: null
+  paymentMethod: PaymentMethod;
 }
 
 export interface PriceAnalytics {
@@ -144,10 +144,42 @@ export interface PriceAnalytics {
   month: number;
   roomTypeId: number;
   datePeriod: string;
-  avgPrice: number;
   minPrice: number;
   maxPrice: number;
   roomType: RoomType;
+}
+
+export interface CompanyRegistration {
+  usernameMail: string;
+  password: string;
+  preferredLanguage: number;
+  companyName: string;
+  taxId: string;
+}
+
+export interface PersonalRegistration {
+  usernameMail: string;
+  password: string;
+  preferredLanguage: number;
+  firstName: string;
+  lastName: string;
+  dateOfBirth: string
+  gender: string;
+}
+
+export interface PreferredLanguage {
+  languageId: number;
+  languageName: string;
+}
+
+export interface Reservation {
+  id: number;
+  clientId: number;
+  totalPrice: number;
+  client?: Client;
+  startDate: string;
+  endDate: string;
+  numberOfGuests: number;
 }
 
 axios.interceptors.request.use((config) => {
@@ -422,6 +454,12 @@ export const updatePaymentMethod = async (id: number, contactInfoType: Omit<Paym
   return response.data;
 };
 
+// PreferredLanguage
+export const getPreferredLanguages = async (): Promise<PreferredLanguage[]> => {
+  const response = await axios.get<PreferredLanguage[]>(`${API_URL}/PreferredLanguage`);
+  return response.data;
+}
+
 //Payment Analytics
 
 export const getPaymentAnalytics = async (): Promise<PaymentAnalytics[]> => {
@@ -429,9 +467,42 @@ export const getPaymentAnalytics = async (): Promise<PaymentAnalytics[]> => {
   return response.data;
 }
 
+// Price Analytics
+export const getPriceAnalytics = async (): Promise<PriceAnalytics[]> => {
+  const response = await axios.get<PriceAnalytics[]>(`${API_URL}/PriceAnalytics`);
+  return response.data;
+}
+
 // Authentication
 
 export async function login(username: string, password: string) {
   const response = await axios.post(`${API_URL}/auth/login`, { username, password });
+  return response.data;
+}
+
+//registration
+export async function registerCompany(data: CompanyRegistration) {
+  const response = await axios.post(`${API_URL}/company`, data);
+  return response.data;
+}
+
+export async function registerPersonal(data: PersonalRegistration) {
+  const response = await axios.post(`${API_URL}/person`, data);
+  return response.data;
+}
+
+// Reservation
+export const getReservations = async (): Promise<Reservation[]> => {
+  const response = await axios.get<Reservation[]>(`${API_URL}/reservation`);
+  return response.data;
+}
+
+export const getReservation = async (id: number): Promise<Reservation> => {
+  const response = await axios.get<Reservation>(`${API_URL}/reservation/${id}`);
+  return response.data;
+}
+
+export const getReservationsByClientId = async (clientId: number): Promise<Reservation[]> => {
+  const response = await axios.get<Reservation[]>(`${API_URL}/reservation/by-client/${clientId}`);
   return response.data;
 }

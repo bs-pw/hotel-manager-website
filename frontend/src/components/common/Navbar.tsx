@@ -19,7 +19,7 @@ export default function Navbar() {
             >
                 Home
             </Button>
-            <Button
+            {/* <Button
                 // style={{ backgroundColor: "#a084ee73", color: "white" }}
                 variant="secondary"
                 className="my-3 me-2"
@@ -27,7 +27,7 @@ export default function Navbar() {
             // active
             >
                 Reservations
-            </Button>
+            </Button> */}
             <Button
                 // style={{ backgroundColor: "#a084ee73", color: "white" }}
                 variant="secondary"

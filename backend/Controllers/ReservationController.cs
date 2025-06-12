@@ -36,6 +36,23 @@ public class ReservationController : ControllerBase
         return Ok(reservation);
     }
 
+    [HttpGet("by-client/{clientId}")]
+    public async Task<ActionResult<IEnumerable<Reservation>>> GetReservationsByClient(long clientId)
+    {
+        // TODO: check is client asking for their own reservations from JWT token or is admin / employee
+
+        var reservations = await _context.reservation
+            .Where(r => r.ClientId == clientId)
+            .ToListAsync();
+
+        if (reservations == null || !reservations.Any())
+        {
+            return NotFound();
+        }
+
+        return Ok(reservations);
+    }
+
     [HttpPost]
     public async Task<ActionResult<Reservation>> CreateReservation(CreateReservationDto dto)
     {

@@ -17,17 +17,14 @@ public class Payment
     [Column("payment_date")]
     public DateTime PaymentDate { get; set; }
 
-    [Column("reservation_state_chronology_chronology_id")]
-    public long ReservationStateChronologyChronologyId { get; set; }
-
-    [Column("reservation_state_chronology_reservation_reservation_id")]
-    public long ReservationStateChronologyReservationReservationId { get; set; }
+    [Column("reservation_reservation_id")]
+    public long ReservationReservationId { get; set; }
 
     [ForeignKey("PaymentMethodMethodId")]
     public virtual PaymentMethod PaymentMethod { get; set; } = null!;
 
-    [ForeignKey(nameof(ReservationStateChronologyChronologyId) + "," + nameof(ReservationStateChronologyReservationReservationId))]
-    public virtual ReservationStateChronology ReservationStateChronology { get; set; } = null!;
+    [ForeignKey("ReservationReservationId")]
+    public virtual Reservation Reservation { get; set; } = null!;
 }
 
 public class CreatePaymentDto
@@ -35,6 +32,5 @@ public class CreatePaymentDto
     public int PaymentMethodMethodId { get; set; }
     public decimal Amount { get; set; }
     public DateTime PaymentDate { get; set; }
-    public long ReservationStateChronologyChronologyId { get; set; }
-    public long ReservationStateChronologyReservationReservationId { get; set; }
+    public long ReservationReservationId { get; set; }
 }

@@ -22,14 +22,15 @@ public class PaymentControllerTests
 
         _context = new AppDbContext(options);
 
-        // Dodaj wymagane zależności (PaymentMethod, ReservationStateChronology)
         _context.payment_method.Add(new PaymentMethod { MethodId = 1, MethodName = "Card" });
-        _context.reservation_state_chronology.Add(new ReservationStateChronology
+        _context.reservation.Add(new Reservation
         {
-            ChronologyId = 1,
-            ReservationReservationId = 1,
-            Date = DateTime.Now,
-            ReservationStateStateId = 1
+            Id = 1,
+            ClientId = 1,
+            TotalPrice = 500.00m,
+            StartDate = DateTime.Now,
+            EndDate = DateTime.Now.AddDays(2),
+            NumberOfGuests = 2
         });
         _context.SaveChanges();
 
@@ -111,8 +112,7 @@ public class PaymentControllerTests
 
         Assert.That(payment!.Amount, Is.EqualTo(dto.Amount));
         Assert.That(payment.PaymentMethodMethodId, Is.EqualTo(dto.PaymentMethodMethodId));
-        Assert.That(payment.ReservationStateChronologyChronologyId, Is.EqualTo(dto.ReservationStateChronologyChronologyId));
-        Assert.That(payment.ReservationStateChronologyReservationReservationId, Is.EqualTo(dto.ReservationStateChronologyReservationReservationId));
+        Assert.That(payment.ReservationReservationId, Is.EqualTo(dto.ReservationReservationId));
 
         var saved = await _context.payment.FirstOrDefaultAsync(i => i.PaymentId == payment.PaymentId);
         Assert.That(saved, Is.Not.Null);
@@ -132,8 +132,7 @@ public class PaymentControllerTests
             PaymentMethodMethodId = 1,
             Amount = 200.00m,
             PaymentDate = DateTime.Now.AddDays(1),
-            ReservationStateChronologyChronologyId = 1,
-            ReservationStateChronologyReservationReservationId = 1
+            ReservationReservationId = 1,
         };
 
         var result = await _controller.UpdatePayment(created.PaymentId, dto);
@@ -188,8 +187,7 @@ public class PaymentControllerTests
             PaymentMethodMethodId = 1,
             Amount = 100.00m,
             PaymentDate = DateTime.Now,
-            ReservationStateChronologyChronologyId = 1,
-            ReservationStateChronologyReservationReservationId = 1
+            ReservationReservationId = 1
         };
     }
 

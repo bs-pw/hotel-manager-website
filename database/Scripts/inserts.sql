@@ -121,10 +121,10 @@ INSERT INTO payment_method (method_name) VALUES
 
 commit;
 
-INSERT INTO payment (payment_method_method_id, amount, payment_date, reservation_state_chronology_chronology_id, reservation_state_chronology_reservation_reservation_id) VALUES 
-(1, 500.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), 1, 1);
-INSERT INTO payment (payment_method_method_id, amount, reservation_state_chronology_chronology_id, reservation_state_chronology_reservation_reservation_id) VALUES 
-(2, 1000.00, 2, 2);
+INSERT INTO payment (payment_method_method_id, amount, payment_date, reservation_reservation_id) VALUES 
+(1, 500.00, TO_DATE('2023-10-01', 'YYYY-MM-DD'), 1);
+INSERT INTO payment (payment_method_method_id, amount, reservation_reservation_id) VALUES 
+(2, 1000.00, 2);
 
 commit;
 

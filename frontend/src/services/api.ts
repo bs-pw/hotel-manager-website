@@ -46,7 +46,7 @@ export interface RoomType {
 }
 
 export interface RoomStatus {
-  id: number;
+  statusId: number;
   statusName: string;
   description: string;
 }

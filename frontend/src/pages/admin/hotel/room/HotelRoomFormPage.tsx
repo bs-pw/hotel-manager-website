@@ -108,7 +108,7 @@ const HotelRoomFormPage = () => {
                     <label htmlFor="roomStatusId" className="form-label">Room Status</label>
                     <select id="roomStatusId" name="roomStatusId" className="form-select" defaultValue={room.roomStatusId}>
                         {roomStatus.map((status) => (
-                            <option key={status.id} value={status.id}>{status.statusName}</option>
+                            <option key={status.statusId} value={status.statusId}>{status.statusName}</option>
                         ))}
                     </select>
                 </div>

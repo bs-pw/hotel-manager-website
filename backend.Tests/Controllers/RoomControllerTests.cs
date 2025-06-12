@@ -128,12 +128,15 @@ public class RoomControllerTests
         Assert.That(rooms, Is.Not.Null);
         Assert.That(rooms!.Count, Is.EqualTo(1));
     }
-
     [Test]
-    public async Task GetRoomsByHotel_ReturnsNotFound_WhenNoRooms()
+    public async Task GetRoomsByHotel_ReturnsEmptyList_WhenNoRooms()
     {
         var result = await _controller.GetRoomsByHotel("999");
-        Assert.That(result.Result, Is.TypeOf<NotFoundResult>());
+        Assert.That(result.Result, Is.TypeOf<OkObjectResult>());
+        var okResult = result.Result as OkObjectResult;
+        var rooms = okResult!.Value as List<Room>;
+        Assert.That(rooms, Is.Not.Null);
+        Assert.That(rooms!.Count, Is.EqualTo(0));
     }
 
     [Test]

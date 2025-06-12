@@ -33,7 +33,7 @@ public class AppDbContext : DbContext
     public DbSet<ReservationsExtra> reservations_extra { get; set; } = null!;
     public DbSet<Room> room { get; set; } = null!;
     public DbSet<RoomFacility> room_facility { get; set; } = null!;
-    // public DbSet<RoomReservation> room_reservation { get; set; } = null!; TODO
+    public DbSet<RoomReservation> room_reservation { get; set; } = null!;
     public DbSet<RoomStandard> room_standard { get; set; } = null!;
     public DbSet<RoomStatus> room_status { get; set; } = null!;
     public DbSet<RoomType> room_type { get; set; } = null!;
@@ -41,6 +41,7 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        
         //Additional configuration needed to make composite keys work
         modelBuilder.Entity<Room>()
             .HasKey(r => new { r.Id, r.RoomTypeId });
@@ -60,6 +61,8 @@ public class AppDbContext : DbContext
             .HasForeignKey(e => e.PaymentMethodId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<RoomReservation>()
+            .HasKey(rr => new { rr.ReservationId, rr.RoomId, rr.RoomTypeId });
         base.OnModelCreating(modelBuilder);
     }
 }

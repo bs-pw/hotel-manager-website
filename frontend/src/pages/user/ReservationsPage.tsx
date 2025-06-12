@@ -1,10 +1,20 @@
-import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
 export default function ReservationsPage() {
+    const location = useLocation();
+    const navigate = useNavigate();
+
     const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
     const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
+
+    useEffect(() => {
+        if (!location.state || !location.state.room) {
+            navigate("/rooms_availability", { replace: true });
+        }
+    }, [location, navigate]);
 
     return (
         <form className="date-reservation-container">

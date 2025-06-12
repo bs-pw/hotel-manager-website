@@ -184,7 +184,7 @@ INSERT INTO reservation (client_client_id, start_date, end_date, total_price, nu
 (5, TO_DATE('2023-10-15', 'YYYY-MM-DD'), TO_DATE('2023-10-20', 'YYYY-MM-DD'), 400.00, 1),
 (6, TO_DATE('2023-10-01', 'YYYY-MM-DD'), TO_DATE('2023-10-05', 'YYYY-MM-DD'), 550.00, 3),
 (7, TO_DATE('2023-10-12', 'YYYY-MM-DD'), TO_DATE('2023-10-18', 'YYYY-MM-DD'), 700.00, 2),
-(8, TO_DATE('2023-10-22', 'YYYY-MM-DD'), TO_DATE('2023-10-28', 'YYYY-MM-DD'), 800.00, 4);
+(8, CURRENT_DATE, TO_DATE('2025-06-20', 'YYYY-MM-DD'), 800.00, 4);
 
 commit;
 

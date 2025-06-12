@@ -28,35 +28,33 @@ public class AppUserController : ControllerBase
 
         return Ok(users.Select(MapToNoPasswordAppUserDto));
     }
-//TODO fix this - ability to see info about yourself
-    // [Authorize]
-    // [HttpGet("me/{id}")]
-    // public async Task<ActionResult<NoPasswordAppUserDto>> GetMyAppUser(long id)
-    // {
-    //     var currentUserIdClaim = User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.NameIdentifier);
-    //     var isAdmin = User.IsInRole("admin");
+    [HttpGet("me/{id}")]
+    public async Task<ActionResult<NoPasswordAppUserDto>> GetMyAppUser(long id)
+    {
+        var currentUserIdClaim = User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.NameIdentifier);
+        var isAdmin = User.IsInRole("admin");
 
-    //     if (!isAdmin)
-    //     {
-    //         if (currentUserIdClaim == null || !long.TryParse(currentUserIdClaim.Value, out var currentUserId) || currentUserId != id)
-    //         {
-    //             return Unauthorized();
-    //         }
-    //     }
+        if (!isAdmin)
+        {
+            if (currentUserIdClaim == null || !long.TryParse(currentUserIdClaim.Value, out var currentUserId) || currentUserId != id)
+            {
+                return Unauthorized();
+            }
+        }
 
-    //     var user = await _context.app_user
-    //         .Include(u => u.Employee)
-    //         .Include(u => u.Client)
-    //         .Include(u => u.UserType)
-    //         .FirstOrDefaultAsync(u => u.Id == id);
+        var user = await _context.app_user
+            .Include(u => u.Employee)
+            .Include(u => u.Client)
+            .Include(u => u.UserType)
+            .FirstOrDefaultAsync(u => u.Id == id);
 
-    //     if (user == null)
-    //     {
-    //         return NotFound();
-    //     }
+        if (user == null)
+        {
+            return NotFound();
+        }
 
-    //     return Ok(MapToNoPasswordAppUserDto(user));
-    // }
+        return Ok(MapToNoPasswordAppUserDto(user));
+    }
     [HttpGet("{id}")]
     public async Task<ActionResult<NoPasswordAppUserDto>> GetAppUser(int id)
     {

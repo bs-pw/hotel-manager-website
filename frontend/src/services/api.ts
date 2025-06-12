@@ -144,7 +144,6 @@ export interface PriceAnalytics {
   month: number;
   roomTypeId: number;
   datePeriod: string;
-  avgPrice: number;
   minPrice: number;
   maxPrice: number;
   roomType: RoomType;
@@ -455,6 +454,12 @@ export const getPreferredLanguages = async (): Promise<PreferredLanguage[]> => {
 
 export const getPaymentAnalytics = async (): Promise<PaymentAnalytics[]> => {
   const response = await axios.get<PaymentAnalytics[]>(`${API_URL}/PaymentAnalytics`);
+  return response.data;
+}
+
+// Price Analytics
+export const getPriceAnalytics = async (): Promise<PriceAnalytics[]> => {
+  const response = await axios.get<PriceAnalytics[]>(`${API_URL}/PriceAnalytics`);
   return response.data;
 }
 

@@ -43,33 +43,25 @@ public class RoomTypeController : ControllerBase
     [HttpGet("availability/{startDate}/{endDate}")]
     public async Task<ActionResult<IEnumerable<RoomType>>> GetAvailableRoomTypes(DateOnly startDate, DateOnly endDate)
     {
-        // Pobierz wszystkie rezerwacje pokoi, które kolidują z podanym zakresem dat
-        var reservedRoomIds = await _context.room_reservation
-            .Include(rr => rr.Reservation)
-            .Where(rr =>
-                rr.Reservation != null &&
-                (
-                    (rr.Reservation.StartDate < endDate && rr.Reservation.EndDate > startDate)
+        var availableRoomTypeIds = await _context.room
+            .Where(room => !_context.room_reservation
+                .Include(rr => rr.Reservation)
+                .Any(rr =>
+                    rr.RoomId == room.Id &&
+                    rr.RoomTypeId == room.RoomTypeId &&
+                    rr.Reservation != null &&
+                    rr.Reservation.StartDate < endDate &&
+                    rr.Reservation.EndDate > startDate
                 )
             )
-            .Select(rr => new { rr.RoomId, rr.RoomTypeId })
-            .ToListAsync();
-
-        // Zbuduj HashSet z zajętych pokoi (Id + RoomTypeId jako klucz złożony)
-        var reservedSet = new HashSet<(string, int)>(reservedRoomIds.Select(x => (x.RoomId, x.RoomTypeId)));
-
-        // Pobierz wszystkie pokoje, które NIE są zajęte w tym okresie
-        var availableRoomTypes = await _context.room
-            .Where(r => !reservedSet.Contains(new ValueTuple<string, int>(r.Id, r.RoomTypeId)))
             .Select(r => r.RoomTypeId)
             .Distinct()
             .ToListAsync();
 
-        // Zwróć typy pokoi, które mają dostępny przynajmniej jeden pokój
         var result = await _context.room_type
             .Include(rt => rt.Hotel)
             .Include(rt => rt.RoomStandard)
-            .Where(rt => availableRoomTypes.Contains(rt.Id))
+            .Where(rt => availableRoomTypeIds.Contains(rt.Id))
             .ToListAsync();
 
         return Ok(result);

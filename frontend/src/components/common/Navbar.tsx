@@ -1,4 +1,4 @@
-import { isAdmin, isTokenExpired } from '../../services/jwtUtils'
+import { isAdmin, isClient, isTokenExpired } from '../../services/jwtUtils'
 import { Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../services/AuthContext';
@@ -37,6 +37,15 @@ export default function Navbar() {
             >
                 Room Availability
             </Button>
+            {isClient(token) && (
+                <Button
+                    variant="primary"
+                    className="my-3 me-2"
+                    onClick={() => navigate("/my_reservations")}
+                >
+                    My reservations
+                </Button>
+            )}
             {isAdmin(token) && (
                 <Button
                     variant="warning"

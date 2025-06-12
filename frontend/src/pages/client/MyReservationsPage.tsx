@@ -41,7 +41,7 @@ const MyReservationsPage = () => {
                             <th>Reservation ID</th>
                             <th>Check-in Date</th>
                             <th>Check-out Date</th>
-                            <th>totalPrice</th>
+                            <th>Total Price</th>
                         </tr>
                     </thead>
                     <tbody>

@@ -69,16 +69,8 @@ CREATE OR REPLACE FUNCTION refresh_on_client_change()
 RETURNS trigger AS $$
 BEGIN
     REFRESH MATERIALIZED VIEW CONCURRENTLY Client;
-
-    -- If this client is also a company
-    IF EXISTS (SELECT 1 FROM company_t WHERE client_id = NEW.client_id) THEN
-        REFRESH MATERIALIZED VIEW CONCURRENTLY Company;
-    END IF;
-
-    -- If this client is also a person
-    IF EXISTS (SELECT 1 FROM person_t WHERE client_id = NEW.client_id) THEN
-        REFRESH MATERIALIZED VIEW CONCURRENTLY Person;
-    END IF;
+    REFRESH MATERIALIZED VIEW CONCURRENTLY Company;
+    REFRESH MATERIALIZED VIEW CONCURRENTLY Person;
 
     RETURN NULL;
 END;

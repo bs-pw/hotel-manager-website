@@ -83,22 +83,44 @@ body {
 }
 
 /* Reservations.tsx */
-.date-reservation-container {
-    max-width: auto;
-    margin: "0 auto";
-    margin-right: 8px;
-    margin-top: 20px;
-    padding-top: 20px;
+.reservation-form {
     display: flex;
     flex-direction: row;
-    gap: auto;
+    gap: 32px;
+    margin: 0 auto;
+    margin-top: 20px;
+    padding-top: 20px;
+    width: 100%;
+    align-items: flex-start;
+}
 
+.reservation-data-container {
+    flex: 2 1 0;
+    min-width: 300px;
+    max-width: 600px;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.reservation-date-container {
+    flex: 1 1 0;
+    max-width: 300px;
+    min-width: 180px;
+    margin-left: 0;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
 }
 
 .check-in,
-.check-out,
-.reservation-btn {
-    margin: 50px;
+.check-out {
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 300px;
     width: auto;
     height: fit-content;
 }
+
+.reservation-btn {}

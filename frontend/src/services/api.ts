@@ -53,8 +53,11 @@ export interface RoomStatus {
 
 export interface Room {
   id: string;
-  roomStatus: RoomStatus;
-  roomType: RoomType;
+  roomStatus?: RoomStatus;
+  roomStatusId?: number;
+  roomType?: RoomType;
+  roomTypeId?: number;
+  floorNumber?: number;
   hotel?: Hotel;
 }
 
@@ -234,6 +237,38 @@ export const getRoomsByHotelId = async (hotelId: string): Promise<Room[]> => {
   return response.data;
 };
 
+export const getRoom = async (id: string): Promise<Room> => {
+  const response = await axios.get<Room>(`${API_URL}/room/${id}`);
+  return response.data;
+};
+
+export const deleteRoom = async (id: string): Promise<void> => {
+  await axios.delete(`${API_URL}/room/${id}`);
+};
+
+export const createRoom = async (room: Omit<Room, 'id'>): Promise<Room> => {
+  const response = await axios.post<Room>(`${API_URL}/room`, room);
+  return response.data;
+};
+
+export const updateRoom = async (id: string, room: Omit<Room, 'id'>): Promise<Room> => {
+  const response = await axios.put<Room>(`${API_URL}/room/${id}`, room);
+  return response.data;
+};
+
+// RoomStatus
+export const getRoomStatus = async (): Promise<RoomStatus[]> => {
+  const response = await axios.get<RoomStatus[]>(`${API_URL}/roomstatus`);
+  return response.data;
+};
+
+// RoomType
+export const getRoomTypes = async (): Promise<RoomType[]> => {
+  const response = await axios.get<RoomType[]>(`${API_URL}/roomtype`);
+  return response.data;
+};
+
+// Room Standard
 
 export const getRoomStandards = async (): Promise<RoomStandard[]> => {
   const response = await axios.get<RoomStandard[]>(`${API_URL}/roomstandard`);

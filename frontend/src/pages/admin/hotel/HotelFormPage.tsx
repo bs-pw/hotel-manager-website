@@ -1,17 +1,3 @@
-/*
-{
-  "name": "string",
-  "category": "string",
-  "country": "string",
-  "address": "string",
-  "postalCode": "string",
-  "checkInTime": "string",
-  "checkOutTime": "string",
-  "phoneNumber": "string",
-  "email": "string",
-  "description": "string"
-}
-  */
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getHotel, createHotel, updateHotel, Hotel } from '../../../services/api';
@@ -88,7 +74,7 @@ const HotelFormPage = () => {
 
     return (
         <div className="container mt-4">
-            <h2>{hotel.id ? 'Edit Amenity' : 'Add Amenity'}</h2>
+            <h2>{hotel.id ? 'Edit' : 'Add'} Hotel</h2>
             <form onSubmit={handleSubmit}>
                 <FormInput name='name' labelName='Name' type='text' defaultValue={hotel.name} />
                 <FormInput name='category' labelName='Category' type='text' defaultValue={hotel.category} />

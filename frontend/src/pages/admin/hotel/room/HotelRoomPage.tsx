@@ -64,15 +64,10 @@ const HotelRoomPage = () => {
         navigate(`edit/` + e.currentTarget.value);
     }
 
-    const handleView = async (e: React.MouseEvent<HTMLButtonElement>) => {
-        e.preventDefault();
-        navigate(e.currentTarget.value);
-    }
-
     return (
         <>
             <Link to="add" className='nav-link text-primary' style={{ fontSize: "1.2em" }}><i className="bi bi-plus-lg"></i> Add</Link >
-            <List listName='Rooms List' adminButtons={true} columnNames={columnNames} data={displayRooms} error={error} id="id" handleDelete={handleDelete} handleEdit={handleEdit} userButtons={false} handleView={handleView} />
+            <List listName='Rooms List' adminButtons={true} columnNames={columnNames} data={displayRooms} error={error} id="id" handleDelete={handleDelete} handleEdit={handleEdit} />
         </>
     )
 }

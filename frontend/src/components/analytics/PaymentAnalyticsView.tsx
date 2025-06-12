@@ -11,13 +11,12 @@ import {
     Legend,
     ChartOptions
 } from 'chart.js';
-import { getPaymentAnalytics, getPaymentMethods, PaymentAnalytics, PaymentMethod } from '../../services/api';
+import { getPaymentAnalytics, PaymentAnalytics } from '../../services/api';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 const PaymentAnalyticsView = () => {
     const [data, setData] = useState<PaymentAnalytics[]>([]);
-    const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -25,10 +24,8 @@ const PaymentAnalyticsView = () => {
         const fetchData = async () => {
             try {
                 const result = await getPaymentAnalytics();
-                const pM = await getPaymentMethods();
-                setLoading(false);
                 setData(result);
-                setPaymentMethods(pM);
+                setLoading(false);
             } catch (err) {
                 setError('Failed to fetch');
                 setLoading(false);
@@ -47,43 +44,35 @@ const PaymentAnalyticsView = () => {
         return <div>{error}</div>;
     }
 
-    const chartData = (() => {
-        const labelsSet = new Set<string>();
-        const methodsSet = new Set<number>();
-        const dataMap = new Map<string, Map<number, number>>();
+    const labelsSet = new Set<string>();
+    const methodsMap = new Map<number, string>();
+    const dataMap = new Map<string, Map<number, number>>();
 
-        for (const entry of data) {
-            const dateKey = `${entry.year}-${String(entry.month).padStart(2, '0')}`;
-            labelsSet.add(dateKey);
-            methodsSet.add(entry.paymentMethodMethodId);
-
-            if (!dataMap.has(dateKey)) {
-                dataMap.set(dateKey, new Map());
-            }
-
-            dataMap.get(dateKey)!.set(entry.paymentMethodMethodId, entry.totalRevenue);
+    for (const entry of data) {
+        const dateKey = `${entry.year}-${String(entry.month).padStart(2, '0')}`;
+        labelsSet.add(dateKey);
+        if (entry.paymentMethod) {
+            methodsMap.set(entry.paymentMethod.methodId, entry.paymentMethod.methodName);
         }
+        if (!dataMap.has(dateKey)) {
+            dataMap.set(dateKey, new Map());
+        }
+        dataMap.get(dateKey)!.set(entry.paymentMethod?.methodId ?? 0, entry.totalRevenue);
+    }
 
-        const labels = Array.from(labelsSet).sort();
-        const methodIds = Array.from(methodsSet).sort();
+    const labels = Array.from(labelsSet).sort();
+    const methodIds = Array.from(methodsMap.keys()).sort();
 
-        const datasets = methodIds.map((methodId, idx) => {
-            const method = paymentMethods.find(pm => pm.methodId === methodId);
-            return {
-                label: method ? method.methodName : `Method ${methodId}`,
-                data: labels.map(
-                    (label) => dataMap.get(label)?.get(methodId) ?? 0
-                ),
-                backgroundColor: `hsl(${(idx * 60) % 360}, 70%, 60%)`
-            };
-        });
+    const datasets = methodIds.map((methodId, idx) => ({
+        label: methodsMap.get(methodId) ?? `Method ${methodId}`,
+        data: labels.map(label => dataMap.get(label)?.get(methodId) ?? 0),
+        backgroundColor: `hsl(${(idx * 60) % 360}, 70%, 60%)`
+    }));
 
-        return {
-            labels,
-            datasets
-        };
-    })();
-
+    const chartData = {
+        labels,
+        datasets
+    };
 
     const chartOptions: ChartOptions<'bar'> = {
         responsive: true,
@@ -106,7 +95,7 @@ const PaymentAnalyticsView = () => {
                     <tr>
                         <th>Year</th>
                         <th>Month</th>
-                        <th>Payment Method ID</th>
+                        <th>Payment Method</th>
                         <th>Transactions</th>
                         <th>Total Revenue</th>
                         <th>Avg. Transaction Value</th>
@@ -117,7 +106,7 @@ const PaymentAnalyticsView = () => {
                         <tr key={idx}>
                             <td>{entry.year}</td>
                             <td>{entry.month}</td>
-                            <td>{entry.paymentMethodMethodId}</td>
+                            <td>{entry.paymentMethod?.methodName ?? entry.paymentMethodId}</td>
                             <td>{entry.transactionCount}</td>
                             <td>{entry.totalRevenue}</td>
                             <td>{entry.averageTransactionValue}</td>

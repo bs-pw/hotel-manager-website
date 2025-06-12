@@ -2,15 +2,25 @@ import React, { useEffect } from 'react'
 import { useState } from "react";
 import { Nav } from "react-bootstrap";
 import { useNavigate } from 'react-router-dom';
-import { PersonalRegistration, CompanyRegistration, registerCompany, registerPersonal } from '../../services/api';
+import { PersonalRegistration, CompanyRegistration, registerCompany, registerPersonal, PreferredLanguage, getPreferredLanguages } from '../../services/api';
 
 const RegistrationPage = () => {
     const [activeTab, setActiveTab] = useState("personal");
+    const [preferedLanguage, setPreferedLanguage] = useState<PreferredLanguage[]>([]);
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
 
     useEffect(() => {
-
+        const fetchPreferredLanguages = async () => {
+            try {
+                const languages = await getPreferredLanguages();
+                setPreferedLanguage(languages);
+            } catch (err) {
+                console.error("Failed to fetch preferred languages:", err);
+                setError("Failed to load preferred languages.");
+            }
+        }
+        fetchPreferredLanguages();
     }, []);
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -84,10 +94,11 @@ const RegistrationPage = () => {
                 <div className="mb-3">
                     <label htmlFor="language" className="form-label">Preferred Language</label>
                     <select className="form-select" id="language" defaultValue="en">
-                        <option value="1">English</option>
-                        <option value="2">Deutsch</option>
-                        <option value="3">Français</option>
-                        <option value="4">Español</option>
+                        {preferedLanguage.map((lang) => (
+                            <option key={lang.languageId} value={lang.languageId}>
+                                {lang.languageName}
+                            </option>
+                        ))}
                     </select>
                 </div>
                 <Nav

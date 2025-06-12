@@ -132,11 +132,11 @@ export interface PaymentMethod {
 export interface PaymentAnalytics {
   year: number;
   month: number;
-  paymentMethodMethodId: number;
+  paymentMethodId: number;
   transactionCount: number;
   totalRevenue: number;
   averageTransactionValue: number;
-  paymentMethod: null
+  paymentMethod: PaymentMethod;
 }
 
 export interface PriceAnalytics {
@@ -169,8 +169,8 @@ export interface PersonalRegistration {
 }
 
 export interface PreferredLanguage {
-  id: number;
-  name: string;
+  languageId: number;
+  languageName: string;
 }
 
 axios.interceptors.request.use((config) => {

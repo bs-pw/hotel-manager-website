@@ -81,7 +81,6 @@ public class DynamicPriceController : ControllerBase
             price += basePrice;
             }
 
-            // działa inaczej, ale wcześniej w ogóle nie działało, xd 
             if (!weekendAdjusted && (currentDate.DayOfWeek == DayOfWeek.Friday || currentDate.DayOfWeek == DayOfWeek.Saturday))
             {
                 price += basePrice * 1.15m;

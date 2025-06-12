@@ -33,4 +33,5 @@ public class CreateReservationDto
     public DateOnly StartDate { get; set; }
     public DateOnly EndDate { get; set; }
     public int NumberOfGuests { get; set; }
+    public int RoomTypeId { get; set; }
 }

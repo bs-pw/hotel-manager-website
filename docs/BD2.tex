@@ -1,0 +1,421 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `polish' to change the document language
+\usepackage[polish]{babel}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{algpseudocode}
+\usepackage{amsfonts}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstdefinelanguage{SQL}{
+  morekeywords={SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, PROCEDURE, FUNCTION, RETURNS, BEGIN, END, LANGUAGE, TRIGGER, RETURN, NULL, REFRESH, MATERIALIZED, VIEW, CONCURRENTLY},
+  sensitive=false,
+  morecomment=[l]{--},
+  morestring=[b]',
+}
+
+\lstset{
+  language=SQL,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{red},
+  frame=single,
+  breaklines=true,
+  captionpos=b,
+}
+
+\lstdefinelanguage{CSharp}{
+  morekeywords={abstract, as, base, bool, break, byte, case, catch, char, checked, class, const, continue, decimal, default, delegate, do, double, else, enum, event, explicit, extern, false, finally, fixed, float, for, foreach, goto, if, implicit, in, int, interface, internal, is, lock, long, namespace, new, null, object, operator, out, override, params, private, protected, public, readonly, ref, return, sbyte, sealed, short, sizeof, stackalloc, static, string, struct, switch, this, throw, true, try, typeof, uint, ulong, unchecked, unsafe, ushort, using, virtual, void, volatile, while, var, async, await},
+  keywordsprefix=@,
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]',
+  morestring=[b]@",
+}
+
+\lstset{
+  language=CSharp,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{green!60!black}\itshape,
+  stringstyle=\color{red},
+  numberstyle=\tiny\color{gray},
+  frame=single,
+  frameround=tttt,
+  breaklines=true,
+  breakatwhitespace=true,
+  captionpos=b,
+  showstringspaces=false,
+  tabsize=4,
+  columns=flexible,
+  numbers=left,
+  numbersep=5pt,
+  xleftmargin=10pt,
+  escapeinside={(*@}{@*)},
+  morekeywords=[2]{SqlQuery, AsNoTracking, FirstOrDefaultAsync, Database},
+  keywordstyle=[2]\color{purple}\bfseries,
+}
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Projekt Bazy Danych 2 grupa 08 - Dokumentacja Techniczna}
+\author{Borkowski Maciej, Kwaśniak Jakub, Potera Hubert, Skręta Patryk, Wnorowski Krzysztof}
+
+\begin{document}
+\maketitle
+
+\section{Problematyka projektu}
+Celem naszego projektu było stworzenie aplikacji wraz z modelem bazy danych umożliwiające sprawny oraz skuteczny sposób rezerwacji miejsc hotelowych o dynamicznie zmieniających się cenach. Aplikacja umożliwia zarówno użytkownikom końcowym dokonywanie rezerwacji, jak i administratorowi podgląd statystyk oraz monitorowanie systemu.
+
+\section{Funkcjonalności w projekcie}
+% \subsection{...}
+W ramach projektu powstała aplikacja webowa wraz z rozbudowaną bazą danych. Użytkownik ma możliwość zarezerwowania pokoju w danym hotelu. Cena jest dynamicznie wyznaczana na podstawie bazowej ceny tego typu pokoju, dnia tygodnia rezerwacji, sezonu oraz zajętości hotelu podczas pobytu. Możliwe jest również zalogowanie się jako użytkownik ze specjalnymi uprawnieniami, aby podglądać rezerwacje, modyfikować dane pokoi i hoteli oraz analizować działanie firmy poprzez statystyki.
+
+\section{Technologie użyte w projekcie}
+
+\subsection{Backend i API}
+Backend aplikacji został zaimplementowany w języku C\# z wykorzystaniem platformy .NET (ASP.NET Core). Do komunikacji z bazą danych użyto biblioteki Entity Framework Core, która umożliwia mapowanie obiektowo-relacyjne oraz wygodne zarządzanie migracjami i zapytaniami. Automatyczne testy jednostkowe i integracyjne realizowane są przy pomocy frameworka NUnit oraz biblioteki Moq do mockowania zależności. Do automatycznej generacji dokumentacji API oraz interaktywnego testowania endpointów wykorzystano Swagger (pakiet Swashbuckle).
+
+\subsection{Frontend}
+Interfejs użytkownika został przygotowany w technologii React.js. Do zarządzania zależnościami i budowania projektu wykorzystano narzędzia Node.js oraz Vite.
+
+\subsection{Baza Danych}
+Warstwa danych została oparta o system zarządzania bazą danych PostgreSQL, uruchamiany w dedykowanym kontenerze Docker. Struktura bazy, widoki, funkcje, procedury oraz dane testowe są automatycznie ładowane podczas inicjalizacji kontenera dzięki odpowiednio przygotowanym skryptom SQL. Takie podejście zapewnia pełną powtarzalność środowiska oraz łatwość wdrażania i testowania zmian w strukturze bazy.
+
+\subsection{Konteneryzacja i automatyzacja}
+Wszystkie komponenty systemu (baza danych, backend, frontend, testy) są uruchamiane jako osobne kontenery Docker, zarządzane przez Docker Compose. Pozwala to na szybkie uruchomienie całego środowiska deweloperskiego lub testowego na dowolnej maszynie, niezależnie od systemu operacyjnego i lokalnych ustawień. Dzięki temu proces wdrożenia oraz testowania jest zautomatyzowany i
+
+\section{Baza danych}
+\subsection{Modele Pojęciowy i Relacyjny}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{logical.png}
+    \caption{\textbf{Model Pojęciowy} – Zastosowano podtypy, łuki, relacje identyfikujące, opcjonalne itp. Tabele analityczne są zaznaczone kolorem zielonym.}
+    \label{fig:conceptual-model}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{relational.png}
+    \caption{\textbf{Model Relacyjny} - Podtyp klientów zrealizowano implementacją hybrydową. Pozwala ona na wydajną obsługę zarówno nadtypu jak i podtypu, przy założeniu braku zmian przynależności do podtypu. Łuk użytkowników aplikacji zrealizowano po przez implementacje jawną. }
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+\subsection{Opis głównych tabel bazy danych}
+
+\begin{itemize}
+  \item \textbf{hotel} – Przechowuje podstawowe informacje o hotelach: nazwa, kategoria, adres, kraj, godziny zameldowania i wymeldowania, dane kontaktowe oraz opis.
+  
+  \item \textbf{room\_type} – Definiuje typy pokoi dostępnych w hotelach. Zawiera odniesienie do hotelu, nazwę typu, pojemność oraz standard pokoju.
+  
+  \item \textbf{room} – Zawiera wszystkie pokoje w hotelach. Każdy pokój jest powiązany z typem pokoju i posiada numer piętra, status oraz datę ostatniego sprzątania. Klucz główny jest złożony: identyfikator pokoju i typ pokoju.
+  
+  \item \textbf{reservation} – Reprezentuje rezerwacje dokonywane przez klientów. Zawiera odniesienie do klienta, daty pobytu, liczbę gości oraz całkowitą cenę.
+  
+  \item \textbf{room\_reservation} – Łączy rezerwacje z pokojami (relacja wiele-do-wielu). Klucz główny: identyfikator rezerwacji, identyfikator pokoju i typ pokoju.
+  
+  \item \textbf{client\_t} – Przechowuje klientów (osoby i firmy) oraz ich preferowany język.
+  
+  \item \textbf{company\_t} – Szczegóły firm jako klientów: nazwa firmy oraz NIP.
+  
+  \item \textbf{person\_t} – Szczegóły osób jako klientów: imię, nazwisko, data urodzenia, płeć.
+  
+  \item \textbf{price} – Ceny za typy pokoi wraz z okresem obowiązywania.
+  
+  \item \textbf{payment} – Informacje o płatnościach: metoda, kwota, data, powiązana rezerwacja.
+  
+  \item \textbf{room\_facility} – Udogodnienia w danym typie pokoju oraz ich liczba.
+  
+  \item \textbf{reservation\_state\_chronology} – Historia zmian stanów rezerwacji: data i nowy stan.
+  
+  \item \textbf{user\_type} – Typy użytkowników systemu (administrator, pracownik, klient).
+  
+  \item \textbf{app\_user} – Użytkownicy systemu: login/email, hasło (hash), powiązania oraz typ.
+  
+  \item \textbf{amenity\_type} – Słownik typów udogodnień dostępnych w hotelach (np. Wi-Fi, basen).
+  
+  \item \textbf{amenity\_in\_hotel} – Udogodnienia dostępne w danym hotelu oraz ich lokalizacja.
+  
+  \item \textbf{preferred\_language} – Obsługiwane języki preferowane przez klientów.
+  
+  \item \textbf{employee} – Pracownicy hotelu: imię, nazwisko.
+  
+  \item \textbf{contact\_information\_type} – Typy informacji kontaktowych (email, telefon, adres).
+  
+  \item \textbf{contact\_information} – Dane kontaktowe klientów lub pracowników.
+  
+  \item \textbf{contact\_information\_field} – Powiązania informacji kontaktowych z klientami.
+  
+  \item \textbf{extras\_type} – Typy dodatkowych usług (śniadanie, parking, transfer).
+  
+  \item \textbf{reservations\_extra} – Dodatkowe usługi powiązane z rezerwacją (np. liczba śniadań).
+  
+  \item \textbf{room\_standard} – Standardy pokoi (Deluxe, Standard, Economy).
+  
+  \item \textbf{room\_status} – Statusy pokoi (dostępny, zajęty, w sprzątaniu).
+  
+  \item \textbf{payment\_method} – Dostępne metody płatności (karta, gotówka, przelew).
+  
+  \item \textbf{payment\_analytics} – Analityka płatności: liczba transakcji, suma, średnia wartość.
+  
+  \item \textbf{client\_analytics} – Analityka klientów: preferowany typ pokoju, liczba rezerwacji.
+  
+  \item \textbf{price\_analytics} – Analityka cen: min. i maks. cena dla typu pokoju w miesiącu.
+  
+  \item \textbf{guest\_history} – Historia pobytów gości: daty zameldowania/wymeldowania, osoba, pokój.
+  
+  \item \textbf{reservation\_state} – Słownik stanów rezerwacji (potwierdzona, opłacona, anulowana).
+\end{itemize}
+
+\subsection{Funkcjonalności bazy danych}
+
+\subsubsection*{Procedury składowane}
+\begin{itemize}
+    \item \textbf{insert\_company} – Dodaje nową firmę jako klienta, tworząc odpowiednie rekordy w tabelach klient i firma. Obsługuje wyjątki i rollback.
+ 
+    \item \textbf{insert\_person} – Dodaje nową osobę jako klienta, tworząc rekordy w tabelach klient i osoba. Obsługuje wyjątki i rollback.
+    \item \textbf{each\_month\_update\_price\_analytics} – Wstawia do tabeli analitycznej minimalną i maksymalną cenę dla każdego typu pokoju na początku miesiąca, jeśli nie istnieje już rekord dla danego miesiąca.
+\end{itemize}
+
+\subsubsection*{Funkcje}
+\begin{itemize}
+    \item \textbf{refresh\_on\_company\_change}, \textbf{refresh\_on\_person\_change}, \textbf{refresh\_on\_client\_change} – Odświeżają widoki materializowane po zmianach w odpowiednich tabelach.
+    \item \textbf{update\_client\_analytics} – Po każdej nowej rezerwacji pokoju aktualizuje statystyki klienta: preferowany typ pokoju i liczbę rezerwacji.
+       \begin{lstlisting}[language=SQL, caption=Procedura update\_client\_analytics]
+CREATE OR REPLACE FUNCTION update_client_analytics()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_preferred_room INTEGER;
+    v_client_id INTEGER;
+BEGIN
+    SELECT
+        r.client_client_id
+    INTO v_client_id
+    FROM room_reservation rr INNER JOIN reservation r ON rr.reservation_reservation_id = r.reservation_id
+    WHERE rr.reservation_reservation_id = NEW.reservation_reservation_id;
+
+    SELECT
+        rr.room_room_type_room_type_id
+    INTO v_preferred_room
+    FROM reservation r INNER JOIN room_reservation rr ON r.reservation_id = rr.reservation_reservation_id
+    WHERE r.client_client_id = v_client_id
+    GROUP BY rr.room_room_type_room_type_id
+    ORDER BY COUNT(*) DESC
+    LIMIT 1;
+INSERT INTO client_analytics (
+client_client_id, year, month, preferred_room, total_bookings_count
+)
+VALUES (
+    v_client_id,
+    EXTRACT(YEAR FROM  CURRENT_DATE),    
+    EXTRACT(MONTH FROM  CURRENT_DATE),
+    v_preferred_room,
+    1
+)
+ON CONFLICT (client_client_id, year, month)
+DO UPDATE SET
+    preferred_room = EXCLUDED.preferred_room,
+    total_bookings_count = client_analytics.total_bookings_count + 1;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+    \end{lstlisting}
+    \item \textbf{update\_payment\_analytics} – Po każdej nowej płatności aktualizuje statystyki płatności: suma, liczba transakcji, średnia wartość.
+            \begin{lstlisting}[language=SQL, caption=Funkcja update\_payment\_analytics]
+CREATE OR REPLACE FUNCTION update_payment_analytics()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO payment_analytics (
+    payment_method_method_id, year, month, total_revenue, transaction_count, average_transaction_value
+)
+VALUES (
+    NEW.payment_method_method_id,
+    EXTRACT(YEAR FROM NEW.payment_date),
+    EXTRACT(MONTH FROM NEW.payment_date),
+    NEW.amount,
+    1,
+    NEW.amount
+)
+ON CONFLICT (payment_method_method_id, year, month)
+DO UPDATE SET
+    total_revenue = payment_analytics.total_revenue + EXCLUDED.total_revenue,
+    transaction_count = payment_analytics.transaction_count + 1,
+    average_transaction_value = (payment_analytics.total_revenue + EXCLUDED.total_revenue)::numeric / (payment_analytics.transaction_count + 1);
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+    \end{lstlisting}
+    \item \textbf{update\_price\_analytics} – Po każdej nowej cenie aktualizuje statystyki cen: minimalna i maksymalna cena dla typu pokoju.
+        \begin{lstlisting}[language=SQL, caption=Funkcja update\_price\_analytics]
+CREATE OR REPLACE FUNCTION update_price_analytics()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO price_analytics (
+    room_type_room_type_id, year, month, min_price, max_price
+)
+VALUES (
+    NEW.room_type_room_type_id,
+    EXTRACT(YEAR FROM  NEW.valid_from),    
+    EXTRACT(MONTH FROM  NEW.valid_from),
+    NEW.price,
+    NEW.price
+)
+ON CONFLICT (room_type_room_type_id, year, month)
+DO UPDATE SET
+    min_price = LEAST(EXCLUDED.min_price, price_analytics.min_price),
+    max_price = GREATEST(EXCLUDED.min_price, price_analytics.max_price);
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+    \end{lstlisting}
+    \item \textbf{hotel\_occupancy} – Zwraca procentowe obłożenie hotelu na dany dzień.
+\end{itemize}
+ Na procedurach składowanych opierają się na przykład grafy obserwowalne na panelu administratora:
+ \begin{figure}
+     \centering
+     \includegraphics[width=0.8\linewidth]{analytics.png}
+     \caption{Przykładowy graf pokazujący częstość używanych metod płatności }
+     \label{fig:enter-label}
+ \end{figure}
+\subsubsection*{Triggery}
+\begin{itemize}
+    \item \textbf{Widoki materializowane} – Triggery odświeżają widoki \texttt{Client}, \texttt{Company}, \texttt{Person} po zmianach w odpowiednich tabelach, po przez wywołanie funkcji: \textf{refresh\_on\_company\_change}, \textf{refresh\_on\_person\_change} lub  \textf{refresh\_on\_client\_change}.
+    \item \textbf{Analityka} – Triggery aktualizują analitykę klienta, płatności i cen po każdej zmianie w bazie, po przez wywołanie funkcji: \textf{update\_client\_analytics} \textf{update\_payment\_analytics} lub \textf{update\_price\_analytics}.
+\end{itemize}
+
+\subsubsection*{Widoki materializowane}
+\begin{itemize}
+    \item \textbf{Client} – Łączy dane z tabel klienta, firmy i osoby w jeden widok klienta.
+    \item \textbf{Company} – Widok firmowych klientów.
+    \item \textbf{Person} – Widok osobowych klientów.
+\end{itemize}
+
+\subsubsection*{Funkcje analityczne}
+\begin{itemize}
+    \item \textbf{update\_client\_analytics} – Wyznacza preferowany typ pokoju klienta i liczbę rezerwacji w danym miesiącu.
+    \item \textbf{update\_payment\_analytics} – Zlicza sumę wpłat, liczbę transakcji i średnią wartość transakcji dla każdej metody płatności w danym miesiącu.
+    \item \textbf{update\_price\_analytics} – Wyznacza minimalną i maksymalną cenę dla każdego typu pokoju w danym miesiącu.
+    \item \textbf{hotel\_occupancy} – Oblicza procentowe obłożenie hotelu na dany dzień.
+                \begin{lstlisting}[language=CSharp, caption=Funkcja update\_payment\_analytics]
+        // Przykładowe użycie w kodzie po stronie backendu. Używane do określania dynamicznie ceny pokoju.
+        var occupancyResult = await _context
+        .Database
+        .SqlQuery<HotelOccupancyResult>($"SELECT hotel_occupancy({hotelId}, {currentDate:yyyy-MM-dd}::DATE) AS hotel_occupancy")
+        .AsNoTracking()
+        .FirstOrDefaultAsync();
+        occupancyRate = (int)(occupancyResult?.hotel_occupancy ?? 0);
+    \end{lstlisting}
+\end{itemize}
+
+\subsubsection*{Opis powiązań i logiki}
+\begin{itemize}
+    \item Rezerwacje pokoi (\texttt{room\_reservation}) są powiązane z rezerwacjami i pokojami (relacja wiele-do-wielu).
+    \item Widoki materializowane pozwalają na szybki dostęp do połączonych danych klientów, firm i osób.
+    \item Triggery dbają o automatyczne odświeżanie widoków i aktualizację danych analitycznych po każdej zmianie w bazie.
+    \item Procedury umożliwiają bezpieczne i atomowe dodawanie klientów (firm i osób).
+    \item Funkcje analityczne pozwalają na bieżąco analizować preferencje klientów, skuteczność metod płatności i zmiany cen.
+\end{itemize}
+
+\subsubsection*{Testy}
+W pliku \texttt{tests.sql} znajdują się testy sprawdzające poprawność działania procedur i triggerów. Włączają się one automatycznie przy budowaniu bazy, po wprowadzeniu danych inicjalizacyjnych i zapewniają integralność oraz spójność danych poprzez:
+\begin{itemize}
+\item Testy poprawności dodawania firmy i osoby.
+\item Testy odświeżania widoków po zmianach w danych.
+\item Testy działania triggerów analitycznych.
+\item Testy zachowania ograniczeń integralności przy operacjach modyfikujących dane.
+\item Testy poprawności działania procedur zapisujących dane analityczne.
+\end{itemize}
+Przykładowe testy:
+        \begin{lstlisting}[language=SQL, caption=Test insert\_company]
+DO $$
+DECLARE
+    v_company_id INT;
+    v_client_id INT;
+BEGIN
+    CALL insert_company(1, 'TestCorp1', '123456781');
+    
+    SELECT company_t.client_id
+    INTO v_company_id
+    FROM company_t
+    WHERE company_name = 'TestCorp1';
+
+    SELECT client_t.client_id
+    INTO v_client_id
+    FROM client_t inner JOIN company_t ON client_t.client_id = company_t.client_id
+    WHERE company_name = 'TestCorp1';
+
+
+    IF v_company_id IS NULL OR v_client_id IS NULL THEN
+        RAISE EXCEPTION 'Test insert_company FAILED: company not inserted.';
+    ELSE
+        RAISE NOTICE 'Test insert_company PASSED.';
+    END IF;
+    rollback;
+END;
+$$;
+        \end{lstlisting}
+        \begin{lstlisting}[language=SQL, caption=Test: payment\_analytics\_trigger (update\_payment\_analytics)]
+DO $$
+DECLARE
+    
+    v_transaction_count INT;
+    v_total_revenue  INT;
+    v_average_transaction_value INT;
+BEGIN
+    SELECT transaction_count  , total_revenue  , average_transaction_value 
+    INTO v_transaction_count, v_total_revenue, v_average_transaction_value
+    FROM payment_analytics
+    WHERE year = 2023 AND month = 10 AND payment_method_method_id = 1;
+    
+    
+    IF v_transaction_count!=1 OR v_total_revenue!=500 OR  v_average_transaction_value != 500 THEN
+        RAISE EXCEPTION 'Test1 payment_analytics_trigger FAILED: Analytics table not working right.';
+    ELSE
+        RAISE NOTICE 'Test1 payment_analytics_trigger PASSED.';
+    END IF;
+    
+
+    INSERT INTO reservation  (client_client_id, start_date, end_date, total_price, number_of_guests)
+    VALUES 
+    (2, TO_DATE('2023-10-26', 'YYYY-MM-DD'), TO_DATE('2023-10-29', 'YYYY-MM-DD'), 450.00, 2);
+    INSERT INTO payment (payment_method_method_id, amount, payment_date, reservation_reservation_id) VALUES 
+    (1, 450.00, TO_DATE('2023-10-24', 'YYYY-MM-DD'), 1);
+
+    
+    SELECT transaction_count  , total_revenue  , average_transaction_value 
+    INTO v_transaction_count, v_total_revenue, v_average_transaction_value
+    FROM payment_analytics
+    WHERE year = 2023 AND month = 10 AND payment_method_method_id = 1;
+    
+    
+    IF v_transaction_count!=2 OR v_total_revenue!=950  OR  v_average_transaction_value != 475 THEN
+        RAISE EXCEPTION 'Test2 payment_analytics_trigger FAILED: Analytics table not updated.';
+    ELSE
+        RAISE NOTICE 'Test2 payment_analytics_trigger PASSED.';
+    END IF;
+    
+    
+    rollback;
+END;
+$$;
+        \end{lstlisting}
+\end{document}

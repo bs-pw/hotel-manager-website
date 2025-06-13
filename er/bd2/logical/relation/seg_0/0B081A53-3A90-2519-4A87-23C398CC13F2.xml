@@ -1,18 +1,19 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_31" directorySegmentName="seg_0" id="62E8C286-B2B4-1D44-7755-7BB40D15A3E1">
-<createdBy>bytar</createdBy>
-<createdTime>2025-04-02 19:41:48 UTC</createdTime>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_56" directorySegmentName="seg_0" id="0B081A53-3A90-2519-4A87-23C398CC13F2">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-13 17:13:31 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
 <engineerTo>
 <item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
 </engineerTo>
+<sourcePk>9E59D713-5AC2-0643-BCD0-F92C9C619094</sourcePk>
 <identifying>false</identifying>
 <optionalSource>true</optionalSource>
 <optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>
-<sourceEntity>E7A9953B-0565-2AB7-054A-03E36B47573A</sourceEntity>
+<sourceEntity>04CC209E-7BD9-73B0-B75F-9FC861D67C65</sourceEntity>
 <targetCardinalityString>*</targetCardinalityString>
-<targetEntity>7AB435C2-9B39-B63A-658A-E076D4E1D828</targetEntity>
+<targetEntity>E7A9953B-0565-2AB7-054A-03E36B47573A</targetEntity>
 <transferable>true</transferable>
 <deleteRule>NO ACTION</deleteRule>
 </Relation>

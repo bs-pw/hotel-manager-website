@@ -96,7 +96,33 @@ const RoomPriceAnalyticsView = () => {
         responsive: true,
         plugins: {
             legend: {
-                position: 'top'
+                position: 'top',
+                labels: {
+                    color: "#000"
+                }
+            },
+            title: {
+                display: true,
+                text: 'Payment Analytics Overview',
+                color: "#000"
+            }
+        },
+        scales: {
+            x: {
+                grid: {
+                    color: '#000'
+                },
+                ticks: {
+                    color: '#000'
+                }
+            },
+            y: {
+                grid: {
+                    color: '#000'
+                },
+                ticks: {
+                    color: '#000'
+                }
             }
         }
     };

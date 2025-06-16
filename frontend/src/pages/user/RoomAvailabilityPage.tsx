@@ -1,4 +1,4 @@
-import type { Room, RoomType } from "../../services/api"
+import type { RoomType } from "../../services/api"
 import axios from "axios"
 import DatePicker from "react-datepicker";
 import { useNavigate } from "react-router-dom"
@@ -82,7 +82,7 @@ export default function RoomAvailabilityPage() {
                                     }}
                                     active={selectedRoom?.id === room.id}
                                 >
-                                    {room.name + '\n'}
+                                    {room.name}
                                 </ListGroup.Item>
                             )
                         )}
@@ -97,11 +97,11 @@ export default function RoomAvailabilityPage() {
                                 key={selectedRoom.id}
                             >
                                 <h3>Room Information</h3>
-                                <h5>{selectedRoom.name + '\n'}</h5>
+                                <h5>{selectedRoom.name}</h5>
 
-                                <p>Capacity: {selectedRoom.capacity + '\n'}</p>
-                                <p>Room Standard: {selectedRoom.roomStandard.name + '\n'}</p>
-                                <p>Room Standard Description: {selectedRoom.roomStandard.description + '\n'}</p>
+                                <p>Capacity: {selectedRoom.capacity}</p>
+                                <p>Room Standard: {selectedRoom.roomStandard.name}</p>
+                                <p>Room Standard Description: {selectedRoom.roomStandard.description}</p>
                             </div>
                         ) : <div style={{ color: "orange" }}>
                             "Choose room baddie"
@@ -114,15 +114,15 @@ export default function RoomAvailabilityPage() {
                                     style={{ color: "black" }}
                                     key={selectedRoom.hotel.id}
                                 >
-                                    <h3>Hotel Information {'\n'}</h3>
-                                    <h5>{selectedRoom.hotel.name + '\n'}</h5>
-                                    <p>Status: {selectedRoom.hotel.category + '\n'}</p>
-                                    <p>Description: {selectedRoom.hotel.country + '\n'}</p>
-                                    <p>Capacity: {selectedRoom.hotel.address + '\n'}</p>
+                                    <h3>Hotel Information</h3>
+                                    <h5>{selectedRoom.hotel.name}</h5>
+                                    <p>Status: {selectedRoom.hotel.category}</p>
+                                    <p>Description: {selectedRoom.hotel.country}</p>
+                                    <p>Capacity: {selectedRoom.hotel.address}</p>
                                     <p>Contact:</p>
                                     <ul>
-                                        <li>{selectedRoom.hotel.phoneNumber + '\n'}</li>
-                                        <li>{selectedRoom.hotel.email + '\n'} </li>
+                                        <li>{selectedRoom.hotel.phoneNumber}</li>
+                                        <li>{selectedRoom.hotel.email}</li>
                                     </ul>
 
                                 </div>

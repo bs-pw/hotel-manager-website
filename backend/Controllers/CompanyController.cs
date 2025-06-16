@@ -17,7 +17,7 @@ public class CompanyController : ControllerBase
         _context = context;
     }
 
-    [Authorize(Roles = "admin,employee")]
+    // [Authorize(Roles = "admin,employee")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Company>>> GetCompanies()
     {

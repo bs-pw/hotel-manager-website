@@ -5,41 +5,99 @@ import "react-datepicker/dist/react-datepicker.css";
 import { Container } from "react-bootstrap";
 import FormTextarea from "../../components/common/FormTextarea";
 import { getAppUserId } from "../../services/jwtUtils";
+import { RoomType } from "../../services/api"
 
 export default function ReservationsPage() {
     const location = useLocation();
-    const { checkIn: checkInInit, checkOut: checkOutInit } = location.state || {};
+    const { room: roomTypeInit, checkIn: checkInInit, checkOut: checkOutInit } = location.state || {};
     const navigate = useNavigate();
 
     const [userData, setUserData] = useState<any>(null)
 
+    const [reservationType, setReservationType] = useState<"person" | "company">("person")
+    const [roomPrice, setRoomPrice] = useState<number>(0);
+
+    const [firstName, setFirstName] = useState<string>("");
+    const [lastName, setLastName] = useState<string>("");
+    const [companyName, setCompanyName] = useState<string>("");
+    const [nip, setNip] = useState<string>("");
+    const [numberOfGuests, setNumberOfGuests] = useState<number>(1);
+    const [email, setEmail] = useState<string>("");
+    const [phone, setPhoneNumber] = useState<string>("");
+    const roomType: RoomType = roomTypeInit;
+    const checkIn = checkInInit ? new Date(checkInInit) : undefined;
+    const checkOut = checkOutInit ? new Date(checkOutInit) : undefined;
+
+    useEffect(() => {
+        if (!location.state || !location.state.room) {
+            navigate("/rooms_availability", { replace: true });
+        }
+    }, [location, navigate]);
+
     useEffect(() => {
         const token = localStorage.getItem("token");
         if (token) {
-            const userId = getAppUserId(token); // zakładam, że ta funkcja zwraca id
+            const userId = getAppUserId(token);
+            // console.log(userId)
             if (userId) {
-                axios.get(`/api/AppUser/me/${userId}`)
+
+                axios.get(`/api/AppUser/${userId}`, {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                })
                     .then(res => setUserData(res.data))
                     .catch(() => setUserData(null));
             }
         }
     }, []);
 
-    const [reservationType, setReservationType] = useState<"person" | "company">("person")
+    useEffect(() => {
+        async function getRoomPrice() {
+            if (!roomType || !checkIn || !checkOut) return;
+            const prices: any[] = await axios.get(`/api/Price`).then(res => res.data);
+            // console.log("Prices:", prices)
+            const foundPrice = prices.find((price: any) => {
+                return (
+                    price.roomTypeId === roomTypeInit.id
+                );
+            });
+            console.log(foundPrice)
+            if (foundPrice) {
+                setRoomPrice(foundPrice.priceValue);
+            }
+        }
+        getRoomPrice();
+        console.log("Found price: ", roomPrice)
+    }, [roomType, checkIn, checkOut]);
 
-    const [firstName, setFirstName] = useState<string>("");
-    const [lastName, setLastName] = useState<string>("");
-    const [companyName, setCompanyName] = useState<string>("");
-    const [nip, setNip] = useState<string>("");
-    const [numberOfGuests, setNumberOfGuests] = useState<Number>(1);
-    const [email, setEmail] = useState<string>("");
-    const [phone, setPhoneNumber] = useState<string>("");
-    const [checkIn, setCheckIn] = useState<Date | undefined>(
-        checkInInit ? new Date(checkInInit) : undefined
-    );
-    const [checkOut, setCheckOut] = useState<Date | undefined>(
-        checkOutInit ? new Date(checkOutInit) : undefined
-    );
+    useEffect(() => {
+        async function checkClientType() {
+            if (userData?.client.id) {
+                const clinetId = userData?.client.id;
+                console.log(clinetId)
+
+                const token = localStorage.getItem("token");
+                const companies = await axios.get(`/api/Company`, {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }).then(res => res.data);
+                const company = companies.find((c: any) => { c?.client.id === clinetId });
+
+                if (company) {
+                    setCompanyName("");
+                    setNip("");
+                    setEmail("");
+
+                }
+                else {
+
+                }
+            }
+        } checkClientType();
+    },
+    )
 
     useEffect(() => {
         if (userData) {
@@ -50,24 +108,24 @@ export default function ReservationsPage() {
         }
     }, [userData]);
 
-    useEffect(() => {
-        if (!location.state || !location.state.room) {
-            navigate("/rooms_availability", { replace: true });
-        }
-    }, [location, navigate]);
+    const nights = checkIn && checkOut
+        ? Math.ceil((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24))
+        : 0;
+    const pricePerNight = roomPrice || 0;
+    const totalPrice = nights * Number(pricePerNight);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        const clientId = userData?.id;
+        const clientId = userData?.client.id;
 
         const reservation = {
             clientId: clientId,
             totalPrice: 100,
             startDate: checkIn ? checkIn.toISOString().split('T')[0] : "",
             endDate: checkOut ? checkOut.toISOString().split('T')[0] : "",
-            numberOfGuests: 1,
-            roomTypeId: location.state?.room?.id
+            numberOfGuests: numberOfGuests,
+            roomTypeId: location.state?.id
         };
 
         try {
@@ -76,17 +134,24 @@ export default function ReservationsPage() {
                     'Content-Type': 'application/json'
                 }
             });
-            alert("Reservation sent successfully!");
+            // alert("Reservation sent successfully!");
+            console.log("Reservation sent successfully!");
             navigate("/rooms_availability");
         } catch (error) {
-            alert("Error while sending reservation!");
+            // alert("Error while sending reservation!");
+            console.log("Error while sending reservation!");
         }
     };
 
     return (
         <Container>
+
             <form onSubmit={handleSubmit}>
                 <h2 className="mb-4">Room Reservation Form</h2>
+                <div className="alert alert-info" style={{ maxWidth: 400 }}>
+                    Price for day: <b>{pricePerNight} zł</b><br />
+                    Price for stay: ({nights} {nights === 1 ? "night" : "nights"}): <b>{totalPrice} zł</b>
+                </div>
                 <div className="mb-3">
                     <label className="form-label me-3"> Reservation for: </label>
                     <input
@@ -219,7 +284,7 @@ export default function ReservationsPage() {
                                 tabIndex={-1}
                                 style={{ background: "#e9ecef", pointerEvents: "none" }} />
                         </div>
-                        <FormTextarea name="notes" labelName="Dodatkowe uwagi" />
+                        <FormTextarea name="notes" labelName="Additional Remarks" />
                     </div>
                 </div>
                 <button

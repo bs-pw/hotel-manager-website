@@ -97,7 +97,7 @@ Interfejs użytkownika został przygotowany w technologii React.js. Do zarządza
 Warstwa danych została oparta o system zarządzania bazą danych PostgreSQL, uruchamiany w dedykowanym kontenerze Docker. Struktura bazy, widoki, funkcje, procedury oraz dane testowe są automatycznie ładowane podczas inicjalizacji kontenera dzięki odpowiednio przygotowanym skryptom SQL. Takie podejście zapewnia pełną powtarzalność środowiska oraz łatwość wdrażania i testowania zmian w strukturze bazy.
 
 \subsection{Konteneryzacja i automatyzacja}
-Wszystkie komponenty systemu (baza danych, backend, frontend, testy) są uruchamiane jako osobne kontenery Docker, zarządzane przez Docker Compose. Pozwala to na szybkie uruchomienie całego środowiska deweloperskiego lub testowego na dowolnej maszynie, niezależnie od systemu operacyjnego i lokalnych ustawień. Dzięki temu proces wdrożenia oraz testowania jest zautomatyzowany i
+Wszystkie komponenty systemu (baza danych, backend, frontend, testy) są uruchamiane jako osobne kontenery Docker, zarządzane przez Docker Compose. Pozwala to na szybkie uruchomienie całego środowiska deweloperskiego lub testowego na dowolnej maszynie, niezależnie od systemu operacyjnego i lokalnych ustawień. Dzięki temu proces wdrożenia oraz testowania jest zautomatyzowany i spójny.
 
 \section{Baza danych}
 \subsection{Modele Pojęciowy i Relacyjny}
@@ -316,7 +316,7 @@ $$ LANGUAGE plpgsql;
     \item \textbf{update\_price\_analytics} – Wyznacza minimalną i maksymalną cenę dla każdego typu pokoju w danym miesiącu.
     \item \textbf{hotel\_occupancy} – Oblicza procentowe obłożenie hotelu na dany dzień.
                 \begin{lstlisting}[language=CSharp, caption=Funkcja update\_payment\_analytics]
-        // Przykładowe użycie w kodzie po stronie backendu. Używane do określania dynamicznie ceny pokoju.
+        // Przykladowe uzycie w kodzie po stronie backendu. Uzywane do okreslania dynamicznie ceny pokoju.
         var occupancyResult = await _context
         .Database
         .SqlQuery<HotelOccupancyResult>($"SELECT hotel_occupancy({hotelId}, {currentDate:yyyy-MM-dd}::DATE) AS hotel_occupancy")

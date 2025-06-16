@@ -27,7 +27,7 @@ public class ClientController : ControllerBase
             .ToListAsync();
     }
 
-    [Authorize(Roles = "admin,employee")]
+    // [Authorize(Roles = "admin,employee")]
     [HttpGet("{id}")]
     public async Task<ActionResult<Client>> GetClient(int id)
     {

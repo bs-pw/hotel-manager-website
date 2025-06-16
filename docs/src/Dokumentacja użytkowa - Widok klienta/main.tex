@@ -1,0 +1,142 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `polish' to change the document language
+\usepackage[Polish]{babel}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{algpseudocode}
+\usepackage{amsfonts}
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Dokumentacja użytkowa - Widok klienta}
+
+\author{System do obsługi hotelu}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents{}
+
+\newpage
+
+\section{Strona startowa}
+W zakładce Home widoczne są oferowane hotele wraz z odpowiadającymi im godzinami zakwaterowania. Jest to strona powitalna dla użytkownika, po zalogowaniu do aplikacji.
+
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=.5\linewidth]{home.png}
+    \caption{Podstrona Home}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Logowanie}
+Zalogować się można jako użytkownik admin - opisane w "Dokumentacja użytkowa - Panel administracyjny" oraz jako Użytkownik klient.
+Logowanie do aplikacji jako klient jest opcjonalne. Pozwala na śledzenie swoich rezerwacji.
+W celu zalogowania należy przejść do zakładki "Sign in", a następnie wypełnić formularz logowania, jeśli mamy już istniejące konto. 
+
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.4\linewidth]{login.png}
+    \caption{Formularz logowania}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Wylogowanie}
+Po zalogowaniu widoczny staje się przycisk Logout - jego naciśnięcie spowoduje wylogowanie i przejście do strony "Sign in".
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.4\linewidth]{logout.png}
+    \caption{Logout}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+
+\section{Rejestracja}
+Jeśli użytkownik nie ma jeszcze założonego konta, po przejściu do zakładki "Sign in" powinien kliknąć w napis "Don't have an account? Register" - zostanie przeniesiony do zakładki "register" z formularzem rejestracyjnym. 
+Klientem może być osoba fizyczna jak i prawna (firma) - należy w formularzu wybrać odpowiednią opcję i wypełnić dostosowany do typu klienta formularz.
+
+\begin{figure}[!h]
+    \centering
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{personal.png}
+        \caption{Formularz rejestracji osoby}
+        \label{fig:Formularz rejestracji osoby}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{company.png}
+        \caption{Formularz rejestracji firmy}
+        \label{fig:Formularz rejestracji firmy}
+    \end{minipage}
+\end{figure}
+
+\newpage
+
+\section{Dostępność pokoi}
+Na podstronie, w lewym widoku wybieramy datę rezerwacji - powoduje to sprawdzenie wszsytskich dostępnych w tym terminie pokoi i ich wyświetlenie w widoku środkowym. Wybranie - poprzez zaznaczenie - któregoś z pokoi powoduje wyświetlenie się informacji o pokoju oraz hotelu w prawym widoku.
+Jeśli daty oraz typ pokoju zostały wybrane, aktywny staje się przycisk "Reserve", kliknięcie go przenosi nas do zakładki z formularzem rezerwacji
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.45\linewidth]{pokoje1.png}
+    \caption{Widok domyślny}
+    \label{fig:pokoje1}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.45\linewidth]{pokoje2.png}
+    \caption{Widok po wybraniu dat}
+    \label{fig:pokoje2}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.45\linewidth]{pokoje3.png}
+    \caption{Widok po wybraniu typu pokoju}
+    \label{fig:pokoje3}
+\end{figure}
+
+\clearpage
+
+\section{Rezerwacje}
+Nad formularzem rezerwacji wyświetlana jest kwota za noc oraz cały pobyt, w wybranym pokoju. U góry formularza decydujemy czy rezerwacja będzie na osobę fizyczną czy firmę. Po wypełnieniu formularza i kliknięciu "Reserve your stay" - rezerwacja zostaje wysłana do backendu, a potem zapisana w bazie.  
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=.5\linewidth]{rezerwacja.png}
+    \caption{Formularz rezerwacji}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Rezerwacje Użytkownika}
+Zakładka widoczna tylko dla użytkowników zalogowanych. Po przejściu na podstreonę widoczna jest tabela ze skrótowymi informacjami o rezerwacjach użytkownika - id rezerwacji, dzień zameldowania i wymeldowania oraz cena pobytu. 
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=.5\linewidth]{moje_rezerwacje.png}
+    \caption{Widok rezerwacji zalogowanego użytkownika}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\end{document}

@@ -60,7 +60,7 @@ const CompanyClientListPage = () => {
     return (
         <>
             {/* <Link to="add" className='nav-link text-primary' style={{ fontSize: "1.2em" }}><i className="bi bi-plus-lg"></i> Add</Link > */}
-            <List listName='Company Clients List' adminButtons={true} columnNames={columnNames} data={clients} error={error} id="id" handleDelete={handleDelete} handleEdit={handleEdit} userButtons={true} />
+            <List listName='Company Clients List' adminButtons={true} columnNames={columnNames} data={clients} error={error} id="id" handleDelete={handleDelete} handleEdit={handleEdit} userButtons={false} />
         </>
     )
 }

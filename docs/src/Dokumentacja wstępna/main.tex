@@ -1,0 +1,45 @@
+\documentclass{article}
+
+\usepackage[polish]{babel}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsfonts}
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Projekt Bazy Danych 2 grupa 08 - Design Proposal}
+\author{Borkowski Maciej, Kwaśniak Jakub, Potera Hubert, Skręta Patryk, Wnorowski Krzysztof}
+
+\begin{document}
+\maketitle
+
+\section{Problematyka projektu}
+Celem naszego projektu jest stworzenie aplikacji wraz z modelem bazy danych umożliwiające sprawny oraz skuteczny sposób rezerwacji miejsc hotelowych o dynamicznie zmieniających się cenach.
+
+\section{Planowane funkcjonalności projektu}
+W ramach projektu ma powstać aplikacja webowa wraz z rozbudowaną bazą danych, pozwalająca na rezerwację miejsc hotelowych u wybranego usługodawcy.
+
+\section{Technologie planowane w projekcie}
+\subsection{Backend + API}
+Do wykonania backendu użyty zostanie C\# wraz z frameworkiem (.NET) - być może będzie on hybrydowo rozszerzony fragmentami Pythonowych frameworków webowych - FastAPI / Django / Flask. 
+\subsection{Frontend}
+UI aplikacji przygotowane zostanie w oparciu o biblitekę języka Java Script - React.js
+
+\subsection{Baza Danych}
+Planowo baza danych zostanie postawiona z wykorystaniem dockera w języku PostgreSQL 
+
+
+\section{Planowane modele i wzorce projektowe}
+\subsection{MVC - model-view-controller}
+Projekt zostanie przygotowany według wzorca MVC - GUI aplikacji spełnia funkcję 'View' przeprowadzając interakcję z użytkownikiem, backend i api w języku C\# (framework .NET) spełnia funkcję 'Control' zawierając logikę kontrolującą i modyfikującą dane, natomiast baza danych PostregSQL spełnia funkcję 'Model' - definiuje struktury danych i gromadzi dane.
+
+\subsection{Łańcuch powiązań}
+Klasa zawierająca api endpoint będzie interfejsem i będzie delegować wykonanie logiki zarządanej przez użytkownika do innych klas dziedziczących ten interfejs i rozbudowującej go o wyspecjalizowaną logikę
+
+\end{document}

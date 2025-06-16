@@ -20,6 +20,24 @@ export function isAdmin(token: string | null): boolean {
     return payload?.["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] === "admin";
 }
 
+export function isClient(token: string | null): boolean {
+    if (!token) return false;
+    const payload = parseJwt(token);
+    return payload?.["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] === "client";
+}
+
+export function isEmployee(token: string | null): boolean {
+    if (!token) return false;
+    const payload = parseJwt(token);
+    return payload?.["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] === "employee" || payload?.["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] === "admin";
+}
+
+export function getAppUserId(token: string | null): string | null {
+    if (!token) return null;
+    const payload = parseJwt(token);
+    return payload?.["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"] || null;
+}
+
 export function isTokenExpired(token: string | null): boolean {
     if (!token) return true;
     const payload = parseJwt(token);

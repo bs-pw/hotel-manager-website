@@ -1,29 +1,25 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-// using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
-// [Authorize] use after login gets implemented
+
 [ApiController]
 [Route("api/[controller]")]
 
 public class HotelController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<HotelController> _logger;
 
-    public HotelController(AppDbContext context, ILogger<HotelController> logger)
+    public HotelController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
-    // [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Hotel>>> GetHotels()
     {
-        _logger.LogInformation("Getting all Hotels");
         return await _context.hotel.ToListAsync(); 
     }
 
@@ -41,6 +37,7 @@ public class HotelController : ControllerBase
         return Ok(hotel);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPost]
     public async Task<ActionResult<Hotel>> CreateHotel(CreateHotelDto dto)
     {
@@ -64,6 +61,7 @@ public class HotelController : ControllerBase
         return CreatedAtAction(nameof(GetHotels), new { id = hotel.Id }, hotel);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteHotel(int id)
     {
@@ -74,6 +72,33 @@ public class HotelController : ControllerBase
         }
 
         _context.hotel.Remove(hotel);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateHotel(int id, CreateHotelDto dto)
+    {
+        var hotel = await _context.hotel.FindAsync(id);
+        if (hotel == null)
+        {
+            return NotFound();
+        }
+        
+        hotel.Name = dto.Name;
+        hotel.Category = dto.Category;
+        hotel.Country = dto.Country;
+        hotel.Address = dto.Address;
+        hotel.PostalCode = dto.PostalCode;
+        hotel.CheckInTime = dto.CheckInTime;
+        hotel.CheckOutTime = dto.CheckOutTime;
+        hotel.PhoneNumber = dto.PhoneNumber;
+        hotel.Email = dto.Email;
+        hotel.Description = dto.Description;
+
+        _context.hotel.Update(hotel);
         await _context.SaveChangesAsync();
 
         return NoContent();

@@ -1,30 +1,27 @@
-//TODO commented
-// using backend.Models;
-// using Microsoft.AspNetCore.Mvc;
-// using Microsoft.EntityFrameworkCore;
+using backend.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-// namespace backend.Controllers;
+namespace backend.Controllers;
 
-// [ApiController]
-// [Route("api/[controller]")]
-// public class PriceAnalyticsController : ControllerBase
-// {
-//     private readonly AppDbContext _context;
-//     private readonly ILogger<PriceAnalyticsController> _logger;
+[ApiController]
+[Route("api/[controller]")]
+public class PriceAnalyticsController : ControllerBase
+{
+    private readonly AppDbContext _context;
 
-//     public PriceAnalyticsController(AppDbContext context, ILogger<PriceAnalyticsController> logger)
-//     {
-//         _context = context;
-//         _logger = logger;
-//     }
+    public PriceAnalyticsController(AppDbContext context)
+    {
+        _context = context;
+    }
 
-//     [HttpGet]
-//     public async Task<ActionResult<IEnumerable<PriceAnalytics>>> GetAmenityTypes()
-//     {
-//         _logger.LogInformation("Getting all Amenity Types");
-//         return await _context.price_analytics.ToListAsync();
-//     }
-
-//     // [HttpGet("{id}")]
-//     // [HttpPost]
-// }
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<PriceAnalytics>>> GetPriceAnalytics()
+    {
+        return await _context.price_analytics
+            .Include(a => a.RoomType)
+            .Include(a => a.RoomType != null ? a.RoomType.Hotel : null)
+            .Include(a => a.RoomType != null ? a.RoomType.RoomStandard : null)
+            .ToListAsync();
+    }
+}

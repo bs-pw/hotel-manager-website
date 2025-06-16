@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class RoomStandardController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<RoomStandardController> _logger;
 
-    public RoomStandardController(AppDbContext context, ILogger<RoomStandardController> logger)
+    public RoomStandardController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<RoomStandard>>> GetRoomStandards()
     {
-        _logger.LogInformation("Getting all Room Standards");
         return await _context.room_standard.ToListAsync();
     }
     
@@ -63,6 +60,24 @@ public class RoomStandardController : ControllerBase
         }
 
         _context.room_standard.Remove(roomStandard);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateRoomStandard(int id, CreateRoomStandardDto dto)
+    {
+        var roomStandard = await _context.room_standard.FindAsync(id);
+        if (roomStandard == null)
+        {
+            return NotFound();
+        }
+        
+        roomStandard.Name = dto.Name;
+        roomStandard.Description = dto.Description;
+
+        _context.room_standard.Update(roomStandard);
         await _context.SaveChangesAsync();
 
         return NoContent();

@@ -56,7 +56,7 @@ ALTER TABLE client_t ADD CONSTRAINT client_pk PRIMARY KEY (client_id);
 CREATE TABLE company_t (
     client_id    INTEGER NOT NULL,
     company_name VARCHAR(64) NOT NULL,
-    tax_id       BIGINT NOT NULL
+    tax_id       VARCHAR(32) NOT NULL
 );
 
 ALTER TABLE company_t ADD CONSTRAINT company_pk PRIMARY KEY (client_id);
@@ -152,8 +152,7 @@ CREATE TABLE payment (
     payment_method_method_id                               INTEGER NOT NULL,
     amount                                                 NUMERIC(10, 2) NOT NULL,
     payment_date                                           DATE NOT NULL DEFAULT CURRENT_DATE,
-    reservation_state_chronology_chronology_id              BIGINT NOT NULL,
-    reservation_state_chronology_reservation_reservation_id BIGINT NOT NULL
+    reservation_reservation_id                             BIGINT NOT NULL
 );
 
 ALTER TABLE payment ADD CONSTRAINT payment_pk PRIMARY KEY (payment_id);
@@ -214,6 +213,7 @@ ALTER TABLE price_analytics ADD CONSTRAINT price_analytics_pk PRIMARY KEY (room_
 CREATE TABLE reservation (
     reservation_id   BIGSERIAL NOT NULL,
     client_client_id INTEGER NOT NULL,
+    total_price      NUMERIC(10, 2) NOT NULL,
     start_date       DATE NOT NULL DEFAULT CURRENT_DATE,
     end_date         DATE NOT NULL,
     number_of_guests INTEGER NOT NULL  
@@ -238,7 +238,7 @@ CREATE TABLE reservation_state_chronology (
     reservation_state_state_id INTEGER NOT NULL
 );
 
-ALTER TABLE reservation_state_chronology ADD CONSTRAINT reservation_state_chronology_pk PRIMARY KEY (chronology_id, reservation_reservation_id);
+ALTER TABLE reservation_state_chronology ADD CONSTRAINT reservation_state_chronology_pk PRIMARY KEY (chronology_id);
 
 CREATE TABLE reservations_extra (
     extra_reservation_id       BIGSERIAL NOT NULL,
@@ -329,7 +329,7 @@ ALTER TABLE app_user
 
 ALTER TABLE app_user
     ADD CONSTRAINT app_user_employee_fk FOREIGN KEY ( employee_employee_id )
-        REFERENCES employee ( employee_id );
+        REFERENCES employee ( employee_id ) ON DELETE CASCADE;
 
 ALTER TABLE app_user
     ADD CONSTRAINT app_user_user_type_fk FOREIGN KEY ( user_type_type_id )
@@ -387,10 +387,8 @@ ALTER TABLE payment
         REFERENCES payment_method ( method_id );
 
 ALTER TABLE payment
-    ADD CONSTRAINT payment_reservation_state_chronology_fk FOREIGN KEY ( reservation_state_chronology_chronology_id,
-                                                                        reservation_state_chronology_reservation_reservation_id )
-        REFERENCES reservation_state_chronology ( chronology_id,
-                                                 reservation_reservation_id );
+    ADD CONSTRAINT payment_reservation_fk FOREIGN KEY ( reservation_reservation_id )
+        REFERENCES reservation ( reservation_id );
 
 ALTER TABLE person_t
     ADD CONSTRAINT person_client_fk FOREIGN KEY ( client_id )

@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class PriceController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<PriceController> _logger;
 
-    public PriceController(AppDbContext context, ILogger<PriceController> logger)
+    public PriceController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Price>>> GetPrices()
     {
-        _logger.LogInformation("Getting all Prices");
         return await _context.price
             .Include(r => r.RoomType)
             .Include(r => r.RoomType.RoomStandard)
@@ -72,6 +69,26 @@ public class PriceController : ControllerBase
         }
 
         _context.price.Remove(price);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdatePrice(int id, CreatePriceDto dto)
+    {
+        var price = await _context.price.FindAsync(id);
+        if (price == null)
+        {
+            return NotFound();
+        }
+        
+        price.RoomTypeId = dto.RoomTypeId;
+        price.PriceValue = dto.PriceValue;
+        price.StartDate = dto.StartDate;
+        price.EndDate = dto.EndDate;
+
+        _context.price.Update(price);
         await _context.SaveChangesAsync();
 
         return NoContent();

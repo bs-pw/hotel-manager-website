@@ -1,6 +1,7 @@
-FROM postgres:latest
+FROM postgres:17.5
 COPY database/Scripts/init.sql /docker-entrypoint-initdb.d/01-init.sql
 COPY database/Scripts/views.sql /docker-entrypoint-initdb.d/02-views.sql
 COPY database/Scripts/functions.sql /docker-entrypoint-initdb.d/03-functions.sql
 COPY database/Scripts/triggers.sql /docker-entrypoint-initdb.d/04-triggers.sql
 COPY database/Scripts/inserts.sql /docker-entrypoint-initdb.d/05-inserts.sql
+COPY database/Scripts/tests.sql /docker-entrypoint-initdb.d/06-tests.sql

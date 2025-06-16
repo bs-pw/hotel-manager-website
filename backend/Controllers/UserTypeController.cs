@@ -1,6 +1,7 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
 
@@ -9,18 +10,15 @@ namespace backend.Controllers;
 public class UserTypeController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<UserTypeController> _logger;
 
-    public UserTypeController(AppDbContext context, ILogger<UserTypeController> logger)
+    public UserTypeController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<UserType>>> GetUserTypes()
     {
-        _logger.LogInformation("Getting all User Types");
         return await _context.user_type.ToListAsync();
     }
     
@@ -62,6 +60,23 @@ public class UserTypeController : ControllerBase
         }
 
         _context.user_type.Remove(userType);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateUserType(int id, CreateUserTypeDto dto)
+    {
+        var userType = await _context.user_type.FindAsync(id);
+        if (userType == null)
+        {
+            return NotFound();
+        }
+        
+        userType.Name = dto.Name;
+
+        _context.user_type.Update(userType);
         await _context.SaveChangesAsync();
 
         return NoContent();

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-using backend.Models.Common;
+
 namespace backend.Models;
 
 public class Employee
@@ -20,6 +20,12 @@ public class CreateEmployeeDto
 {
     public string UsernameMail { get; set; } = null!;
     public string Password { get; set; } = null!;
+    public string FirstName { get; set; } = null!;
+    public string LastName { get; set; } = null!;
+}
+
+public class UpdateEmployeeDto
+{
     public string FirstName { get; set; } = null!;
     public string LastName { get; set; } = null!;
 }

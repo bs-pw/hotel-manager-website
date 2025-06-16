@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="E7A9953B-0565-2AB7-054A-03E36B47573A" name="State_chronology">
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="E7A9953B-0565-2AB7-054A-03E36B47573A" name="Reservation_state_chonology">
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-02 19:41:12 UTC</createdTime>
 <ownerDesignName>bd2</ownerDesignName>
@@ -14,4 +14,72 @@
 <maxVolumes>9999999</maxVolumes>
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="chronology_id" id="4D1634FB-03BE-D68F-B6D1-703E443F8C8F">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-13 17:12:18 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="date" id="B2B83D04-5B98-E6A8-AE6C-3DE815195239">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-13 17:12:50 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="reservation_id" id="FF152AF6-1746-C90F-31A7-2464EE559680">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-13 17:13:16 UTC</createdTime>
+<generatorID>80BCF957-E70E-9F78-DCF4-D9B8E8F40DAA</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>858CC956-61C2-3BE1-2786-A1AB24A02F92</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="state_id" id="37047D59-16C2-7CDA-5F7B-CBE9A8400233">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-13 17:13:31 UTC</createdTime>
+<generatorID>0B081A53-3A90-2519-4A87-23C398CC13F2</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>48C629D0-7C8D-05C9-3A7B-5697109FFCBC</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="C33E6AF6-7780-BA2E-7EF2-27FDA40DF86F" name="Reservation_state_chonology PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-13 17:12:29 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>4D1634FB-03BE-D68F-B6D1-703E443F8C8F</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
 </Entity>

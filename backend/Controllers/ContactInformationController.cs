@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class ContactInformationController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<ContactInformationController> _logger;
 
-    public ContactInformationController(AppDbContext context, ILogger<ContactInformationController> logger)
+    public ContactInformationController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ContactInformation>>> GetContactInformations()
     {
-        _logger.LogInformation("Getting all contact information");
         return await _context.contact_information
             .ToListAsync();
     }
@@ -65,6 +62,25 @@ public class ContactInformationController : ControllerBase
         }
 
         _context.contact_information.Remove(contactInformation);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateContactInformation(int id, CreateContactInformationDto dto)
+    {
+        var contactInformation = await _context.contact_information.FindAsync(id);
+        if (contactInformation == null)
+        {
+            return NotFound();
+        }
+        
+        contactInformation.ContactInformationTypeId = dto.ContactInformationTypeId;
+        contactInformation.Info = dto.Info;
+        contactInformation.Date = dto.Date;
+
+        _context.contact_information.Update(contactInformation);
         await _context.SaveChangesAsync();
 
         return NoContent();

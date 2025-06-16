@@ -69,16 +69,8 @@ CREATE OR REPLACE FUNCTION refresh_on_client_change()
 RETURNS trigger AS $$
 BEGIN
     REFRESH MATERIALIZED VIEW CONCURRENTLY Client;
-
-    -- If this client is also a company
-    IF EXISTS (SELECT 1 FROM company_t WHERE client_id = NEW.client_id) THEN
-        REFRESH MATERIALIZED VIEW CONCURRENTLY Company;
-    END IF;
-
-    -- If this client is also a person
-    IF EXISTS (SELECT 1 FROM person_t WHERE client_id = NEW.client_id) THEN
-        REFRESH MATERIALIZED VIEW CONCURRENTLY Person;
-    END IF;
+    REFRESH MATERIALIZED VIEW CONCURRENTLY Company;
+    REFRESH MATERIALIZED VIEW CONCURRENTLY Person;
 
     RETURN NULL;
 END;
@@ -189,3 +181,37 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+
+CREATE OR REPLACE FUNCTION hotel_occupancy(
+    p_hotel_id INTEGER,
+    p_date DATE
+)
+RETURNS NUMERIC
+AS $$
+DECLARE
+    v_total_rooms INTEGER;
+    v_occupied_rooms INTEGER;
+BEGIN
+    SELECT COUNT(*)
+    INTO v_total_rooms
+    FROM room
+    WHERE room_type_room_type_id IN (
+        SELECT room_type_id
+        FROM room_type
+        WHERE hotel_hotel_id = p_hotel_id
+    );
+
+    SELECT COUNT(*)
+    INTO v_occupied_rooms
+    FROM room_reservation rr
+    INNER JOIN reservation r ON rr.reservation_reservation_id = r.reservation_id
+    WHERE r.start_date <= p_date AND r.end_date >= p_date;
+
+    IF v_total_rooms = 0 THEN
+        RETURN 0;
+    END IF;
+
+    RETURN (v_occupied_rooms::NUMERIC / v_total_rooms) * 100;
+     
+END;
+$$ LANGUAGE plpgsql;

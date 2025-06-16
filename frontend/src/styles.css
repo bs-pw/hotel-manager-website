@@ -37,14 +37,44 @@ body {
     height: 70vh;
 }
 
-.rooms-view {
-    flex: 0 0 400px;
+.rooms-view,
+.date-view {
+    flex: 0 0 300px;
     background:
         linear-gradient(315deg, #534f52 0%, #ffffff 100%);
     padding: 24px;
     border-radius: 16px;
     border-color: black;
     box-shadow: 0 2px 8px #0001;
+}
+
+.reservation-data-container {
+    flex: 2 1 0;
+    min-width: 300px;
+    max-width: 600px;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.reservation-date-container {
+    flex: 1 1 0;
+    max-width: 300px;
+    min-width: 180px;
+    margin-left: 0;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.check-in,
+.check-out {
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 250px;
+    width: auto;
+    height: fit-content;
 }
 
 .list-group-item {
@@ -61,9 +91,6 @@ body {
 
 .rooms-results {
     flex: 1 1 0;
-    /* padding: 24px;
-    border-radius: 16px;
-    box-shadow: 0 2px 8px #0001; */
     overflow-y: auto;
     min-width: 0;
     display: flex;
@@ -83,22 +110,15 @@ body {
 }
 
 /* Reservations.tsx */
-.date-reservation-container {
-    max-width: auto;
-    margin: "0 auto";
-    margin-right: 8px;
-    margin-top: 20px;
-    padding-top: 20px;
+.reservation-form {
     display: flex;
     flex-direction: row;
-    gap: auto;
-
+    gap: 32px;
+    margin: 0 auto;
+    margin-top: 20px;
+    padding-top: 20px;
+    width: 100%;
+    align-items: flex-start;
 }
 
-.check-in,
-.check-out,
-.reservation-btn {
-    margin: 50px;
-    width: auto;
-    height: fit-content;
-}
+.reservation-btn {}

@@ -1,5 +1,5 @@
 CREATE TRIGGER update_client_view
-AFTER INSERT OR UPDATE OR DELETE ON client_t
+AFTER UPDATE OR DELETE ON client_t
 FOR EACH STATEMENT
 EXECUTE FUNCTION refresh_on_client_change();
 

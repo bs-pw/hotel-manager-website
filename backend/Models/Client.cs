@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
-using backend.Models.Common;
+
 namespace backend.Models;
 
 public class Client
@@ -8,12 +8,20 @@ public class Client
     public int Id { get; set; }
 
     [Column("preferred_language_language_id")]
-    public int PreferredLanguage { get; set; }
+    public int PreferredLanguageId { get; set; }
+
+    [ForeignKey("PreferredLanguageId")]
+    public PreferredLanguage Language { get; set; } = null!;
 }
 
 public class CreateClientDto
 {
     public string UsernameMail { get; set; } = null!;
     public string Password { get; set; } = null!;
+    public int PreferredLanguage { get; set; }
+}
+
+public class UpdateClientDto
+{
     public int PreferredLanguage { get; set; }
 }

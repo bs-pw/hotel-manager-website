@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-using backend.Models.Common;
+
 namespace backend.Models;
 
 public class Company
@@ -13,7 +13,7 @@ public class Company
     public string CompanyName { get; set; } = null!;
 
     [Column("tax_id")]
-    public int TaxId { get; set; }
+    public required string TaxId { get; set; } = null!;
 
     [ForeignKey("Id")]
     public virtual Client Client { get; set; } = null!;
@@ -21,6 +21,15 @@ public class Company
 
 public class CreateCompanyDto
 {
+    public string UsernameMail { get; set; } = null!;
+    public string Password { get; set; } = null!;
+    public int PreferredLanguage { get; set; }
     public string CompanyName { get; set; } = null!;
-    public int TaxId { get; set; }
+    public string TaxId { get; set; } = null!;
+}
+
+public class UpdateCompanyDto
+{
+    public string CompanyName { get; set; } = null!;
+    public string TaxId { get; set; } = null!;
 }

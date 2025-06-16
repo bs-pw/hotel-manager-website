@@ -15,34 +15,6 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="state_id" id="704D5814-7252-5FB8-53AB-D5D08D9EB17D">
-<createdBy>bytar</createdBy>
-<createdTime>2025-04-02 21:42:42 UTC</createdTime>
-<generatorID>127F829B-0818-C44B-71D9-3183B6AED125</generatorID>
-<ownerDesignName>bd2</ownerDesignName>
-<engineerTo>
-<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
-</engineerTo>
-<referedAttribute>48C629D0-7C8D-05C9-3A7B-5697109FFCBC</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-</Attribute>
-<Attribute name="reservation_id" id="184EA7F3-D35F-8153-7B3E-067C990EDB72">
-<createdBy>bytar</createdBy>
-<createdTime>2025-04-02 21:42:42 UTC</createdTime>
-<generatorID>127F829B-0818-C44B-71D9-3183B6AED125</generatorID>
-<ownerDesignName>bd2</ownerDesignName>
-<engineerTo>
-<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
-</engineerTo>
-<referedAttribute>E4E1D8B5-1FB2-2B1A-4B8E-A1A316C11C21</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-</Attribute>
 <Attribute name="method_id" id="CC9A44C0-C365-7765-5C3B-01B60FC73A98">
 <createdBy>bytar</createdBy>
 <createdTime>2025-04-02 21:46:35 UTC</createdTime>
@@ -93,6 +65,20 @@
 <logicalDatatype>LOGDT008</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
+<Attribute name="reservation_id" id="CC7B2084-FE04-E490-646B-BF0F5CADD8A4">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-12 01:05:35 UTC</createdTime>
+<generatorID>48B31179-42CA-A7F2-F89E-F7BD1F7C59E7</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>858CC956-61C2-3BE1-2786-A1AB24A02F92</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
 <identifier id="C8406EF0-FB87-D0B5-C784-C63532796941" name="Payment PK">
@@ -105,8 +91,6 @@
 <pk>true</pk>
 <usedAttributes>
 <attributeRef>B23440FA-8795-B29E-8E5D-8F5AB73A07AC</attributeRef>
-<attributeRef>704D5814-7252-5FB8-53AB-D5D08D9EB17D</attributeRef>
-<attributeRef>184EA7F3-D35F-8153-7B3E-067C990EDB72</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

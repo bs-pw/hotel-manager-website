@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class FacilityTypeController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<FacilityTypeController> _logger;
 
-    public FacilityTypeController(AppDbContext context, ILogger<FacilityTypeController> logger)
+    public FacilityTypeController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<FacilityType>>> GetFacilityTypes()
     {
-        _logger.LogInformation("Getting all Facility Types");
         return await _context.facility_type.ToListAsync();
     }
     
@@ -63,6 +60,24 @@ public class FacilityTypeController : ControllerBase
         }
 
         _context.facility_type.Remove(facilityType);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateFacilityType(int id, CreateFacilityTypeDto dto)
+    {
+        var facilityType = await _context.facility_type.FindAsync(id);
+        if (facilityType == null)
+        {
+            return NotFound();
+        }
+        
+        facilityType.Name = dto.Name;
+        facilityType.Description = dto.Description;
+
+        _context.facility_type.Update(facilityType);
         await _context.SaveChangesAsync();
 
         return NoContent();

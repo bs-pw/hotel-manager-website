@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class ReservationStateController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<ReservationStateController> _logger;
 
-    public ReservationStateController(AppDbContext context, ILogger<ReservationStateController> logger)
+    public ReservationStateController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ReservationState>>> GetReservationStates()
     {
-        _logger.LogInformation("Getting Reservation States");
         return await _context.reservation_state.ToListAsync();
     }
     
@@ -62,6 +59,23 @@ public class ReservationStateController : ControllerBase
         }
 
         _context.reservation_state.Remove(reservationState);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateReservationState(int id, CreateReservationStateDto dto)
+    {
+        var reservationState = await _context.reservation_state.FindAsync(id);
+        if (reservationState == null)
+        {
+            return NotFound();
+        }
+        
+        reservationState.Name = dto.Name;
+        
+        _context.reservation_state.Update(reservationState);
         await _context.SaveChangesAsync();
 
         return NoContent();

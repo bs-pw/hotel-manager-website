@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="54C8F432-8EFE-F95B-A23B-5130B777F300" containerWithKeyObject="1B36A843-B793-261A-9D45-D8EA5BE6C865" localFKIndex="02703A47-AF78-7070-79A8-CC33C3929845" name="Payment_Reservation_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-12 01:11:21 UTC</createdTime>
+<generatorID>59EADE22-CB28-BB27-F1DA-8B80F8D7EEC5</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<referredTableLongName>Reservation</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>316D76F3-1ABD-BB86-4211-F5ADB00E43D3</referredTableID>
+<keyObject>85D29C80-7C13-D5BB-7A65-24ACD73271B6</keyObject>
+<referredKeyID>85D29C80-7C13-D5BB-7A65-24ACD73271B6</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>reservation_id</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

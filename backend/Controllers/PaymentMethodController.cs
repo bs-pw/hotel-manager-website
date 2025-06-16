@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class PaymentMethodController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<PaymentMethodController> _logger;
 
-    public PaymentMethodController(AppDbContext context, ILogger<PaymentMethodController> logger)
+    public PaymentMethodController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<PaymentMethod>>> GetPaymentMethods()
     {
-        _logger.LogInformation("Getting Payment Methods");
         return await _context.payment_method.ToListAsync();
     }
     
@@ -62,6 +59,23 @@ public class PaymentMethodController : ControllerBase
         }
 
         _context.payment_method.Remove(paymentMethod);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdatePaymentMethod(int id, CreatePaymentMethodDto dto)
+    {
+        var paymentMethod = await _context.payment_method.FindAsync(id);
+        if (paymentMethod == null)
+        {
+            return NotFound();
+        }
+        
+        paymentMethod.MethodName = dto.MethodName;
+
+        _context.payment_method.Update(paymentMethod);
         await _context.SaveChangesAsync();
 
         return NoContent();

@@ -1,6 +1,7 @@
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
 
@@ -9,18 +10,15 @@ namespace backend.Controllers;
 public class AmenityInHotelController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<AmenityInHotelController> _logger;
 
-    public AmenityInHotelController(AppDbContext context, ILogger<AmenityInHotelController> logger)
+    public AmenityInHotelController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<AmenityInHotel>>> GetAmenitiesInHotel()
     {
-        _logger.LogInformation("Getting all Amenity Types");
         return await _context.amenity_in_hotel
             .Include(a => a.Hotel)
             .Include(a => a.Type)
@@ -43,6 +41,7 @@ public class AmenityInHotelController : ControllerBase
         return Ok(amenity);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpPost]
     public async Task<ActionResult<AmenityInHotel>> CreateAmenityInHotel(CreateAmenityInHotelDto dto)
     {
@@ -59,6 +58,7 @@ public class AmenityInHotelController : ControllerBase
         return CreatedAtAction(nameof(GetAmenitiesInHotel), new { id = amenity.Id }, amenity);
     }
 
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteAmenityInHotel(int id)
     {
@@ -69,6 +69,26 @@ public class AmenityInHotelController : ControllerBase
         }
 
         _context.amenity_in_hotel.Remove(amenity);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [Authorize(Roles = "admin")]
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateAmenityInHotel(int id, CreateAmenityInHotelDto dto)
+    {
+        var amenity = await _context.amenity_in_hotel.FindAsync(id);
+        if (amenity == null)
+        {
+            return NotFound();
+        }
+
+        amenity.HotelId = dto.HotelId;
+        amenity.AmenityTypeId = dto.AmenityTypeId;
+        amenity.Location = dto.Location;
+
+        _context.amenity_in_hotel.Update(amenity);
         await _context.SaveChangesAsync();
 
         return NoContent();

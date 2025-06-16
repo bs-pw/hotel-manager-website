@@ -9,33 +9,31 @@ namespace backend.Controllers;
 public class RoomController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<RoomController> _logger;
 
-    public RoomController(AppDbContext context, ILogger<RoomController> logger)
+    public RoomController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Room>>> GetRooms()
     {
-        _logger.LogInformation("Getting all Rooms");
         return await _context.room
             .Include(r => r.RoomType)
+            .Include(r => r.RoomStatus)
             .Include(r => r.RoomType.RoomStandard)
             .Include(r => r.RoomType.Hotel)
             .ToListAsync();
     }
     
-    [HttpGet("{id}")]
-    public async Task<ActionResult<Room>> GetRoom(string id)
+    [HttpGet("{id}/{roomTypeId}")]
+    public async Task<ActionResult<Room>> GetRoom(string id, int roomTypeId)
     {
         var room = await _context.room
             .Include(r => r.RoomType)
             .Include(r => r.RoomType.RoomStandard)
             .Include(r => r.RoomType.Hotel)
-            .FirstOrDefaultAsync(u => u.Id == id);
+            .FirstOrDefaultAsync(u => u.Id == id && u.RoomTypeId == roomTypeId);
 
         if (room == null)
         {
@@ -45,7 +43,7 @@ public class RoomController : ControllerBase
         return Ok(room);
     }
 
-    [HttpGet("byHotel/{hotelId}")]
+    [HttpGet("by-hotel/{hotelId}")]
     public async Task<ActionResult<IEnumerable<Room>>> GetRoomsByHotel(string hotelId)
     {
         if (!int.TryParse(hotelId, out int hotelIdInt))
@@ -56,14 +54,8 @@ public class RoomController : ControllerBase
         var rooms = await _context.room
             .Include(r => r.RoomType)
             .Include(r => r.RoomType.RoomStandard)
-            .Include(r => r.RoomType.Hotel)
             .Where(r => r.RoomType.HotelId == hotelIdInt)
             .ToListAsync();
-
-        if (rooms == null || !rooms.Any())
-        {
-            return NotFound();
-        }
 
         return Ok(rooms);
     }
@@ -85,16 +77,35 @@ public class RoomController : ControllerBase
         return CreatedAtAction(nameof(GetRooms), new { id = room.Id }, room);
     }
 
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteRoom(string id)
+    [HttpDelete("{id}/{roomTypeId}")]
+    public async Task<IActionResult> DeleteRoom(string id, int roomTypeId)
     {
-        var room = await _context.room.FindAsync(id);
+        var room = await _context.room.FirstOrDefaultAsync(r => r.Id == id && r.RoomTypeId == roomTypeId);
         if (room == null)
         {
             return NotFound();
         }
 
         _context.room.Remove(room);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}/{roomTypeId}")]
+    public async Task<IActionResult> UpdateRoom(string id, int roomTypeId, CreateRoomDto dto)
+    {
+        var room = await _context.room.FirstOrDefaultAsync(r => r.Id == id && r.RoomTypeId == roomTypeId);
+        if (room == null)
+        {
+            return NotFound();
+        }
+
+        room.RoomStatusId = dto.RoomStatusId;
+        room.FloorNumber = dto.FloorNumber;
+        // room.RoomTypeId = dto.RoomTypeId; // nie zmieniaj klucza złożonego!
+
+        _context.room.Update(room);
         await _context.SaveChangesAsync();
 
         return NoContent();

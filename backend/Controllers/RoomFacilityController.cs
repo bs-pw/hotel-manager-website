@@ -9,18 +9,15 @@ namespace backend.Controllers;
 public class RoomFacilityController : ControllerBase
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<RoomFacilityController> _logger;
 
-    public RoomFacilityController(AppDbContext context, ILogger<RoomFacilityController> logger)
+    public RoomFacilityController(AppDbContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<RoomFacility>>> GetRoomFacilities()
     {
-        _logger.LogInformation("Getting all Room Facilities Types");
         return await _context.room_facility
             .Include(a => a.FacilityType)
             .Include(a => a.RoomType)
@@ -69,6 +66,25 @@ public class RoomFacilityController : ControllerBase
         }
 
         _context.room_facility.Remove(roomFacility);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateRoomFacility(int id, CreateRoomFacilityDto dto)
+    {
+        var roomFacility = await _context.room_facility.FindAsync(id);
+        if (roomFacility == null)
+        {
+            return NotFound();
+        }
+        
+        roomFacility.FacilityTypeId = dto.FacilityTypeId;
+        roomFacility.RoomTypeId = dto.RoomTypeId;
+        roomFacility.Quantity = dto.Quantity;
+
+        _context.room_facility.Update(roomFacility);
         await _context.SaveChangesAsync();
 
         return NoContent();

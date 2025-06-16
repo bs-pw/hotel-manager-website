@@ -1,0 +1,48 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="FD2BF6D1-1988-41A8-78AF-584389EE5DCA" name="Payment_method">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>397923EE-84FC-36D6-E630-0E5EC31A831D</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="method_id" id="E04FE92D-5982-7268-973E-A8D347E2A80A">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>17DD7D1F-AF0C-837E-4D92-EA208525EBE4</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="method_name" id="6747A6CF-4A4E-589C-78E4-E36279DE6619">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>819C7BF9-0ABF-3F20-198E-4707862E6C54</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="962C9A60-3D26-21B6-92C7-994AD301F5C5" name="Payment_method_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>716470AC-0A9A-D9C0-602D-7D09111D0A47</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E04FE92D-5982-7268-973E-A8D347E2A80A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

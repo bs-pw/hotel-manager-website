@@ -1,0 +1,60 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="2AB3A831-B6AF-CC6C-B7A3-D4592BDB3165" name="Amenity_type">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>D89FFD34-BF4C-E003-2B97-A09B015CB681</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="amenity_id" id="D751091C-07AF-7A61-8720-0200684513B2">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>494842EB-D688-0B23-4D66-235525F2A7F1</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="type_name" id="FB1F86B3-0C03-21B8-D896-7CC2B3F718B1">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>3568BF29-3C72-239B-0647-7E95D40D66F5</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="description" id="011822F0-921C-552C-A318-5363F7AEF6E1">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>5522F41C-BA54-852D-937E-9E50419924A9</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BF3FC389-5A90-6C4F-B0B4-25A8FAF950E9" name="Amenity_type_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>83079E84-AC10-00DB-D084-7F6B5B8B2458</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D751091C-07AF-7A61-8720-0200684513B2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

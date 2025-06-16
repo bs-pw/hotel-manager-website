@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="7C819232-64F1-5376-BD06-2EDAC9D69CD0" containerWithKeyObject="EF9F55FC-B6BE-CCFF-EF44-7679BC8282D4" localFKIndex="A17DA647-1E57-BFFE-8601-F24E6CDF32A3" name="Price_analytics_Room_type_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>F8D3689A-C5A5-0D60-4975-19A7A0DE17F5</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<referredTableLongName>Room_type</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>C0AA9B81-5D6D-4193-890F-8CC204EEDB6A</referredTableID>
+<keyObject>04DF214C-1D88-ACD3-7AA7-94FEB518161E</keyObject>
+<referredKeyID>04DF214C-1D88-ACD3-7AA7-94FEB518161E</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>room_type_id</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

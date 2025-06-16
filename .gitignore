@@ -21,6 +21,7 @@ bld/
 msbuild.log
 msbuild.err
 msbuild.wrn
+backend/obj/Debug/
 
 # Visual Studio files
 .vs/
@@ -70,3 +71,41 @@ msbuild.wrn
 
 #js
 node_modules
+**/*.localz
+**/*.local
+**/*.git
+**/*.DS_Store
+**/.DS_Store
+**/.do_pool/**
+**/.do_pool
+**/*#JDEVADF_*
+**/*~
+**/*.scc
+**/*.mv.*
+**/*.unmkelem.*
+**/*.sync.*
+**/*.rename.*
+**/*.unbranch.*
+**/*.unco.*
+**/*.saved.*
+**/*.client_contrib
+**/.svn/**
+**/.data/**
+**/*.cdi
+**/*.bak
+**/*.generated.java
+**/*.ignore
+**/*.labellog.emd
+**/.*.cs
+**/.fullsource_nt
+**/.fullsource
+**/.depprod_nt
+**/.depprod
+**/.ade_path
+**/.ade_path/**
+**/*.contrib*
+**/*.keep
+**/*.rvi
+**/.#*
+**/CVS/**
+**/node_modules/**

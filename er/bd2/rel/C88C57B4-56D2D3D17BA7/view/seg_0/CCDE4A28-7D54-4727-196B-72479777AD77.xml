@@ -1,0 +1,97 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableView class="oracle.dbtools.crest.model.design.relational.TableView" directorySegmentName="seg_0" id="CCDE4A28-7D54-4727-196B-72479777AD77" name="Company">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 14:55:32 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<ordsAlias>view_1</ordsAlias>
+<userDefined>true</userDefined>
+<userDefinedSQL><![CDATA[SELECT
+    client_t.client_id,
+    client_t.preferred_language_language_id,
+    company_t.company_name,
+    company_t.tax_id
+FROM
+         company_t
+    INNER JOIN client_t ON client_t.client_id = company_t.client_id]]></userDefinedSQL>
+<parsed>true</parsed>
+<includeSchemaNameInQuery>true</includeSchemaNameInQuery>
+<viewElements>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="client_id" id="11580C7E-B131-0F43-E2CE-435D8ADC47F7">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:05:56 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>NUMBER</dataType>
+<headerAlias>client_id</headerAlias>
+<reference>false</reference>
+<referencedColumn>A7B88C5B-CB31-4A29-5BA7-CFF863E0561C</referencedColumn>
+<table>AC4F08FB-5235-446E-11F7-20C469CAC768</table>
+</viewElement>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="preferred_language_language_id" id="120461BD-7688-F855-22A1-B1F31EFC702B">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:05:56 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>NUMBER</dataType>
+<headerAlias>preferred_language_language_id</headerAlias>
+<reference>false</reference>
+<referencedColumn>7A2B60F8-BCE6-F465-5BE9-2F81DEF15AC8</referencedColumn>
+<table>AC4F08FB-5235-446E-11F7-20C469CAC768</table>
+</viewElement>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="company_name" id="AC35AA3D-E591-E4CC-1318-EB1F7D93D2CD">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:05:56 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>VARCHAR2</dataType>
+<headerAlias>company_name</headerAlias>
+<reference>false</reference>
+<referencedColumn>36134E2A-52A6-AD4B-DC4D-500A8537F3D9</referencedColumn>
+<table>E3030F36-FAAE-F23D-C977-386FAC58F6DE</table>
+</viewElement>
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="tax_id" id="B9A8B64E-FE87-C327-0448-4E17EF235361">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-21 15:05:56 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<dataType>VARCHAR2</dataType>
+<headerAlias>tax_id</headerAlias>
+<reference>false</reference>
+<referencedColumn>DE4D30DD-2650-BFAC-0A7B-876C28EBCDB7</referencedColumn>
+<table>E3030F36-FAAE-F23D-C977-386FAC58F6DE</table>
+</viewElement>
+</viewElements>
+<usedObjects>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="E3030F36-FAAE-F23D-C977-386FAC58F6DE">
+<container>true</container>
+<tableName>Company_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="AC4F08FB-5235-446E-11F7-20C469CAC768">
+<container>true</container>
+<tableName>Client_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C">
+<columnName>client_id</columnName>
+<tableName>Client_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="7A2B60F8-BCE6-F465-5BE9-2F81DEF15AC8">
+<columnName>Preferred_language_language_id</columnName>
+<tableName>Client_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="36134E2A-52A6-AD4B-DC4D-500A8537F3D9">
+<columnName>company_name</columnName>
+<tableName>Company_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="DE4D30DD-2650-BFAC-0A7B-876C28EBCDB7">
+<columnName>tax_id</columnName>
+<tableName>Company_T</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="8951D214-D232-0D42-6A74-239490B7AFC6">
+<columnName>client_id</columnName>
+<tableName>Company_T</tableName>
+</UsedObject>
+</usedObjects>
+</TableView>

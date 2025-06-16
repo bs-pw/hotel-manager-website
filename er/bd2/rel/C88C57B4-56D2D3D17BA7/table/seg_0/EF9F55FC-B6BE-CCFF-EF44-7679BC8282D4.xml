@@ -1,0 +1,97 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="EF9F55FC-B6BE-CCFF-EF44-7679BC8282D4" name="Price_analytics">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>B2BA415C-7F3B-3DED-DF1F-1099D5BB7380</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Room_type_room_type_id" id="AEAAD021-CF79-1CA8-F2B8-0AC71F6B2E07">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>85978DAC-CD3A-1809-EC9C-720FD3C8727D</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="7C819232-64F1-5376-BD06-2EDAC9D69CD0" referredColumn="05453AD9-5BBD-6B01-8460-3E6F902F413F"/>
+</associations>
+</Column>
+<Column name="year" id="D76AE293-9871-D2DD-F129-BD1A8C8B3665">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>2EA6ED24-E515-C397-8EA0-49A7C1BFBE98</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="month" id="1D12F042-6651-537C-9559-AEBA419F3071">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>E7EF846B-E337-83D5-495B-407D52908B5E</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="min_price" id="0991C0E5-7F10-A4D6-64E8-8C339F64DC48">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>36FEE0EE-4A6C-4136-5C61-59C4C3C20175</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="max_price" id="461687BD-B988-E1DF-3997-544DE41F0CAE">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>4B7C8D47-A5F4-790E-BCA5-E84217D3ED42</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="F90D8160-66B3-B2E1-906F-F65E3A97277F" name="Price_analytics_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-12 01:23:45 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="AEAAD021-CF79-1CA8-F2B8-0AC71F6B2E07"/>
+<colUsage columnID="D76AE293-9871-D2DD-F129-BD1A8C8B3665"/>
+<colUsage columnID="1D12F042-6651-537C-9559-AEBA419F3071"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A17DA647-1E57-BFFE-8601-F24E6CDF32A3" name="Price_analytics_Room_type_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>F8D3689A-C5A5-0D60-4975-19A7A0DE17F5</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="AEAAD021-CF79-1CA8-F2B8-0AC71F6B2E07"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

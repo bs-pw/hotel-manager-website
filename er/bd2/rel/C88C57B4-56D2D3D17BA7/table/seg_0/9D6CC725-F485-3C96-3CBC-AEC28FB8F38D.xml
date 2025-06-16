@@ -1,0 +1,97 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="9D6CC725-F485-3C96-3CBC-AEC28FB8F38D" name="Reservation_state_chonology">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:28:46 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<ordsAlias>table_34</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="chronology_id" id="2F61A58D-604C-38A0-6F0E-F0A132B8680A">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:29:43 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<ownDataTypeParameters>,12,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Reservation_reservation_id" id="017C25F6-65B0-91BE-0314-69C0061B5413">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:29:53 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="5E29CE4D-BFDA-ADE2-7D46-71E58D2D022B" referredColumn="70C551C4-8158-28CB-3C88-FFCCF5946905"/>
+</associations>
+</Column>
+<Column name="date" id="B8F8933C-89B1-93E4-AADC-23F27B434C1B">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:29:43 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Reservation_state_state_id" id="7B02B156-8E54-C8BF-CA85-30A89C861188">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:31:49 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="7F061344-B51B-4CA0-7A87-F88A4A1A0356" referredColumn="11175101-237A-3F68-23C1-010FF061A462"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="8FF4AF3C-2409-1657-AFD6-438B84978628" name="Reservation_state_chonology_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:29:43 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2F61A58D-604C-38A0-6F0E-F0A132B8680A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A49A872B-9ED1-11C0-479F-10741CDC7B49" name="Reservation_state_chonology_Reservation_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:29:53 UTC</createdTime>
+<generatorID>59EADE22-CB28-BB27-F1DA-8B80F8D7EEC5</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="017C25F6-65B0-91BE-0314-69C0061B5413"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="FC4C6D89-C882-513E-13A0-4C8A5F649B42" name="Reservation_state_chonology_Reservation_state_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-28 18:31:49 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7B02B156-8E54-C8BF-CA85-30A89C861188"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

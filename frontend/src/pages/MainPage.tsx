@@ -31,7 +31,7 @@ export default function MainPage() {
   }
 
   return (
-    <div>
+    <div className='main-page'>
       <h1>Hotels</h1>
       {hotels.length > 0 ? (
         <ul style={{ listStyle: 'none', padding: 0 }}>

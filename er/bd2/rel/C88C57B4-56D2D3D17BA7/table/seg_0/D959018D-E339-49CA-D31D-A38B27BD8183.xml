@@ -1,0 +1,97 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D959018D-E339-49CA-D31D-A38B27BD8183" name="Client_analytics">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>5AF0F8D0-EC59-C6AE-EEB9-4FF9EED6C4A6</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Client_T_client_id" id="F160F9D0-7900-E613-2400-B0912FA741BD">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-04 14:05:07 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="F4CBFE4C-9752-41A7-A49A-5204DECBC0BE" referredColumn="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C"/>
+</associations>
+</Column>
+<Column name="year" id="EF7BB655-63F5-138F-BE1E-2F7C261AC54A">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>DCA155C1-CF4A-602F-42BE-5833FB237514</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="month" id="187E64E5-7566-106D-9003-46DFE81F751E">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>37C0CAC1-11DF-77F2-2A3E-B74C689AAA2F</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="preffered_room" id="7C2BE022-0B45-5C3B-9980-58EB95B5E1B9">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>F89FFBDD-C588-FC36-1135-A55D846C74C2</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="total_bookings_count" id="DE68FF9B-C681-3879-595B-609775A3910D">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>4BF5A106-D0C4-6431-957D-154709C6C925</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BB56748A-681E-9F88-8F6F-D0D60F1B072E" name="Client_analytics_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>6B1B3026-EB90-D28B-65A1-05DA3257B125</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="187E64E5-7566-106D-9003-46DFE81F751E"/>
+<colUsage columnID="EF7BB655-63F5-138F-BE1E-2F7C261AC54A"/>
+<colUsage columnID="F160F9D0-7900-E613-2400-B0912FA741BD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C934CD06-8C88-35C3-5EAE-194FFA919C6B" name="Client_analytics_Client_T_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-06-04 14:05:07 UTC</createdTime>
+<generatorID>C39962CD-E939-6FBD-4BDE-5D7EB8A16C6B</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F160F9D0-7900-E613-2400-B0912FA741BD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

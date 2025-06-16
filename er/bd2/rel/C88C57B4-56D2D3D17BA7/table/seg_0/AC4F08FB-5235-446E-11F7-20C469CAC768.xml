@@ -1,0 +1,64 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="AC4F08FB-5235-446E-11F7-20C469CAC768" name="Client_T">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>2F2A1BE2-8C33-A4F5-F006-76B3DE4CAB04</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<ordsAlias>client</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="client_id" id="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>3B47EB4F-B709-4080-9E8E-AC84F894BA4A</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Preferred_language_language_id" id="7A2B60F8-BCE6-F465-5BE9-2F81DEF15AC8">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-14 18:42:09 UTC</createdTime>
+<generatorID>5D371F71-E052-90AF-2243-CF4F0F8D4801</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="38E02A28-4D76-B80A-BCF4-07C2F3651731" referredColumn="FAEE8463-71A2-8378-4692-746A5FCD1F9F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="B471CC0E-2F28-98F1-13C3-AF7EC26E2AE8" name="Client_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>C39962CD-E939-6FBD-4BDE-5D7EB8A16C6B</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="2709249E-DD41-3A0B-92F1-8DFD49564514" name="Client_Language_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-14 18:42:09 UTC</createdTime>
+<generatorID>7E48A94A-1E34-98E3-D4BB-4E6423A56FFA</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7A2B60F8-BCE6-F465-5BE9-2F81DEF15AC8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

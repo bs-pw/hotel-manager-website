@@ -1,0 +1,198 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `polish' to change the document language
+\usepackage[Polish]{babel}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{algpseudocode}
+\usepackage{amsfonts}
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Dokumentacja użytkowa - Panel administracyjny}
+
+\author{System do obsługi hotelu}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents{}
+
+\newpage
+
+\section{Logowanie}
+Aby skorzystać z funkcjonalności opisanych dalej w instrukcji, należy zalogować się na konto z uprawnieniami administratora. W tym celu przejdź na podstronę `/login` i wprowadź dane logowania.
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=.5\linewidth]{image2.png}
+    \caption{Formularz logowania}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Zarządzanie hotelem}
+
+Przejdź do zakładki `Admin` aby mieć dostęp do opcji opisanych poniżej. Nawigacja odbywa się poprzez linki z bocznej nawigacji.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.4\linewidth]{image3.png}
+    \caption{Nav Bar}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.2\linewidth]{image.png}
+    \caption{Sidebar}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsection{Dashboard - statystyki}
+Po przejściu na tę podstronę możemy wyświetlić statystyki sposobów płatności oraz cen pokoi. W celu wyświetlenia interesującej nas statystyki należy wybrać odpowiednią kartę.
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{image4.png}
+    \caption{Karty z wyborem statystyki}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{image5.png}
+    \caption{Przykładowe statystyki płatności}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+
+\subsection{Pracownicy}
+Na podstronie pracownicy możemy w pełni zarządzać kontami pracowniczymi, tj. tworzymy, edytujemy(w tym nadawanie uprawnień administratora) i usuwamy.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=.9\linewidth]{emp list.png}
+    \caption{Lista pracowników}
+    \label{fig:enter-label}
+\end{figure}
+
+Po naciśnięciu przycisku `+ New` otworzy się formularz do tworzenia/edycji danych pracownika.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=.9\linewidth]{image7.png}
+    \caption{Formularz do tworzenia konta pracownika}
+    \label{fig:enter-label}
+\end{figure}
+
+Jeżeli modyfikujemy konto, ujrzymy również przycisk do nadawania uprawnień administratora.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{promote.png}
+    \caption{Przycisk do nadawania uprawnień}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+
+\subsection{Hotele i pokoje}
+\subsubsection{Hotele}
+Na podstronie hotele możemy w pełni zarządzać hotelami, tj. tworzymy, edytujemy i usuwamy je.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=.85\linewidth]{hotel list.png}
+    \caption{Lista hoteli}
+    \label{fig:enter-label}
+\end{figure}
+
+Po naciśnięciu przycisku `+ New` otworzy się formularz do tworzenia/edycji danych hotelu.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=.85\linewidth]{hotel form.png}
+    \caption{Formularz tworzenia/edycji hotelu}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+
+\subsubsection{Pokoje}
+Po naciśnięciu przycisku `Show` przy wybranym pokoju wyświetla nam się lista pokoi w danym hotelu. Z tej podstrony możemy zarządzać pokojami.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{room list.png}
+    \caption{Lista pokoi}
+    \label{fig:enter-label}
+\end{figure}
+
+Po naciśnięciu przycisku `+ New` otworzy się formularz do tworzenia/edycji danych hotelu. Część opcji wybieramy z listy.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{room form.png}
+    \caption{Formularz edycji/tworzenia pokoi}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+
+\section{Zarządzanie klientami}
+\subsection{Klienci firmowi}
+
+Na podstronie `Company Client` możemy zarządzać klientami firmowymi, tj. edytować ich dane i usuwać ich.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{cmp list.png}
+    \caption{Lista klientów firmowych}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{cmp frm.png}
+    \caption{Formularz edycji danych klienta firmowego}
+    \label{fig:enter-label}
+\end{figure}
+\newpage
+
+\subsection{Klienci indywidualni}
+
+Na podstronie `Private Client` mamy podgląd do danych klientów indywidualnych.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{priv list.png}
+    \caption{Lista klientów indywidualnych}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Konfiguracja}
+
+Ostatnia sekcja menu poświęcona jest konfiguracji różnych elementów systemu, które wspierają elastyczne zarządzanie ofertą oraz dostosowanie funkcjonalności do potrzeb hoteli. Na każdej z poniższych są opcje umożliwiające pełne zarządzanie danymi(odczyt, tworzenie, edycję i modyfikację):
+
+\begin{itemize}
+\item \textbf{Amenity Type} – definiowanie typów udogodnień dostępnych w obiekcie (np. Wi-Fi, telewizor, klimatyzacja).
+\item \textbf{Contact Information Type} – zarządzanie typami danych kontaktowych (np. e-mail, numer telefonu, strona internetowa).
+\item \textbf{Extras Type} – konfiguracja dodatkowych usług lub produktów oferowanych klientom (np. śniadanie, parking, wypożyczenie roweru).
+\item \textbf{Facilities Type} – określanie typów ogólnodostępnych udogodnień w obiekcie (np. basen, sauna, siłownia).
+\item \textbf{Payment Method} – definiowanie dostępnych metod płatności (np. gotówka, karta kredytowa, przelew bankowy).
+\item \textbf{Room Standard} – zarządzanie kategoriami standardów pokoi (np. ekonomiczny, standard, premium).
+\end{itemize}
+
+
+\end{document}

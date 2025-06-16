@@ -1,0 +1,90 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="1FD71D7B-8B10-3925-8B0F-AFE624053167" name="Contact_information_field">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>3973690B-0238-8139-0D73-59C1D6310B73</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="747B2B34-D1A6-7F2D-A2A8-98DE2DA15DC4">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>2BF4E9FF-6ECC-D979-375E-F31B1BD18AFB</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Contact_information_info_id" id="FCA15E10-37DE-DB64-B21F-D334F7129ECF">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>1988DD36-8AE7-B132-4FB0-700192F36F76</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="0919B6C6-5C6A-BB6A-651D-4DA514124817" referredColumn="0D794BBF-BB00-5D77-9B03-EBDD8F23C7DA"/>
+</associations>
+</Column>
+<Column name="Client_client_id" id="BB2C46D2-AFCB-C2A6-EDE1-C1F9AEEC0E1D">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>CB37E8F6-CA28-6506-18D4-374E9ABDF9A1</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="66AE8042-0D44-8C0F-DE2A-6525D68D2BAA" referredColumn="A7B88C5B-CB31-4A29-5BA7-CFF863E0561C"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="B53C05F1-2A23-DE73-13F9-C98AC321C986" name="Contact_information_field_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>455290AA-EB28-B757-C9BC-5F8A5EC71798</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="747B2B34-D1A6-7F2D-A2A8-98DE2DA15DC4"/>
+<colUsage columnID="BB2C46D2-AFCB-C2A6-EDE1-C1F9AEEC0E1D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9D693A7E-7417-76CC-98BA-94C0DFFA0E5C" name="Contact_information_field_Client_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>5B7CD10D-06DB-B970-5C78-B1D4B1AC48CF</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BB2C46D2-AFCB-C2A6-EDE1-C1F9AEEC0E1D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B2B0BE84-3841-FB32-A865-F498409AD4FC" name="Contact_information_field_Contact_information_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>548CE838-11EF-BBB8-DA06-FC63D9BF72CE</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FCA15E10-37DE-DB64-B21F-D334F7129ECF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,60 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="2F2A1BE2-8C33-A4F5-F006-76B3DE4CAB04" name="Client">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 17:26:32 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="client_id" id="3B47EB4F-B709-4080-9E8E-AC84F894BA4A">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 17:27:20 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Preferred_language_language_id" id="5D371F71-E052-90AF-2243-CF4F0F8D4801">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-14 18:36:40 UTC</createdTime>
+<generatorID>7E48A94A-1E34-98E3-D4BB-4E6423A56FFA</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="true"/>
+</engineerTo>
+<referedAttribute>CFEB7C28-BBFC-734D-C96D-56DEC1716407</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="C39962CD-E939-6FBD-4BDE-5D7EB8A16C6B" name="Customer PK">
+<createdBy>bytar</createdBy>
+<createdTime>2025-04-02 17:27:53 UTC</createdTime>
+<ownerDesignName>bd2</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="C88C57B4-B971-3392-CA40-56D2D3D17BA7" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>3B47EB4F-B709-4080-9E8E-AC84F894BA4A</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

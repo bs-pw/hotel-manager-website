@@ -1,0 +1,101 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="5D883EEA-3BE9-1C9D-906C-C129A43046A2" name="Room_facility">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>3FFA9EBD-ED95-D1B1-9910-DB24B89155FC</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="room_facility_id" id="278ECFFF-96D8-1D7F-FA64-C7E05B95659E">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>E11325CE-6098-54E7-EFB3-F4EFD927915C</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Facility_type_facility_id" id="79002078-C5CF-A20A-35E0-7DCD55DF7827">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>57787182-8DEF-42DD-A4E4-C9B76CACDB83</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="648CA4B9-E2CF-5B9B-302A-9252DF7D2ABD" referredColumn="C7B1DA42-C9C5-56FA-E2E7-C99F42F8ECD2"/>
+</associations>
+</Column>
+<Column name="Room_type_room_type_id" id="D83B530D-8FBA-F717-5B23-F9ADAFA80E32">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>753C85ED-BCA8-9E8C-81C2-123CCB31BE43</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="FE94A598-F91C-3BB3-BA23-60FF19DB8F2C" referredColumn="05453AD9-5BBD-6B01-8460-3E6F902F413F"/>
+</associations>
+</Column>
+<Column name="quantity" id="4F024821-5FDD-31FC-AF64-2BB54CE8C3D2">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>F6DC42B5-0D19-50E4-1E85-4927809FB48B</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="E80A158D-9282-607C-24B8-07F1C063878B" name="Room_facility_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>1E80DE6C-8570-124F-6E23-776BD82FFD85</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="278ECFFF-96D8-1D7F-FA64-C7E05B95659E"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A8BD7CFD-DA92-D1C6-A2FF-EFB5CB9FFD57" name="Room_facility_Room_type_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>F8DF3A8B-66DD-C4DD-35D9-A5920863595E</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D83B530D-8FBA-F717-5B23-F9ADAFA80E32"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E2C08425-4A93-FCC2-37F5-CB137FA3F1F4" name="Room_facility_Facility_type_FK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-04-26 20:16:57 UTC</createdTime>
+<generatorID>67238752-A728-2D93-BFC3-8C0DAE87D51B</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="79002078-C5CF-A20A-35E0-7DCD55DF7827"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

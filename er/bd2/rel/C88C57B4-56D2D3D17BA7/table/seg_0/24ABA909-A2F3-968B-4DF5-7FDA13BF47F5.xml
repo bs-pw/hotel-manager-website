@@ -1,0 +1,50 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="24ABA909-A2F3-968B-4DF5-7FDA13BF47F5" name="Preferred_language">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-14 18:42:09 UTC</createdTime>
+<generatorID>31AD2BDB-523F-1DA6-A138-78FD8D260060</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<ordsAlias>language</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="language_id" id="FAEE8463-71A2-8378-4692-746A5FCD1F9F">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-14 18:42:09 UTC</createdTime>
+<generatorID>CFEB7C28-BBFC-734D-C96D-56DEC1716407</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="language_name" id="660FDE63-CDEC-1074-83CB-A4B8AE6DB9D5">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-14 18:42:09 UTC</createdTime>
+<generatorID>C62F6A73-D17D-5356-EB43-19010D6BFAC5</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>32</dataTypeSize>
+<ownDataTypeParameters>32,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2AD49E67-6483-F341-B2A0-AEB97189EE2C" name="Language_PK">
+<createdBy>Maci9</createdBy>
+<createdTime>2025-05-14 18:42:09 UTC</createdTime>
+<generatorID>22B2427F-AF64-C5BB-6507-A6B223926BAE</generatorID>
+<ownerDesignName>bd2</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FAEE8463-71A2-8378-4692-746A5FCD1F9F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

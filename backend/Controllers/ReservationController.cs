@@ -80,6 +80,7 @@ public class ReservationController : ControllerBase
             StartDate = dto.StartDate,
             EndDate = dto.EndDate,
             NumberOfGuests = dto.NumberOfGuests,
+            TotalPrice = dto.TotalPrice
         };
         _context.reservation.Add(reservation);
         await _context.SaveChangesAsync();

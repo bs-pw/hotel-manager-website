@@ -28,6 +28,8 @@ export default function ReservationsPage() {
     const checkIn = checkInInit ? new Date(checkInInit) : undefined;
     const checkOut = checkOutInit ? new Date(checkOutInit) : undefined;
 
+    const [notes, setNotes] = useState<string>("");
+
     useEffect(() => {
         if (!location.state || !location.state.room) {
             navigate("/rooms_availability", { replace: true });
@@ -59,10 +61,9 @@ export default function ReservationsPage() {
             // console.log("Prices:", prices)
             const foundPrice = prices.find((price: any) => {
                 return (
-                    price.roomTypeId === roomTypeInit.id
+                    price.roomTypeId === roomType.id
                 );
             });
-            console.log(foundPrice)
             if (foundPrice) {
                 setRoomPrice(foundPrice.priceValue);
             }
@@ -75,7 +76,6 @@ export default function ReservationsPage() {
         async function checkClientType() {
             if (userData?.client.id) {
                 const clinetId = userData?.client.id;
-                console.log(clinetId)
 
                 const token = localStorage.getItem("token");
                 const companies = await axios.get(`/api/Company`, {
@@ -121,11 +121,11 @@ export default function ReservationsPage() {
 
         const reservation = {
             clientId: clientId,
-            totalPrice: 100,
+            totalPrice: totalPrice,
             startDate: checkIn ? checkIn.toISOString().split('T')[0] : "",
             endDate: checkOut ? checkOut.toISOString().split('T')[0] : "",
             numberOfGuests: numberOfGuests,
-            roomTypeId: location.state?.id
+            roomTypeId: roomType.id
         };
 
         try {
@@ -134,11 +134,9 @@ export default function ReservationsPage() {
                     'Content-Type': 'application/json'
                 }
             });
-            // alert("Reservation sent successfully!");
             console.log("Reservation sent successfully!");
             navigate("/rooms_availability");
         } catch (error) {
-            // alert("Error while sending reservation!");
             console.log("Error while sending reservation!");
         }
     };
@@ -284,7 +282,6 @@ export default function ReservationsPage() {
                                 tabIndex={-1}
                                 style={{ background: "#e9ecef", pointerEvents: "none" }} />
                         </div>
-                        <FormTextarea name="notes" labelName="Additional Remarks" />
                     </div>
                 </div>
                 <button
